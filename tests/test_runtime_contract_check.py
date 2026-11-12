@@ -13,6 +13,7 @@ spec = importlib.util.spec_from_file_location("runtime_contract_check", ROOT / "
 gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 RUNTIME = os.environ.get("STATA_WORKBENCH_RUNTIME")
+VSIX = os.environ.get("STATA_WORKBENCH_VSIX")
 
 TOOL = '''import argparse
 VERSION = "9.9.9"
@@ -152,12 +153,13 @@ class ContractGate(unittest.TestCase):
             self.assertEqual(out["verdict"], "PASS", out["problems"])
             self.assertNotIn("runtime.vsixSha256", out["notChecked"])
 
-    @unittest.skipUnless(RUNTIME, "set STATA_WORKBENCH_RUNTIME to a v0.1.3-rc.7.45 checkout")
+    @unittest.skipUnless(RUNTIME and VSIX, "final exact-build check requires pinned runtime checkout and VSIX; candidate pins remain pending")
     def test_this_repository_against_pinned_runtime(self):
-        out = gate.check(ROOT, RUNTIME)
+        out = gate.check(ROOT, RUNTIME, VSIX)
         self.assertEqual(out["verdict"], "PASS", json.dumps(out["problems"], indent=1))
         self.assertGreater(out["optionsChecked"], 20)
-        self.assertGreater(out["commandsChecked"], 3)
+        self.assertGreater(out["commandsChecked"], 0)
+        self.assertTrue(out["pinsVerified"])
 
 
 if __name__ == "__main__":

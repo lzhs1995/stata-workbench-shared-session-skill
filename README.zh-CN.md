@@ -1,50 +1,38 @@
 # Stata Workbench Shared Session — 操作 skill
 
-<img src="media/icon.png" alt="操作 skill 图标：带勾号的指南页" width="96">
-
 [English](README.md) | 简体中文 | [繁體中文](README.zh-TW.md)
 
-给 agent 用的操作 skill：agent 在用户已有的
-[Stata Workbench Shared Session](https://github.com/lzhs1995/stata-workbench-shared-session)
-里运行 Stata，人和 agent 共用同一个可见的 Stata 会话。
+本版 **0.1.0-dev.9** 面向普通窗口 **Shared Session 0.2.0 candidate**。
+精确 commit、tag、bundle/VSIX SHA 尚为 **pending**，见
+[runtime-compatibility.json](runtime-compatibility.json)。不是已发布或已完成 live 验收的
+配对，也不提供未经确认的 0.2.0 下载链接。
 
-本版对应 runtime **v0.1.3-rc.7.45**（pre-release）。版本锁定值、平台结果和 agent 路线写在
-`runtime-compatibility.json` 里；CI 用这个 tag 的 runtime checkout 检查 skill。
+先读 [中文 agent 入口](AGENTS.zh-CN.md)、[SKILL.md](skills/stata-workbench-shared-session/SKILL.md)
+和[双平台例子](skills/stata-workbench-shared-session/references/daily-workflow.md)。
+通过 `code --locate-extension lzhs1995.stata-workbench-shared-session` 发现已安装扩展的
+`tools/workbench_agent.py`；不用 checkout/旧客户端替代。用户手动启动预期普通窗口，
+默认不自动启动 Stata；最多两会话，同 profile 两窗口也计入，每会话串行。
 
-从 [SKILL.md](skills/stata-workbench-shared-session/SKILL.md) 开始读。它按使用顺序排列：
-runtime 是什么、谁来运行代码、macOS 和 Windows 上的三分钟上手、客户端的全部选项、Stop、
-回执和退出码、故障排查、已知限制和平台说明。references 讲分阶段工作、回执、保留作者的
-`.do` 文件、存储、导出、重跑和桌面恢复。SKILL.md 只有英文版，内容以它为准。
+七命令为 sessions/status/run/stop/propose-edit/reconcile/continue。明确选择 sessionId，
+保留原 workflow/回执；未知执行不重试。dirty/version/SHA/diff 人工 Accept 只写文件，
+Stop 或 Accept 后不自动运行；continue 必须是新用户意图且明确选择已保存的阶段文件。
+[双语 host 规则](skills/stata-workbench-shared-session/references/host-entry.md) 适用于
+shell agent；不声称 Codex/Claude/Gemini/OpenCode/Copilot 全部已实测或安装原生钩子。
 
-agent 先看 [AGENTS.md](AGENTS.md)：哪类任务读哪个文件。
-
-## 安装 skill
-
-安装与 runtime 分开：它不会更新 Workbench、重启 backend，也不会联系别的 agent。
+## 安装与验证
 
 ```sh
 python3 -B scripts/install.py --prefix /absolute/skill-storage
-# 先看它打算做的改动，再执行：
-python3 -B scripts/install.py --prefix /absolute/skill-storage --apply
+python3 -B -m unittest discover -s tests -p 'test_daily_*.py' -v
+python3 -B -m unittest discover -s tests -p 'test_install.py' -v
+python3 -B scripts/runtime_contract_check.py --runtime-root /abs/candidate --guide-only
 ```
 
-安装器把 skill 和回执检查脚本复制到 `<prefix>/<skillVersion>/`，再把 Claude、Codex 和
-`.agents` 的 skill 路径指向它。原有路径保留为带时间戳的备份；已有的版本目录永远不会被覆盖。
+安装器默认只列计划。pending 时 `--apply` 在任何写入前拒绝；主管填入最终 pins 后
+才可按明确安装任务执行。安装器只验证兼容记录结构，不证明本地 runtime 或实际平台验收。
+当前 skill 自带兼容记录和校验器，已有版本不覆盖，原路由备份置于技能扫描目录之外。
+不触碰扩展、研究会话或 licensed runtime。guide-only 只验证文档接口；最终核对必须用
+完整 pins、相同 checkout 和 `--vsix` 指定的已审查 VSIX，见 [英文说明](README.md#checks-and-final-pinning)。
 
-## 检查
-
-```sh
-python3 -B -m unittest discover -s tests
-# 有锁定 tag 的 runtime checkout 时：
-STATA_WORKBENCH_RUNTIME=/abs/runtime python3 -B -m unittest discover -s tests
-python3 -B scripts/runtime_contract_check.py --runtime-root /abs/runtime
-# 再用发布的 VSIX 核对它的锁定值：
-python3 -B scripts/runtime_contract_check.py --runtime-root /abs/runtime --vsix /abs/stata-workbench-shared-session-0.1.3-rc.7.45.vsix
-```
-
-以下情况 `runtime_contract_check.py` 判失败：SKILL.md、references、任一 README 或 AGENTS.md
-提到了锁定 runtime 没有的客户端选项或 `stata-workbench.*` 命令；锁定值与 checkout 不一致（版本、
-tag、bundle、客户端常量，runtime 目录是 git checkout 时还有 tag 对应的提交）；什么都没检查到。
-`vsixSha256` 只和 `--vsix` 给出的文件比对。没能比对的锁定值列在 `notChecked` 里。
-
-本仓库只有操作指南、离线检查器和合成测试。不要加入研究数据、回执、私人备份或凭据。
+[旧 rc.7.45 指南](archive/rc745/README.md) 和旧 checker 仅供历史证据，未随当前 skill 安装；
+旧平台/阅读测试不是此候选验收。仓库不得加入研究数据、日志、私密回执、凭据或本机身份。

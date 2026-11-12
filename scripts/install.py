@@ -5,8 +5,12 @@ import json
 from pathlib import Path
 import shutil
 import os
+import importlib.util
 
 ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location("runtime_compatibility", Path(__file__).with_name("runtime_compatibility.py"))
+_compatibility = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_compatibility)
 
 
 def journal(path, value):
@@ -18,7 +22,11 @@ def journal(path, value):
 
 
 def install(prefix, user_root, apply=False):
-    version = json.loads((ROOT / "runtime-compatibility.json").read_bytes())["skillVersion"]
+    record = json.loads((ROOT / "runtime-compatibility.json").read_bytes())
+    validation = _compatibility.report(record)
+    if not validation["manifestValid"]:
+        raise ValueError("INVALID_COMPATIBILITY: " + json.dumps(validation))
+    version = record["skillVersion"]
     dest = Path(prefix).resolve() / version
     source = ROOT / "skills/stata-workbench-shared-session"
     routes = [Path(user_root) / client / "skills/stata-workbench-shared-session" for client in (".claude", ".agents", ".codex")]
@@ -30,20 +38,24 @@ def install(prefix, user_root, apply=False):
     plan = {"version": version, "destination": str(dest), "apply": apply,
             "routes": [{"path": str(p), "backup": str(backups / p.parts[-3] / p.name)} for p in routes],
             "runtimeTouched": False,
-            "runtime": json.loads((ROOT / "runtime-compatibility.json").read_bytes())["runtime"]["tag"]}
+            "runtime": record["runtime"]["tag"], "compatibility": validation}
     if not apply:
         return plan
+    if not validation["installationAllowed"]:
+        raise ValueError("COMPATIBILITY_PENDING: supervisor must pin the exact build before installation")
     if dest.exists():
         raise FileExistsError("version already installed; never overwrite it: " + str(dest))
     # Copy only tracked skill/runtime contract, not receipts or arbitrary scratch.
     dest.mkdir(parents=True, exist_ok=False)
     shutil.copytree(source, dest / "skills/stata-workbench-shared-session")
-    # Receipt tools must be reachable from the installed skill, not only a clone.
+    # Current route carries its validator, not historical receipt checkers.
     checks = dest / "skills/stata-workbench-shared-session/scripts"
     checks.mkdir(exist_ok=True)
-    for name in ("completion_check.py", "empirical_trace.py", "rc745_receipt_check.py"):
+    for name in ("runtime_compatibility.py",):
         shutil.copy2(ROOT / "scripts" / name, checks / name)
-    shutil.copy2(ROOT / "runtime-compatibility.json", dest / "runtime-compatibility.json")
+    # Both copies are the exact validated in-memory record, not a later reread.
+    for target in (dest / "runtime-compatibility.json", dest / "skills/stata-workbench-shared-session/runtime-compatibility.json"):
+        journal(target, record)
     for row in plan["routes"]:
         row["existed"] = Path(row["path"]).exists() or Path(row["path"]).is_symlink()
     journal(dest / "installation-plan.json", plan)  # durable BEFORE any route mutation

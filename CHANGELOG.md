@@ -1,3 +1,17 @@
+## 0.1.0-dev.9 — ordinary-window 0.2.0 candidate, 2026-11-12
+
+- Current skill and English/Chinese onboarding use the installed
+  tools/workbench_agent.py with explicit session/workflow binding, seven public
+  commands, at most two ordinary-window sessions, guarded human proposals and
+  separate fresh user intent for continue. No host live acceptance is claimed.
+- Exact runtime tag/commit/bundle/VSIX pins remain null/pending. Installation
+  refuses apply until the supervisor fills the complete compatibility record;
+  guide-only checks never report a final runtime PASS.
+- Previous rc.7.45 guide, references and compatibility record are preserved in
+  archive/rc745 and excluded from current installation/guide checks. Old receipt
+  helpers remain for historical evidence, not 0.2.0 workflow validation.
+- Candidate CI uses synthetic checks; no invented runtime tag or release URL.
+
 ## 0.1.0-dev.8 — presentation, agent entry and contract coverage, 2026-11-10
 
 Runtime pairing unchanged: `v0.1.3-rc.7.45` (commit `fa76d6db`, bundle

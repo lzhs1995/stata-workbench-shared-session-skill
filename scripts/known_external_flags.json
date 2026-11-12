@@ -41,6 +41,11 @@
       "category": "historical",
       "owner": "candidate client before rc.7.45",
       "reason": "absent from rc.7.45 shared_stata.py"
+    },
+    "--locate-extension": {
+      "category": "external",
+      "owner": "VS Code CLI",
+      "reason": "Discover the installed original-ID Workbench extension before selecting its agent tool"
     }
   }
 }

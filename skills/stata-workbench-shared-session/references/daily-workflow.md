@@ -1,0 +1,150 @@
+# Daily candidate workflow: macOS and Windows
+
+This guide follows the 0.2.0 candidate's `docs/agent-daily-workflow.md` and
+`AGENTS.md`. It documents the interface; final build pins and actual host/platform
+acceptance remain pending. A reviewed local VSIX and its SHA must come from the
+release supervisor. No public 0.2.0 release/download URL is asserted. Installing
+the extension does not provision or verify the licensed Stata service runtime.
+
+## Discover installed tools and bind one session
+
+The person installs the reviewed VSIX into the intended ordinary local VS Code
+profile, opens the project and manually runs **Stata: Start Shared Session**.
+Keep `stataMcp.loadStataOnStartup` false. Do not run Stable and Next together in
+that window. Use Code CLI from the intended VS Code installation/profile; check
+that its located extension is the intended 0.2.0 build before dispatch. A
+missing or ambiguous location is a refusal, not a reason to guess another path.
+
+macOS, Code CLI on PATH, Python 3.10 or later:
+
+```sh
+WB_EXTENSION="$(code --locate-extension lzhs1995.stata-workbench-shared-session)"
+WB_AGENT="$WB_EXTENSION/tools/workbench_agent.py"
+test -f "$WB_AGENT" || { printf '%s\n' 'Matching Workbench agent tool not found'; exit 1; }
+python3 -B "$WB_AGENT" sessions
+python3 -B "$WB_AGENT" status --session SESSION_ID
+```
+
+Windows PowerShell, configured Python (not the Microsoft Store alias):
+
+```powershell
+$WbPython = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python314\python.exe'
+$WbExtension = (code --locate-extension lzhs1995.stata-workbench-shared-session).Trim()
+if ($LASTEXITCODE -ne 0 -or -not $WbExtension) { throw 'Workbench extension location unavailable' }
+$WbAgent = Join-Path $WbExtension 'tools\workbench_agent.py'
+if (-not (Test-Path $WbPython) -or -not (Test-Path $WbAgent)) { throw 'Check Python and the installed Workbench path' }
+& $WbPython -B $WbAgent sessions
+& $WbPython -B $WbAgent status --session SESSION_ID
+```
+
+Replace SESSION_ID with the exact sessionId matching the person's window and
+workspace. The selected window owns its private runtime/port; **at most two**
+Stata sessions may exist, including two windows of the same profile. Work in
+one session is serial. Never pick a different session to bypass busy, lost,
+identity mismatch or recovery-required state.
+
+Default registry root: `~/.stata-workbench`, or absolute `STATA_WORKBENCH_HOME`.
+VS Code and the agent shell must inherit the same value. Clear a legacy
+`STATA_WORKBENCH_NEXT_HOME`. A global option before the command can select the
+existing registry; it creates no window or session:
+
+```sh
+python3 -B "$WB_AGENT" --state-root /abs/workbench-state sessions
+```
+
+## Run and observe once
+
+Use an existing cwd, a saved file inside the selected window's workspace and a
+new workflow directory. These example absolute paths must be replaced:
+
+```sh
+python3 -B "$WB_AGENT" run --session SESSION_ID --file /abs/project/stage01.do --cwd /abs/project --workflow-dir /abs/receipts/stage01 --agent-name Codex
+python3 -B "$WB_AGENT" status --workflow /abs/receipts/stage01
+python3 -B "$WB_AGENT" reconcile --workflow /abs/receipts/stage01
+```
+
+For Claude Code, use `--agent-name 'Claude Code'`. PowerShell takes the same
+arguments after `& $WbPython -B $WbAgent` with absolute Windows paths:
+
+```powershell
+& $WbPython -B $WbAgent run --session SESSION_ID --file 'C:\project\stage01.do' --cwd 'C:\project' --workflow-dir 'C:\receipts\stage01' --agent-name 'Claude Code'
+& $WbPython -B $WbAgent reconcile --workflow 'C:\receipts\stage01'
+```
+
+The run command starts a detached local worker and returns so the host can
+observe and receive Stop instructions. It can warm up the selected backend.
+Keep the returned workflow path. Status with a workflow reads local worker and
+receipt state; it is not a live output stream. Reconcile also observes the same
+authenticated session and original run binding; it never executes code.
+
+Query exit 0 is not execution PASS. Inspect the original receipt verdict:
+
+| Original receipt/state | Action |
+| --- | --- |
+| `PASS_VISIBLE_SHARED_RUN` | Inspect the actual outputs and deliverables; this does not certify visibility or statistical correctness |
+| `EXECUTION_UNCONFIRMED_NO_RETRY` | Observe the original workflow; never resend or start a replacement |
+| `STATA_ERROR_CONFIRMED` | Inspect stataRc, error and partial effects before further authorized work |
+| `STOPPED_NO_RETRY` | Keep the pause; no automatic continuation |
+| `REFUSED_NOT_DISPATCHED` | Inspect reasonCode/retryability; do not bypass the target or Stop |
+
+A quiet window or missing event is not proof of completion or no execution.
+Source paths from another computer need explicit `stataMcp.sourcePathMappings`
+in the receiving window's selected source folder configuration. Never guess a
+replacement account or research path, and preserve original saved source bytes.
+
+## Stop the original workflow
+
+```sh
+python3 -B "$WB_AGENT" stop --workflow /abs/receipts/stage01 --user-action 'stop it'
+python3 -B "$WB_AGENT" reconcile --workflow /abs/receipts/stage01
+```
+
+Stop binds the original session, generation and active run ID. It returns
+before restoration finishes; observe until the original receipt confirms the
+pause/restored checkpoint and readiness. Earlier external file writes are not
+undone. Native host cancellation is not a Workbench Stop, and the durable
+worker can outlive it. Record origin truthfully: UI click is person; CLI is api.
+
+For `stop-pending-original-run`, intent is already durable and prevents a
+not-yet-submitted run. If submission was racing, observe the same workflow and
+call Stop again once its original run is visible; a durable claim permits at
+most one actual Stop dispatch. If that response is lost, only reconcile. No
+new run, execution retry or automatic resume is permitted.
+
+## Propose, accept, then wait for a separate continuation instruction
+
+Write proposed text to a separate file or supply stdin. Never directly edit the
+original `.do`, `.ado` or `.mata` to prepare a proposal:
+
+```sh
+python3 -B "$WB_AGENT" propose-edit --workflow /abs/receipts/stage01 --content-file /abs/proposals/stage01-proposed.txt --reason 'Apply the requested model change'
+python3 -B "$WB_AGENT" reconcile --workflow /abs/receipts/stage01 --proposal-id RETURNED_PROPOSAL_ID
+```
+
+The proposal targets the workflow's original source; it has no separate file
+selector. The person sees an immutable readonly diff and may Accept or Reject.
+The gate checks dirty buffer, document version, file SHA, workspace realpath
+and session generation; it keeps the original snapshot and serializes final
+checks/writes per target. A changed or unsaved source must be resolved by the
+person, then proposed again. Default expiry is two minutes; expired Accept
+has no effect. Identical repeated proposal IDs return their original state;
+different bytes under the same ID are refused. If the response is lost, read
+the durable ID under the workflow's proposals directory and reconcile by that
+ID. Restart invalidates pending proposals. Interrupted writes are unknown,
+never automatically replayed or declared accepted.
+
+**Accept writes only. Stop and Accept never authorize execution.** A fresh user
+instruction must explicitly select the next clean, saved stage:
+
+```sh
+python3 -B "$WB_AGENT" continue --workflow /abs/receipts/stage01 --file /abs/project/stage03.do --workflow-dir /abs/receipts/stage03-continued --user-action 'Continue only the saved stage03.do'
+```
+
+Continue needs confirmed pause, the same restored generation and ready session,
+no intervening completed run and a clean selected file in that window's
+workspace. It rereads document version and bytes, and creates a new workflow
+with its own source SHA linked to the parent. It runs only the selected file
+from its beginning with the parent's cwd. The parent file may be chosen only
+explicitly; there is no default old file or inferred line-number continuation.
+For a multi-stage task, reconcile each stage before selecting the next saved
+file. Never run an older disk copy while the person has an unsaved future stage.

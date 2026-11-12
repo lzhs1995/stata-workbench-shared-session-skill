@@ -1,76 +1,78 @@
 # Stata Workbench Shared Session — operating skill
 
-<img src="media/icon.png" alt="Operating skill icon: a guide page with a check mark" width="96">
+<img src="media/icon.png" alt="Operating skill guide icon" width="96">
 
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
-Operating skill for agents that run Stata in the user's existing
-[Stata Workbench Shared Session](https://github.com/lzhs1995/stata-workbench-shared-session),
-so that the person and the agent share one visible Stata session.
+Skill **0.1.0-dev.9** describes the ordinary-window **Shared Session 0.2.0
+candidate**. Exact runtime commit, tag, bundle and VSIX pins are **pending** in
+[runtime-compatibility.json](runtime-compatibility.json). This is not a released
+or live-accepted pairing; there is no asserted public 0.2.0 download URL.
 
-This version describes runtime **v0.1.3-rc.7.45** (pre-release). Pins, platform
-results and the agent route are in `runtime-compatibility.json`; CI checks the
-skill against a checkout of that tag.
+Start at [SKILL.md](skills/stata-workbench-shared-session/SKILL.md),
+[agent onboarding](AGENTS.md) ([中文](AGENTS.zh-CN.md)), and
+[macOS/Windows workflow examples](skills/stata-workbench-shared-session/references/daily-workflow.md).
+The installed extension supplies `tools/workbench_agent.py`; locate it using
+`code --locate-extension lzhs1995.stata-workbench-shared-session`.
 
-Start with [SKILL.md](skills/stata-workbench-shared-session/SKILL.md). It is
-ordered for use: what the runtime is, who runs the code, a three-minute start on
-macOS and Windows, the full client options, Stop, receipts and exit codes,
-troubleshooting, known limitations and platform notes. The references cover
-staged work, receipts, author DO preservation, storage, exports, replay and
-desktop recovery.
-
-Agents: [AGENTS.md](AGENTS.md) lists which file to read for which task.
-
-<!-- portfolio-stata-navigation-20261110 -->
-## Project family · 專案導覽
-
-| Repository | Role · 角色 |
-| --- | --- |
-| [Shared Session](https://github.com/lzhs1995/stata-workbench-shared-session) | Current runtime line and versioned releases · 現役執行環境與版本發行 |
-| [Operating skill](https://github.com/lzhs1995/stata-workbench-shared-session-skill) | Separately versioned agent guidance and runtime compatibility checks · 獨立版本的代理操作指南與執行環境相容檢查 |
-| [Next](https://github.com/lzhs1995/stata-workbench-next) | Preview development line with isolated profiles and ports · 使用獨立設定與連接埠的開發預覽版 |
-
-These repositories have different roles and release cycles. Use the runtime and
-skill versions named by their compatibility records; Next remains a separate
-preview and does not replace an existing research session.
-
-三個倉庫各自維護版本。請依相容紀錄選用執行環境與操作技能；Next 為獨立預覽版，
-不會取代現有的研究工作階段。
-<!-- /portfolio-stata-navigation-20261110 -->
+Use an explicitly selected ordinary-window session and keep its workflow and
+receipts. Max **two** Stata sessions, including two windows in one profile;
+work within each session is serial. The seven public commands are sessions,
+status, run, stop, propose-edit, reconcile and continue. Unknown execution is
+not retried. Human diff Accept writes only; Stop or Accept never triggers an
+automatic run. See [host rules](skills/stata-workbench-shared-session/references/host-entry.md)
+for Codex, Claude Code and generic shell-capable hosts. No native hooks or
+actual-host acceptance are claimed for this candidate.
 
 ## Install the skill
 
-Installation is separate from the runtime: it never updates Workbench, restarts
-a backend or contacts another agent.
+Skill installation is distinct from extension/runtime installation. It neither
+launches Stata/VS Code nor installs the licensed runtime. In this pending
+candidate the following command only reports the plan and blocking fields:
 
 ```sh
 python3 -B scripts/install.py --prefix /absolute/skill-storage
-# Inspect the proposed changes, then:
-python3 -B scripts/install.py --prefix /absolute/skill-storage --apply
 ```
 
-The installer copies the skill and its receipt checkers into
-`<prefix>/<skillVersion>/`, then points the Claude, Codex and `.agents` skill
-routes at it. Existing routes are kept as timestamped backups; an existing
-version directory is never overwritten.
+Apply is refused before any destination or route mutation until the supervisor
+fills the compatibility record. Once pinned, an explicitly requested installation
+uses the same command with `--apply`. The installer validates manifest structure;
+it does not prove that the local extension or platform has passed acceptance.
 
-## Checks
+It copies the current skill plus its compatibility record and validator into
+`<prefix>/<skillVersion>/`, then links Claude, Codex and `.agents` routes. Existing
+routes are backed up outside skill discovery folders; installed versions are
+never overwritten. Historical rc.7.45 checkers are not shipped on this route.
+A plain copy of the installed skill keeps its compatibility record beside SKILL.md.
+
+## Checks and final pinning
 
 ```sh
-python3 -B -m unittest discover -s tests
-# With a runtime checkout at the pinned tag:
-STATA_WORKBENCH_RUNTIME=/abs/runtime python3 -B -m unittest discover -s tests
-python3 -B scripts/runtime_contract_check.py --runtime-root /abs/runtime
-# Also compare the released VSIX with its pin:
-python3 -B scripts/runtime_contract_check.py --runtime-root /abs/runtime --vsix /abs/stata-workbench-shared-session-0.1.3-rc.7.45.vsix
+python3 -B -m unittest discover -s tests -p 'test_daily_*.py' -v
+python3 -B -m unittest discover -s tests -p 'test_install.py' -v
+python3 -B scripts/runtime_contract_check.py --runtime-root /abs/candidate --guide-only
+# Only after exact build pins are filled, with the corresponding checkout and VSIX:
+python3 -B scripts/runtime_contract_check.py --runtime-root /abs/pinned-runtime --vsix /abs/reviewed.vsix
 ```
 
-`runtime_contract_check.py` fails when SKILL.md, its references, a README or
-AGENTS.md mentions a client option or a `stata-workbench.*` command that the
-pinned runtime does not have, when a pin differs from the checkout (version,
-tag, bundle, client constants, and the tag commit when the runtime root is a git
-checkout), or when it checked nothing. `vsixSha256` is compared only with a
-file passed by `--vsix`. Pins it could not compare are listed in `notChecked`.
+Guide-only mode checks current examples against the real CLI parser and confirms
+the documented command IDs. Its distinct result does not certify pins. Full
+validation requires the pinned commit, package ID/version, client and bundle
+hashes, matching VSIX and reviewed acceptance record. Candidate CI checks local
+synthetic guide/compatibility behavior and does not fetch a guessed runtime tag.
+Final exact-build checks belong to the supervisor after integration.
 
-This repository contains operating guidance, offline checkers and synthetic
-tests only. Never add research data, receipts, private backups or credentials.
+## History and project family
+
+The [rc.7.45 guide and compatibility record](archive/rc745/README.md) preserve
+previous bytes solely for historical use. Its profile/port route, receipt
+checkers and platform/readability evidence do not apply to 0.2.0.
+
+| Repository | Role |
+| --- | --- |
+| [Shared Session](https://github.com/lzhs1995/stata-workbench-shared-session) | Runtime and versioned releases; 0.2.0 is the current candidate target |
+| [Operating skill](https://github.com/lzhs1995/stata-workbench-shared-session-skill) | Separately versioned instructions and compatibility gates |
+| [Next](https://github.com/lzhs1995/stata-workbench-next) | Historical development preview; its evidence is not daily 0.2.0 acceptance |
+
+This repository contains instructions, offline controls and synthetic tests.
+Keep research data, logs, private receipts, credentials and local identities out.
