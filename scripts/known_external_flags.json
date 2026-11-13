@@ -46,6 +46,21 @@
       "category": "external",
       "owner": "VS Code CLI",
       "reason": "Discover the installed original-ID Workbench extension before selecting its agent tool"
+    },
+    "--user-data-dir": {
+      "category": "external",
+      "owner": "VS Code CLI",
+      "reason": "Keep extension discovery bound to the intended existing Code instance's user-data directory"
+    },
+    "--extensions-dir": {
+      "category": "external",
+      "owner": "VS Code CLI",
+      "reason": "Keep extension discovery bound to the intended existing Code instance's extensions directory"
+    },
+    "--profile": {
+      "category": "external",
+      "owner": "VS Code CLI",
+      "reason": "Select only a verified existing named Code profile; never guess a name for the built-in default"
     }
   }
 }

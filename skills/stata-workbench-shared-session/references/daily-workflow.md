@@ -37,6 +37,33 @@ if (-not (Test-Path $WbPython) -or -not (Test-Path $WbAgent)) { throw 'Check Pyt
 & $WbPython -B $WbAgent status --session SESSION_ID
 ```
 
+The examples above use the installation's default user-data and extensions
+directories. For an existing custom instance, obtain its actual Code executable,
+user-data directory and extensions directory from that instance's launch
+arguments before locating the extension. Preserve those selectors together;
+do not replace them with the shell's default profile. Substitute the verified
+paths below, then set the agent path and check it as above:
+
+```sh
+WB_EXTENSION="$(/absolute/path/to/code --user-data-dir /absolute/code-user-data --extensions-dir /absolute/code-extensions --locate-extension lzhs1995.stata-workbench-shared-session)"
+WB_AGENT="$WB_EXTENSION/tools/workbench_agent.py"
+test -f "$WB_AGENT" || { printf '%s\n' 'Matching Workbench agent tool not found'; exit 1; }
+```
+
+```powershell
+$WbExtension = (& 'C:\absolute\Code.exe' --user-data-dir 'C:\absolute\code-user-data' --extensions-dir 'C:\absolute\code-extensions' --locate-extension lzhs1995.stata-workbench-shared-session).Trim()
+if ($LASTEXITCODE -ne 0 -or -not $WbExtension) { throw 'Workbench extension location unavailable' }
+$WbAgent = Join-Path $WbExtension 'tools\workbench_agent.py'
+if (-not (Test-Path $WbAgent)) { throw 'Check the selected instance and installed Workbench path' }
+```
+
+Add `--profile` only for a verified existing named profile; do not invent a
+profile named "default" for the instance's built-in default profile. A location
+result is not proof that the running extension host loaded those bytes. Verify
+the selected window's extension identity/version and runtime binding before
+dispatch. Discovery does not require reloading or closing a window, and must
+not discard its unsaved editors.
+
 Replace SESSION_ID with the exact sessionId matching the person's window and
 workspace. The selected window owns its private runtime/port; **at most two**
 Stata sessions may exist, including two windows of the same profile. Work in
@@ -103,7 +130,10 @@ Stop binds the original session, generation and active run ID. It returns
 before restoration finishes; observe until the original receipt confirms the
 pause/restored checkpoint and readiness. Earlier external file writes are not
 undone. Native host cancellation is not a Workbench Stop, and the durable
-worker can outlive it. Record origin truthfully: UI click is person; CLI is api.
+worker can outlive it. Keep the runtime's reported transport origin: the UI
+route may report `person`, and the CLI reports `api`. Separately record whether
+the operator was the person or automation. An automated click on the real UI
+is not a human Stop or Accept, even if the runtime labels it `person`.
 
 For `stop-pending-original-run`, intent is already durable and prevents a
 not-yet-submitted run. If submission was racing, observe the same workflow and

@@ -18,8 +18,11 @@ Read [daily workflow](references/daily-workflow.md) for macOS/Windows discovery,
 complete command examples and outcome handling, and
 [host entry](references/host-entry.md) for English/Chinese host instructions.
 Use only the installed extension's `tools/workbench_agent.py`, located with
-`code --locate-extension lzhs1995.stata-workbench-shared-session`. A checkout's
-client or an old skill receipt checker must not stand in for those tools.
+`code --locate-extension lzhs1995.stata-workbench-shared-session`. For a custom
+Code instance, include its actual user-data/extension-directory selectors as
+shown in the daily workflow; a bare command can find a different installation.
+A checkout's client or an old skill receipt checker must not stand in for
+those tools.
 
 ## Bind the person's window
 
@@ -69,8 +72,10 @@ do not invent per-stage approval when the task already authorizes execution.
 A native host cancellation is not a Workbench Stop; the detached worker may
 remain active. Route the person's Stop through the original workflow, then
 reconcile until pause/restoration and readiness are confirmed. External file
-writes are not rolled back. Preserve the actual origin (`person` for a UI
-click, `api` for the CLI); do not relabel a simulated action as human.
+writes are not rolled back. Preserve the reported transport origin (`person`
+for the UI route, `api` for the CLI) and record the actual operator separately.
+An automated UI click can still be labelled `person` by the runtime; that field
+alone never proves a human action. Do not relabel automation as human.
 
 For `stop-pending-original-run`, the intent is already durable. If submission
 was racing, observe the same workflow; another stop call once the original run

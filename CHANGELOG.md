@@ -11,6 +11,10 @@
   archive/rc745 and excluded from current installation/guide checks. Old receipt
   helpers remain for historical evidence, not 0.2.0 workflow validation.
 - Candidate CI uses synthetic checks; no invented runtime tag or release URL.
+- Custom Code-instance discovery retains the actual user-data/extension
+  selectors and never guesses a named default profile. UI transport origin is
+  recorded separately from the real operator, so automated clicks cannot serve
+  as human Stop/Accept evidence. Exact-build pins remain pending.
 
 ## 0.1.0-dev.8 — presentation, agent entry and contract coverage, 2026-11-10
 
