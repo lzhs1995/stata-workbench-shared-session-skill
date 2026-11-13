@@ -207,7 +207,7 @@ Write proposed text to a separate file or supply stdin. Never directly edit the
 original `.do`, `.ado` or `.mata` to prepare a proposal:
 
 ```sh
-python3 -B "$WB_AGENT" propose-edit --workflow /abs/receipts/stage01 --content-file /abs/proposals/stage01-proposed.txt --reason 'Apply the requested model change'
+python3 -B "$WB_AGENT" propose-edit --workflow /abs/receipts/stage01 --content-file /abs/proposals/stage01-proposed.txt --reason 'Apply the requested model change' --review-timeout 900
 python3 -B "$WB_AGENT" reconcile --workflow /abs/receipts/stage01 --proposal-id RETURNED_PROPOSAL_ID
 ```
 
@@ -216,8 +216,13 @@ selector. The person sees an immutable readonly diff and may Accept or Reject.
 The gate checks dirty buffer, document version, file SHA, workspace realpath
 and session generation; it keeps the original snapshot and serializes final
 checks/writes per target. A changed or unsaved source must be resolved by the
-person, then proposed again. Default expiry is two minutes; expired Accept
-has no effect. Identical repeated proposal IDs return their original state;
+person, then proposed again. Default expiry is 120 seconds; optional
+`--review-timeout` accepts whole seconds from 1 through 900. The example gives
+the person fifteen minutes. This duration is fixed in the original request;
+polling does not renew it, and expired Accept has no effect. A confirmed
+expired proposal requires a fresh proposal with a new ID; never resend an
+unknown original request to extend its review window.
+Identical repeated proposal IDs return their original state;
 different bytes under the same ID are refused. If the response is lost, read
 the durable ID under the workflow's proposals directory and reconcile by that
 ID. Restart invalidates pending proposals. Interrupted writes are unknown,

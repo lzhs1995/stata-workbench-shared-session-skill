@@ -1,6 +1,6 @@
 {
   "schema": "stata-workbench-skill-known-flags/1",
-  "note": "Options the skill may mention that are not argparse options of the pinned runtime tools or of scripts/*.py. external = belongs to another program; historical = documented as NOT available in the pinned runtime (inline mention only, never in a fenced command block). Keep this list short; every entry needs a reason.",
+  "note": "Options the skill may mention that are not argparse options of the pinned runtime tools or of scripts/*.py. external = belongs to another program; historical = documented as NOT available in the pinned runtime (inline mention only, never in a fenced command block). Keep this list short; every entry needs a reason. Runtime-owned options such as --review-timeout must be verified from the actual parser, never allowlisted as external.",
   "options": {
     "--version": {
       "category": "external",

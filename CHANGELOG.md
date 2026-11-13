@@ -19,6 +19,8 @@
   checks, explicit-source refusal and existing Windows wrapper remedy. Keep
   workspace trust and actual local environment verification explicit; changing
   settings never rebinds an existing workflow.
+- Document optional propose-edit review time from 1 to 900 whole seconds,
+  retaining the 120-second default and original proposal expiry/no-retry rules.
 
 ## 0.1.0-dev.8 — presentation, agent entry and contract coverage, 2026-11-10
 

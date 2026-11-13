@@ -36,6 +36,7 @@ def main(argv=None):
             command.add_argument("--file",required=True);command.add_argument("--workflow-dir",required=True)
         if name=="propose-edit":
             command.add_argument("--content-file");command.add_argument("--reason",required=True)
+            command.add_argument("--review-timeout",type=int,default=120)
         if name=="reconcile":command.add_argument("--proposal-id")
     args=parser.parse_args(argv)
     raise RuntimeError("dispatch must never run in a guide check")
