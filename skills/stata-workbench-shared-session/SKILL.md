@@ -40,6 +40,16 @@ Use Python 3.10 or later. The window and agent shell must share
 whose workspace/window the person intended. Never reroute a busy, lost, stale
 or identity-mismatched target. Registry tokens remain local.
 
+Use a trusted local workspace; this release does not support untrusted or
+remote workspaces. Before Start, check `stataMcp.runtimeRoot` in that window's
+effective settings. A nonempty value selects the absolute, verified mcp-stata
+1.26.1 virtual-environment folder from which this session makes its private
+copy. It overrides server/process environment selection; an invalid source
+stops preparation instead of falling back. For an existing custom MCP wrapper,
+select the known environment explicitly without rewriting the global MCP
+configuration. See the daily workflow for precedence, Windows setup and source
+errors. A configuration change does not rebind an existing workflow.
+
 ## Seven commands, one durable workflow
 
 | Command | Binding and effect |

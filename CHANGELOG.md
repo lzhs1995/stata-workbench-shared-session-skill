@@ -15,6 +15,10 @@
   selectors and never guesses a named default profile. UI transport origin is
   recorded separately from the real operator, so automated clicks cannot serve
   as human Stop/Accept evidence. Exact-build pins remain pending.
+- Document the runtimeRoot setting's scope and source precedence, metadata
+  checks, explicit-source refusal and existing Windows wrapper remedy. Keep
+  workspace trust and actual local environment verification explicit; changing
+  settings never rebinds an existing workflow.
 
 ## 0.1.0-dev.8 — presentation, agent entry and contract coverage, 2026-11-10
 

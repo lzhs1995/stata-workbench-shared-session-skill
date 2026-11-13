@@ -6,6 +6,66 @@ acceptance remain pending. A reviewed local VSIX and its SHA must come from the
 release supervisor. No public 0.2.0 release/download URL is asserted. Installing
 the extension does not provision or verify the licensed Stata service runtime.
 
+## Select this window's runtime source
+
+Use an already trusted local workspace and review its settings before Start.
+The extension is disabled in untrusted workspaces and does not support remote
+extension hosts. Do not bypass workspace trust to make a proposed runtime path
+executable. A path committed by another project is not evidence that its local
+Python environment is appropriate for this machine.
+
+`stataMcp.runtimeRoot` selects the environment folder copied for this window;
+it is not the path to Python or to the Stata executable. Selection proceeds in
+this order:
+
+1. A nonempty `stataMcp.runtimeRoot` value: the first workspace folder's setting,
+   then workspace, then user. An explicit empty string at the nearest scope
+   cancels inherited setting values and resumes automatic selection below.
+2. `MCP_STATA_RUNTIME_ROOT` in the selected MCP server's `env`, then the same
+   variable in the VS Code process environment.
+3. A standard server command using an absolute virtual-environment Python with
+   exactly `-m mcp_stata` (`bin/python3` or `bin/python` on macOS;
+   `Scripts/python.exe` on Windows).
+4. The managed environment when no server command is configured, or when a
+   supported standard uv/uvx launch names mcp-stata.
+
+The managed locations are `~/.local/share/stata-workbench/mcp-stata-1.26.1` on
+macOS and `%LOCALAPPDATA%\stata-workbench\mcp-stata-1.26.1` on Windows. These
+describe automatic locations, not literal setting values: `runtimeRoot` needs
+the verified absolute folder on this machine. It does not expand `~`, shell
+variables or `%LOCALAPPDATA%`. In a multi-folder window, this implementation
+reads the first workspace folder's settings; changing the active editor does
+not select a different runtime source.
+
+Before sizing or copying, the selected source's own Python reports metadata
+with a bounded `-I -B` probe; it does not import mcp_stata or start Stata. The
+source must be a virtual environment whose prefix matches its folder and whose
+own packages include mcp-stata 1.26.1 and mcp 1.x. An explicit missing, relative
+or invalid source stops preparation; no alternate environment is tried. Unknown
+custom launch commands are refused with `RUNTIME_SOURCE_UNSUPPORTED` instead
+of copying a base Python installation.
+
+For an existing Windows MCP wrapper, preserve its configuration and set
+`stataMcp.runtimeRoot` in the intended workspace to the already provisioned,
+verified environment. If that environment is the managed location above, this
+prints JSON for the current machine without changing settings:
+
+```powershell
+$WbRuntime = Join-Path $env:LOCALAPPDATA 'stata-workbench\mcp-stata-1.26.1'
+if (-not (Test-Path -LiteralPath (Join-Path $WbRuntime 'Scripts\python.exe') -PathType Leaf)) { throw 'Verified Workbench environment is missing; do not guess another path' }
+@{ 'stataMcp.runtimeRoot' = $WbRuntime } | ConvertTo-Json
+```
+
+File existence alone is not package verification; retain the provisioning and
+metadata evidence for the selected folder. Merge the resulting setting into
+the intended trusted workspace's settings without replacing its other values
+or unsaved edits. For a different verified environment, use its recorded
+absolute path rather than substituting an account name. Source errors
+`RUNTIME_INVALID`, `RUNTIME_SOURCE_MISSING` and `RUNTIME_SOURCE_INVALID` identify
+the rejected input; correct that input before a new Start. Configuration is
+read at preparation time, so a corrected setting requires no reinstall. It
+does not switch the source of an already prepared session or rebind a workflow.
+
 ## Discover installed tools and bind one session
 
 The person installs the reviewed VSIX into the intended ordinary local VS Code
