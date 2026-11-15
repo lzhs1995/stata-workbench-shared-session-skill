@@ -5,9 +5,10 @@
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
 Skill **0.1.0-dev.9** describes the ordinary-window **Shared Session 0.2.0
-candidate**. Exact runtime commit, tag, bundle and VSIX pins are **pending** in
-[runtime-compatibility.json](runtime-compatibility.json). This is not a released
-or live-accepted pairing; there is no asserted public 0.2.0 download URL.
+candidate**. The exact candidate commit and bundle/VSIX hashes are recorded in
+[runtime-compatibility.json](runtime-compatibility.json); the release tag and
+live compatibility remain **pending**. This is not a released or live-accepted
+pairing; there is no asserted public 0.2.0 download URL.
 
 Start at [SKILL.md](skills/stata-workbench-shared-session/SKILL.md),
 [agent onboarding](AGENTS.md) ([中文](AGENTS.zh-CN.md)), and
@@ -35,7 +36,7 @@ python3 -B scripts/install.py --prefix /absolute/skill-storage
 ```
 
 Apply is refused before any destination or route mutation until the supervisor
-fills the compatibility record. Once pinned, an explicitly requested installation
+completes the release tag and reviewed acceptance record. Once pinned, an explicitly requested installation
 uses the same command with `--apply`. The installer validates manifest structure;
 it does not prove that the local extension or platform has passed acceptance.
 

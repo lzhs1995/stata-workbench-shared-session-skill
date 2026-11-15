@@ -1,3 +1,11 @@
+## Unreleased — candidate identity binding, 2026-11-15
+
+- Record the fixed 0.2.0 candidate commit and bundle/VSIX hashes. The release
+  tag, live compatibility and all platform/host acceptance remain pending.
+- Clarify the recorded candidate identity in English and Chinese guides; the
+  installer still refuses apply and no release/download or live PASS is claimed.
+- Skill version remains 0.1.0-dev.9; no skill release or installation is made.
+
 ## 0.1.0-dev.9 — ordinary-window 0.2.0 candidate, 2026-11-12
 
 - Current skill and English/Chinese onboarding use the installed

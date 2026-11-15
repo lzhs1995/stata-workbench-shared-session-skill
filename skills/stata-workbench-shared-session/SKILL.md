@@ -9,9 +9,11 @@ This is skill **0.1.0-dev.9**, prepared for extension
 `lzhs1995.stata-workbench-shared-session` **0.2.0 candidate**. It is not a
 released or live-accepted pairing. Read `runtime-compatibility.json` from the
 skill repository root; an installed copy also carries it beside this file.
-Pending pins do not authorize installation or certify a runtime. The installer
-refuses apply while the record is pending. The release supervisor must fill
-exact reviewed commit, tag, bundle/VSIX hashes and acceptance evidence; never
+The exact candidate commit and bundle/VSIX hashes are recorded, while the
+release tag and live compatibility remain pending. These candidate identities
+do not authorize installation or certify a runtime. The installer refuses apply
+while the record is pending. The release supervisor must confirm the release
+tag against the same commit and add reviewed acceptance evidence; never
 substitute historical rc.7.45 or Next evidence.
 
 Read [daily workflow](references/daily-workflow.md) for macOS/Windows discovery,

@@ -3,9 +3,9 @@
 [English](README.md) | [简体中文](README.zh-CN.md) | 繁體中文
 
 本版 **0.1.0-dev.9** 對應普通視窗 **Shared Session 0.2.0 candidate**。
-精確 commit、tag、bundle/VSIX SHA 仍為 **pending**，見
-[runtime-compatibility.json](runtime-compatibility.json)。尚未發行或完成此構建的 live 驗收，
-不提供未確認的 0.2.0 下載連結。
+精確候選 commit 和 bundle/VSIX SHA 已記錄於
+[runtime-compatibility.json](runtime-compatibility.json)；發行 tag 和 live 相容驗收仍為
+**pending**。尚未發行或完成此構建的 live 驗收，不提供未確認的 0.2.0 下載連結。
 
 先讀 [agent 入口](AGENTS.zh-CN.md)、[SKILL.md](skills/stata-workbench-shared-session/SKILL.md)
 及 [macOS/Windows 範例](skills/stata-workbench-shared-session/references/daily-workflow.md)。
@@ -28,7 +28,7 @@ python3 -B -m unittest discover -s tests -p 'test_install.py' -v
 python3 -B scripts/runtime_contract_check.py --runtime-root /abs/candidate --guide-only
 ```
 
-預設只列計畫；pending 時 `--apply` 在寫入前拒絕。主管填好最終 pins 後才可按明確
+預設只列計畫；pending 時 `--apply` 在寫入前拒絕。主管補齊發行 tag 和已審驗收紀錄後才可按明確
 安裝任務執行。安裝器只驗證紀錄結構，不等於本機執行環境或平台驗收。安裝版本不可覆蓋，
 原路由備份不放在技能掃描目錄；不安裝擴充套件或 licensed runtime，也不啟動研究工作階段。
 guide-only 只檢查文件介面；最終檢查須提供精確 checkout 和 `--vsix` 對應檔案，見

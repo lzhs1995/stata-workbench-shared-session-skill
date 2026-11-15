@@ -5,9 +5,10 @@ English | [简体中文](AGENTS.zh-CN.md)
 Read [SKILL.md](skills/stata-workbench-shared-session/SKILL.md) first, then the
 [daily workflow](skills/stata-workbench-shared-session/references/daily-workflow.md)
 and [host instructions](skills/stata-workbench-shared-session/references/host-entry.md).
-This is skill 0.1.0-dev.9 with pending exact-build pins. No host/platform live
-acceptance or public 0.2.0 release is asserted. Check `runtime-compatibility.json`;
-the installer refuses apply while pins are pending.
+This is skill 0.1.0-dev.9 with the exact candidate commit and bundle/VSIX hashes
+recorded. The release tag and host/platform live compatibility remain pending.
+No public 0.2.0 release is asserted. Check `runtime-compatibility.json`; the
+installer refuses apply while compatibility is pending.
 
 Use `code --locate-extension lzhs1995.stata-workbench-shared-session` to find the
 installed `tools/workbench_agent.py`. Do not clone an old tag to obtain the daily

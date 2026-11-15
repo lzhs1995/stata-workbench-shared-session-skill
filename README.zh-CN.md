@@ -3,9 +3,9 @@
 [English](README.md) | 简体中文 | [繁體中文](README.zh-TW.md)
 
 本版 **0.1.0-dev.9** 面向普通窗口 **Shared Session 0.2.0 candidate**。
-精确 commit、tag、bundle/VSIX SHA 尚为 **pending**，见
-[runtime-compatibility.json](runtime-compatibility.json)。不是已发布或已完成 live 验收的
-配对，也不提供未经确认的 0.2.0 下载链接。
+精确候选 commit 和 bundle/VSIX SHA 已记录于
+[runtime-compatibility.json](runtime-compatibility.json)；发布 tag 和 live 兼容验收仍为
+**pending**。不是已发布或已完成 live 验收的配对，也不提供未经确认的 0.2.0 下载链接。
 
 先读 [中文 agent 入口](AGENTS.zh-CN.md)、[SKILL.md](skills/stata-workbench-shared-session/SKILL.md)
 和[双平台例子](skills/stata-workbench-shared-session/references/daily-workflow.md)。
@@ -28,7 +28,7 @@ python3 -B -m unittest discover -s tests -p 'test_install.py' -v
 python3 -B scripts/runtime_contract_check.py --runtime-root /abs/candidate --guide-only
 ```
 
-安装器默认只列计划。pending 时 `--apply` 在任何写入前拒绝；主管填入最终 pins 后
+安装器默认只列计划。pending 时 `--apply` 在任何写入前拒绝；主管补齐发布 tag 和已审验收记录后
 才可按明确安装任务执行。安装器只验证兼容记录结构，不证明本地 runtime 或实际平台验收。
 当前 skill 自带兼容记录和校验器，已有版本不覆盖，原路由备份置于技能扫描目录之外。
 不触碰扩展、研究会话或 licensed runtime。guide-only 只验证文档接口；最终核对必须用

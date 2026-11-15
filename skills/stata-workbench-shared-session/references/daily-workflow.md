@@ -1,8 +1,9 @@
 # Daily candidate workflow: macOS and Windows
 
 This guide follows the 0.2.0 candidate's `docs/agent-daily-workflow.md` and
-`AGENTS.md`. It documents the interface; final build pins and actual host/platform
-acceptance remain pending. A reviewed local VSIX and its SHA must come from the
+`AGENTS.md`. It documents the interface; the candidate commit and bundle/VSIX
+hashes are recorded, while the release tag and actual host/platform compatibility
+remain pending. A reviewed local VSIX and its SHA must come from the
 release supervisor. No public 0.2.0 release/download URL is asserted. Installing
 the extension does not provision or verify the licensed Stata service runtime.
 
