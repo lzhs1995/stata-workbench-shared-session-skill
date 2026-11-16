@@ -8,9 +8,9 @@
     "version": "0.2.0",
     "releaseType": "candidate",
     "tag": null,
-    "commit": "98c6cee10f5508dd2317981f6d3ab69d10b995bb",
-    "bundleSha256": "3bbfb80726e7e963857c20db47aa9a741f73aae93fd50ea130451c0a12152e48",
-    "vsixSha256": "708460c04da4ad52376e5b4f671455d241e6827c80ab94df6f7b94a8e951a064"
+    "commit": "814fe04c97241f84271141c1fd163f42ec66bf3b",
+    "bundleSha256": "17b49381467c3ff1b7acfa41b39e15cf551c546567911096cac71c6c16271d36",
+    "vsixSha256": "28b45693921674097dc02809ec6e18e3d0469b1a43649226ae73ce4391cfdd67"
   },
   "agentRoute": {
     "path": "tools/workbench_agent.py",

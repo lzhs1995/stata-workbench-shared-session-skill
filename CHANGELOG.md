@@ -1,3 +1,9 @@
+## Unreleased — r9 candidate binding, 2026-11-16
+
+- Bind the cold Cancel fix candidate 814fe04 and its exact bundle/VSIX hashes.
+- Keep the release tag, platform/host live acceptance and installation pending.
+  Earlier candidate and failed-attempt evidence remain historical.
+
 ## Unreleased — candidate identity binding, 2026-11-15
 
 - Record the fixed 0.2.0 candidate commit and bundle/VSIX hashes. The release
