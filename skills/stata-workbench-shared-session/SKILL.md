@@ -1,12 +1,12 @@
 ---
 name: stata-workbench-shared-session
-description: "Guide Stata work in an explicitly selected ordinary VS Code window using the installed Workbench agent CLI: run once, observe receipts, honor Stop, propose human-reviewed source edits, and continue only on fresh user intent. Targets the Shared Session 0.2.0 candidate; exact-build compatibility is pending. Not for statistical model selection."
+description: "Guide Stata work in an explicitly selected ordinary VS Code window using the installed Workbench agent CLI: run once, observe receipts, honor Stop, propose human-reviewed source edits, and continue only on fresh user intent. Targets the Shared Session 0.2.1 candidate; exact-build compatibility is pending. Not for statistical model selection."
 ---
 
-# Shared Session 0.2.0 candidate
+# Shared Session 0.2.1 candidate
 
-This is skill **0.1.0-dev.9**, prepared for extension
-`lzhs1995.stata-workbench-shared-session` **0.2.0 candidate**. It is not a
+This is skill **0.1.0-dev.10**, prepared for extension
+`lzhs1995.stata-workbench-shared-session` **0.2.1 candidate**. It is not a
 released or live-accepted pairing. Read `runtime-compatibility.json` from the
 skill repository root; an installed copy also carries it beside this file.
 The exact candidate commit and bundle/VSIX hashes are recorded, while the
@@ -25,6 +25,20 @@ Code instance, include its actual user-data/extension-directory selectors as
 shown in the daily workflow; a bare command can find a different installation.
 A checkout's client or an old skill receipt checker must not stand in for
 those tools.
+
+## Reviewed candidate package
+
+Skill 0.1.0-dev.10 targets the 0.2.1 Stop-binding successor. Exact candidate commit and package hashes are recorded in `runtime-compatibility.json` when available. Release tag, installation and full compatibility remain pending. The historical dev.9/0.2.0 candidate has a known request-ID/run-ID mismatch; preserve its receipts and use the selected installed client only after its exact build is verified.
+
+Use the client in the chosen window's installed extension. With the path to that client in `WB_AGENT`, use the following commands in a shell. Replace the session, workflow directory, content file and proposal ID with the values for the active task.
+
+```sh
+python3 -B "$WB_AGENT" status --session SESSION_ID
+python3 -B "$WB_AGENT" propose-edit --workflow /abs/receipts/stage01 --content-file /abs/proposals/change.do --reason 'Apply the requested edit'
+python3 -B "$WB_AGENT" reconcile --workflow /abs/receipts/stage01 --proposal-id PROPOSAL_ID
+```
+
+The workflow directory comes from the original run. Use the proposal ID returned for that workflow to read its decision. On Windows, invoke the same arguments with the installed Python and client paths shown in the [daily workflow](references/daily-workflow.md).
 
 ## Bind the person's window
 
@@ -88,6 +102,13 @@ writes are not rolled back. Preserve the reported transport origin (`person`
 for the UI route, `api` for the CLI) and record the actual operator separately.
 An automated UI click can still be labelled `person` by the runtime; that field
 alone never proves a human action. Do not relabel automation as human.
+
+The request ID and Terminal run ID are distinct. The 0.2.1 client confirms
+`status.requestId` against the original workflow reservation, then dispatches
+the current canonical `status.runId`. Keep both IDs and the original receipt;
+do not rewrite reservation fields or submit a raw Stop with a guessed ID.
+See the [Stop binding contract](references/daily-workflow.md#stop-the-original-workflow)
+for the historical dev.9 defect and current refusal boundaries.
 
 For `stop-pending-original-run`, the intent is already durable. If submission
 was racing, observe the same workflow; another stop call once the original run

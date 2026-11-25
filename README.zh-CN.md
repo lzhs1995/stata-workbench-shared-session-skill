@@ -2,10 +2,10 @@
 
 [English](README.md) | 简体中文 | [繁體中文](README.zh-TW.md)
 
-本版 **0.1.0-dev.9** 面向普通窗口 **Shared Session 0.2.0 candidate**。
+本版 **0.1.0-dev.10** 面向普通窗口 **Shared Session 0.2.1 candidate**。
 精确候选 commit 和 bundle/VSIX SHA 已记录于
 [runtime-compatibility.json](runtime-compatibility.json)；发布 tag 和 live 兼容验收仍为
-**pending**。不是已发布或已完成 live 验收的配对，也不提供未经确认的 0.2.0 下载链接。
+**pending**。不是已发布或已完成 live 验收的配对，也不提供未经确认的 0.2.1 下载链接。
 
 先读 [中文 agent 入口](AGENTS.zh-CN.md)、[SKILL.md](skills/stata-workbench-shared-session/SKILL.md)
 和[双平台例子](skills/stata-workbench-shared-session/references/daily-workflow.md)。
@@ -18,6 +18,11 @@
 Stop 或 Accept 后不自动运行；continue 必须是新用户意图且明确选择已保存的阶段文件。
 [双语 host 规则](skills/stata-workbench-shared-session/references/host-entry.md) 适用于
 shell agent；不声称 Codex/Claude/Gemini/OpenCode/Copilot 全部已实测或安装原生钩子。
+
+
+本机候选技能版本为 0.1.0-dev.10，面向 0.2.1 Stop 绑定修复。当前实际平台与 host 验收仍 pending。正常查询与修改命令见 [操作指南](skills/stata-workbench-shared-session/SKILL.md)。
+
+精确候选身份以 runtime-compatibility.json 为准；dev.9/0.2.0 的 Stop 双 ID 缺陷保留为历史，旧验收不自动转给本版。
 
 ## 安装与验证
 

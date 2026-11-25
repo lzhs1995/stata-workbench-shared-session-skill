@@ -1,10 +1,10 @@
 # Daily candidate workflow: macOS and Windows
 
-This guide follows the 0.2.0 candidate's `docs/agent-daily-workflow.md` and
+This guide follows the 0.2.1 candidate's `docs/agent-daily-workflow.md` and
 `AGENTS.md`. It documents the interface; the candidate commit and bundle/VSIX
 hashes are recorded, while the release tag and actual host/platform compatibility
 remain pending. A reviewed local VSIX and its SHA must come from the
-release supervisor. No public 0.2.0 release/download URL is asserted. Installing
+release supervisor. No public 0.2.1 release/download URL is asserted. Installing
 the extension does not provision or verify the licensed Stata service runtime.
 
 ## Select this window's runtime source
@@ -73,7 +73,7 @@ The person installs the reviewed VSIX into the intended ordinary local VS Code
 profile, opens the project and manually runs **Stata: Start Shared Session**.
 Keep `stataMcp.loadStataOnStartup` false. Do not run Stable and Next together in
 that window. Use Code CLI from the intended VS Code installation/profile; check
-that its located extension is the intended 0.2.0 build before dispatch. A
+that its located extension is the intended 0.2.1 build before dispatch. A
 missing or ambiguous location is a refusal, not a reason to guess another path.
 
 macOS, Code CLI on PATH, Python 3.10 or later:
@@ -187,7 +187,24 @@ python3 -B "$WB_AGENT" stop --workflow /abs/receipts/stage01 --user-action 'stop
 python3 -B "$WB_AGENT" reconcile --workflow /abs/receipts/stage01
 ```
 
-Stop binds the original session, generation and active run ID. It returns
+Stop binds the original session, generation and active run ID. The HTTP
+request ID stays in the workflow reservation under historical field `runId`;
+`status.requestId` must equal that original ID. The canonical Terminal
+`status.runId` may differ and is the actual Stop target. The 0.2.1 client
+requires a busy original workflow, exact request binding and a valid current
+run ID before creating its one dispatch claim. The server checks the current
+session, generation, busy state and canonical run ID again. A changed target,
+missing request binding or malformed run ID is refused. Keep both recorded IDs;
+never modify the old reservation, bypass the CLI or infer completion from idle.
+
+Historical dev.9/0.2.0 candidate `1e7e0412` compared the two ID roles directly,
+so an active original workflow could remain `stop-pending-original-run`. Its
+receipts and installed files remain historical; repeated pending status does
+not prove a new request is safe. Verify the selected installed build before
+using successor behavior. No live Stop or human acceptance is inferred from
+the isolated fix review.
+
+Stop returns
 before restoration finishes; observe until the original receipt confirms the
 pause/restored checkpoint and readiness. Earlier external file writes are not
 undone. Native host cancellation is not a Workbench Stop, and the durable

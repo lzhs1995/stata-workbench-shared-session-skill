@@ -85,7 +85,7 @@ class DailyGuide(unittest.TestCase):
             record["compatibilityStatus"]="pending"
             record["runtime"].update({name:None for name in gate._compatibility.PIN_FIELDS})
             (skill/"runtime-compatibility.json").write_text(json.dumps(record))
-            package=json.loads((runtime/"package.json").read_text());package.update(publisher="lzhs1995",name="stata-workbench-shared-session",version="0.2.0")
+            package=json.loads((runtime/"package.json").read_text());package.update(publisher="lzhs1995",name="stata-workbench-shared-session",version="0.2.1")
             package["contributes"]["commands"].append({"command":"stata-workbench.startSession"})
             (runtime/"package.json").write_text(json.dumps(package))
             (runtime/"tools/workbench_agent.py").write_text(PARSER)
@@ -97,17 +97,17 @@ class DailyGuide(unittest.TestCase):
     def test_full_pins_require_git_tag_exact_bundle_and_vsix(self):
         with tempfile.TemporaryDirectory() as d:
             runtime=Path(d)/"runtime";bundle_sha=make_runtime(runtime)
-            package={"publisher":"lzhs1995","name":"stata-workbench-shared-session","version":"0.2.0",
+            package={"publisher":"lzhs1995","name":"stata-workbench-shared-session","version":"0.2.1",
                      "contributes":{"commands":[{"command":"stata-workbench.startSession"}]}}
             (runtime/"package.json").write_text(json.dumps(package))
             (runtime/"tools/workbench_agent.py").write_text(PARSER)
             client=runtime/"tools/verified_workbench.py"
-            client.write_text(client.read_text().replace('VERSION = "9.9.9"','VERSION = "0.2.0"'))
+            client.write_text(client.read_text().replace('VERSION = "9.9.9"','VERSION = "0.2.1"'))
             git=["git","-C",str(runtime),"-c","user.name=synthetic","-c","user.email=test@example.invalid"]
             subprocess.run(git+["init","-q"],check=True)
             subprocess.run(git+["add","-A"],check=True)
             subprocess.run(git+["commit","-q","-m","synthetic"],check=True)
-            subprocess.run(git+["tag","v0.2.0"],check=True)
+            subprocess.run(git+["tag","v0.2.1"],check=True)
             head=subprocess.check_output(git+["rev-parse","HEAD"],text=True).strip()
             skill=Path(d)/"skill"
             shutil.copytree(ROOT/"skills",skill/"skills")
@@ -115,7 +115,7 @@ class DailyGuide(unittest.TestCase):
             vsix=Path(d)/"synthetic.vsix";vsix.write_bytes(b"synthetic pin input; not an installable extension")
             record=json.loads((ROOT/"runtime-compatibility.json").read_bytes())
             record["compatibilityStatus"]="pinned"
-            record["runtime"].update(tag="v0.2.0",commit=head,bundleSha256=bundle_sha,vsixSha256=hashlib.sha256(vsix.read_bytes()).hexdigest())
+            record["runtime"].update(tag="v0.2.1",commit=head,bundleSha256=bundle_sha,vsixSha256=hashlib.sha256(vsix.read_bytes()).hexdigest())
             record["acceptance"].update(status="reviewed",evidence="synthetic pin checks, not live acceptance")
             (skill/"runtime-compatibility.json").write_text(json.dumps(record))
             result=gate.check(skill,runtime,vsix)
@@ -127,7 +127,7 @@ class DailyGuide(unittest.TestCase):
             result=gate.check(skill,runtime,vsix)
             self.assertFalse(result["pins"]["vsixSha256MatchesFile"])
             self.assertFalse(result["pinsVerified"])
-            subprocess.run(git+["tag","-d","v0.2.0"],check=True,stdout=subprocess.DEVNULL)
+            subprocess.run(git+["tag","-d","v0.2.1"],check=True,stdout=subprocess.DEVNULL)
             result=gate.check(skill,runtime,vsix)
             self.assertFalse(result["pins"]["tagCommitMatches"])
 

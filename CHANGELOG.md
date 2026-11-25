@@ -1,3 +1,21 @@
+## 0.1.0-dev.10 — 0.2.1 Stop binding candidate, 2026-11-26
+
+- Explain the separate request and canonical Terminal run IDs, original-workflow
+  binding, exact server target check and one-dispatch/no-resend behavior.
+- Preserve the dev.9 compatibility record and document its known Stop mismatch;
+  earlier successful runs are not relabeled failed or replayed.
+- Require exactly runtime 0.2.1 in the compatibility and guide validators. Keep
+  compatibility, release tag, platform/host acceptance and installation pending.
+- Candidate identity is bound to the reviewed successor's exact commit and
+  package hashes; no prior installed build or live acceptance is transferred.
+- When the exported skill already carries a compatibility sidecar, installation
+  generates its destination copy from the validated record instead of copying
+  stale bytes that conflict with exclusive creation. Existing routes stay protected.
+
+## Unreleased — matched 0.2.0 candidate
+
+Record the six-job CI commit and the single GitHub Actions VSIX installed on macOS and Windows. The project-local operating guide includes status, propose-edit and reconcile examples. The formal tag and full acceptance remain pending.
+
 ## Unreleased — r9 candidate binding, 2026-11-16
 
 - Bind the cold Cancel fix candidate 814fe04 and its exact bundle/VSIX hashes.

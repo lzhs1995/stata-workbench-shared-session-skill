@@ -1,0 +1,53 @@
+{
+  "schema": "stata-workbench-skill-compatibility/3",
+  "skillVersion": "0.1.0-dev.9",
+  "compatibilityStatus": "pending",
+  "runtime": {
+    "repository": "https://github.com/lzhs1995/stata-workbench-shared-session",
+    "extensionId": "lzhs1995.stata-workbench-shared-session",
+    "version": "0.2.0",
+    "releaseType": "candidate",
+    "tag": null,
+    "commit": "1e7e0412f27753da02208c82f23b9d325a504ef6",
+    "bundleSha256": "17b49381467c3ff1b7acfa41b39e15cf551c546567911096cac71c6c16271d36",
+    "vsixSha256": "7c98573df54797ab867cc153d2e5fcb8a7f6708a4a170e29f00b062108b97e3a"
+  },
+  "agentRoute": {
+    "path": "tools/workbench_agent.py",
+    "discovery": "code --locate-extension lzhs1995.stata-workbench-shared-session",
+    "commands": [
+      "sessions",
+      "status",
+      "run",
+      "stop",
+      "propose-edit",
+      "reconcile",
+      "continue"
+    ],
+    "sessionSelection": "exact sessionId for status/run; original workflow binding for later commands",
+    "stateRoot": "~/.stata-workbench",
+    "stateRootEnvironment": "STATA_WORKBENCH_HOME",
+    "maxSessions": 2
+  },
+  "acceptance": {
+    "status": "pending",
+    "evidence": null,
+    "macOS": "NOT_VERIFIED_FOR_THIS_BUILD",
+    "Windows": "NOT_VERIFIED_FOR_THIS_BUILD",
+    "hosts": {
+      "Codex": "NOT_VERIFIED_FOR_THIS_BUILD",
+      "Claude Code": "NOT_VERIFIED_FOR_THIS_BUILD",
+      "Gemini": "NOT_VERIFIED_FOR_THIS_BUILD",
+      "OpenCode": "NOT_VERIFIED_FOR_THIS_BUILD",
+      "Copilot": "NOT_VERIFIED_FOR_THIS_BUILD"
+    }
+  },
+  "pinning": {
+    "owner": "release supervisor",
+    "instructions": "The exact integrated candidate commit and bundle/VSIX hashes are recorded. Keep compatibilityStatus pending until the release tag is verified at this same commit and reviewed acceptance status/evidence is available. Do not copy rc.7.45 or Next evidence. Structural pin completeness does not prove local runtime compatibility."
+  },
+  "previous": {
+    "skillVersion": "0.1.0-dev.8",
+    "archive": "archive/rc745/runtime-compatibility.json"
+  }
+}

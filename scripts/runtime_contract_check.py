@@ -185,7 +185,7 @@ def check(skill_root, runtime_root, vsix=None, guide_only=False):
         problems += [{"problem": "INVALID_COMPATIBILITY", "detail": p} for p in validation["problems"]]
         guide = daily_examples(files, runtime_root / "tools/workbench_agent.py")
         problems += guide["problems"]
-        if package.get("publisher", "") + "." + package.get("name", "") != runtime.get("extensionId") or package.get("version") != "0.2.0":
+        if package.get("publisher", "") + "." + package.get("name", "") != runtime.get("extensionId") or package.get("version") != _compatibility.RUNTIME_VERSION:
             problems.append({"problem": "DAILY_RUNTIME_IDENTITY_MISMATCH"})
     if guide_only:
         if not daily:

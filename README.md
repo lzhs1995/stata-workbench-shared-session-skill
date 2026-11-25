@@ -4,11 +4,11 @@
 
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
-Skill **0.1.0-dev.9** describes the ordinary-window **Shared Session 0.2.0
+Skill **0.1.0-dev.10** describes the ordinary-window **Shared Session 0.2.1
 candidate**. The exact candidate commit and bundle/VSIX hashes are recorded in
 [runtime-compatibility.json](runtime-compatibility.json); the release tag and
 live compatibility remain **pending**. This is not a released or live-accepted
-pairing; there is no asserted public 0.2.0 download URL.
+pairing; there is no asserted public 0.2.1 download URL.
 
 Start at [SKILL.md](skills/stata-workbench-shared-session/SKILL.md),
 [agent onboarding](AGENTS.md) ([中文](AGENTS.zh-CN.md)), and
@@ -24,6 +24,20 @@ not retried. Human diff Accept writes only; Stop or Accept never triggers an
 automatic run. See [host rules](skills/stata-workbench-shared-session/references/host-entry.md)
 for Codex, Claude Code and generic shell-capable hosts. No native hooks or
 actual-host acceptance are claimed for this candidate.
+
+## Reviewed candidate package
+
+Skill 0.1.0-dev.10 targets the 0.2.1 Stop-binding successor. Exact candidate commit and package hashes are recorded in `runtime-compatibility.json` when available. Release tag, installation and full compatibility remain pending. The historical dev.9/0.2.0 candidate has a known request-ID/run-ID mismatch; preserve its receipts and use the selected installed client only after its exact build is verified.
+
+Use the client in the chosen window's installed extension. With the path to that client in `WB_AGENT`, use the following commands in a shell. Replace the session, workflow directory, content file and proposal ID with the values for the active task.
+
+```sh
+python3 -B "$WB_AGENT" status --session SESSION_ID
+python3 -B "$WB_AGENT" propose-edit --workflow /abs/receipts/stage01 --content-file /abs/proposals/change.do --reason 'Apply the requested edit'
+python3 -B "$WB_AGENT" reconcile --workflow /abs/receipts/stage01 --proposal-id PROPOSAL_ID
+```
+
+The workflow directory comes from the original run. Use the proposal ID returned for that workflow to read its decision. On Windows, invoke the same arguments with the installed Python and client paths shown in the [daily workflow](skills/stata-workbench-shared-session/references/daily-workflow.md).
 
 ## Install the skill
 
@@ -67,13 +81,13 @@ Final exact-build checks belong to the supervisor after integration.
 
 The [rc.7.45 guide and compatibility record](archive/rc745/README.md) preserve
 previous bytes solely for historical use. Its profile/port route, receipt
-checkers and platform/readability evidence do not apply to 0.2.0.
+checkers and platform/readability evidence do not apply to 0.2.1.
 
 | Repository | Role |
 | --- | --- |
-| [Shared Session](https://github.com/lzhs1995/stata-workbench-shared-session) | Runtime and versioned releases; 0.2.0 is the current candidate target |
+| [Shared Session](https://github.com/lzhs1995/stata-workbench-shared-session) | Runtime and versioned releases; 0.2.1 is the current candidate target |
 | [Operating skill](https://github.com/lzhs1995/stata-workbench-shared-session-skill) | Separately versioned instructions and compatibility gates |
-| [Next](https://github.com/lzhs1995/stata-workbench-next) | Historical development preview; its evidence is not daily 0.2.0 acceptance |
+| [Next](https://github.com/lzhs1995/stata-workbench-next) | Historical development preview; its evidence is not daily 0.2.1 acceptance |
 
 This repository contains instructions, offline controls and synthetic tests.
 Keep research data, logs, private receipts, credentials and local identities out.

@@ -6,6 +6,7 @@ import re
 
 SCHEMA = "stata-workbench-skill-compatibility/3"
 EXTENSION_ID = "lzhs1995.stata-workbench-shared-session"
+RUNTIME_VERSION = "0.2.1"
 COMMANDS = {"sessions", "status", "run", "stop", "propose-edit", "reconcile", "continue"}
 PIN_FIELDS = ("tag", "commit", "bundleSha256", "vsixSha256")
 
@@ -19,7 +20,7 @@ def report(record):
         problems.append("UNSUPPORTED_COMPATIBILITY_SCHEMA")
     if not re.fullmatch(r"0\.1\.0-dev\.[1-9][0-9]*", str(record.get("skillVersion", ""))):
         problems.append("INVALID_SKILL_VERSION")
-    if runtime.get("extensionId") != EXTENSION_ID or runtime.get("version") != "0.2.0":
+    if runtime.get("extensionId") != EXTENSION_ID or runtime.get("version") != RUNTIME_VERSION:
         problems.append("WRONG_RUNTIME_IDENTITY")
     if runtime.get("repository") != "https://github.com/lzhs1995/stata-workbench-shared-session":
         problems.append("WRONG_RUNTIME_REPOSITORY")

@@ -1,13 +1,13 @@
-# Agent 入口 — Shared Session 0.2.0 candidate
+# Agent 入口 — Shared Session 0.2.1 candidate
 
 [English](AGENTS.md) | 简体中文
 
 先读 [SKILL.md](skills/stata-workbench-shared-session/SKILL.md)，再读
 [双平台操作例子](skills/stata-workbench-shared-session/references/daily-workflow.md)
 和[双语 host 规则](skills/stata-workbench-shared-session/references/host-entry.md)。
-本版 skill 为 0.1.0-dev.9；精确候选 commit 和 bundle/VSIX SHA 已记录，
+本版 skill 为 0.1.0-dev.10；精确候选 commit 和 bundle/VSIX SHA 已记录，
 发布 tag 和此候选实际平台/host 兼容验收仍 pending。
-不提供虚构的 0.2.0 发布链接。兼容性见 runtime-compatibility.json，pending 时安装器拒绝 apply。
+不提供虚构的 0.2.1 发布链接。兼容性见 runtime-compatibility.json，pending 时安装器拒绝 apply。
 
 通过 `code --locate-extension lzhs1995.stata-workbench-shared-session` 找到已安装的
 `tools/workbench_agent.py`，不用旧 tag checkout 的客户端代替。用户手动启动预期的

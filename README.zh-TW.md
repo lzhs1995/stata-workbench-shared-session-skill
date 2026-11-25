@@ -2,10 +2,10 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | 繁體中文
 
-本版 **0.1.0-dev.9** 對應普通視窗 **Shared Session 0.2.0 candidate**。
+本版 **0.1.0-dev.10** 對應普通視窗 **Shared Session 0.2.1 candidate**。
 精確候選 commit 和 bundle/VSIX SHA 已記錄於
 [runtime-compatibility.json](runtime-compatibility.json)；發行 tag 和 live 相容驗收仍為
-**pending**。尚未發行或完成此構建的 live 驗收，不提供未確認的 0.2.0 下載連結。
+**pending**。尚未發行或完成此構建的 live 驗收，不提供未確認的 0.2.1 下載連結。
 
 先讀 [agent 入口](AGENTS.zh-CN.md)、[SKILL.md](skills/stata-workbench-shared-session/SKILL.md)
 及 [macOS/Windows 範例](skills/stata-workbench-shared-session/references/daily-workflow.md)。
@@ -18,6 +18,11 @@
 來源檔；Accept 只寫檔，Stop/Accept 後不自動執行。continue 需要新的使用者意圖及明確
 選定的已儲存階段檔。[雙語 host 規則](skills/stata-workbench-shared-session/references/host-entry.md)
 是操作指引，不是 OS 寫入沙箱；不宣稱各 agent host 已完成實測或安裝原生鉤子。
+
+
+本機候選技能版本為 0.1.0-dev.10，面向 0.2.1 Stop 綁定修復。目前實際平台與 host 驗收仍 pending。查詢與修改命令請參閱[操作指南](skills/stata-workbench-shared-session/SKILL.md)。
+
+精確候選身分以 runtime-compatibility.json 為準；dev.9/0.2.0 的 Stop 雙 ID 缺陷保留為歷史，舊驗收不自動轉給本版。
 
 ## 安裝與檢查
 
@@ -35,4 +40,4 @@ guide-only 只檢查文件介面；最終檢查須提供精確 checkout 和 `--v
 [英文說明](README.md#checks-and-final-pinning)。
 
 [rc.7.45 歷史指南](archive/rc745/README.md) 與 checker 不屬於此候選路線；舊證據不能
-當作 0.2.0 驗收。勿提交研究資料、日誌、私密回執、憑證或本機身分。
+當作 0.2.1 驗收。勿提交研究資料、日誌、私密回執、憑證或本機身分。

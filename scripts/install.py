@@ -47,7 +47,11 @@ def install(prefix, user_root, apply=False):
         raise FileExistsError("version already installed; never overwrite it: " + str(dest))
     # Copy only tracked skill/runtime contract, not receipts or arbitrary scratch.
     dest.mkdir(parents=True, exist_ok=False)
-    shutil.copytree(source, dest / "skills/stata-workbench-shared-session")
+    # The export may carry a discovery sidecar. Generate this one file from
+    # the validated record below; copying it would conflict with exclusive creation.
+    shutil.copytree(source, dest / "skills/stata-workbench-shared-session",
+                    ignore=lambda directory, names: {"runtime-compatibility.json"}
+                    if Path(directory) == source else set())
     # Current route carries its validator, not historical receipt checkers.
     checks = dest / "skills/stata-workbench-shared-session/scripts"
     checks.mkdir(exist_ok=True)
