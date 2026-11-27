@@ -1,3 +1,11 @@
+## Unreleased — dev.10 archive README correction, 2026-11-27
+
+- Package the standalone guide README with paths relative to the seven-file
+  archive. Keep the repository README, remaining six members and the exact
+  0.2.1 candidate binding unchanged. Installation and publication remain pending.
+- Add `scripts/package_skill.py --output /absolute/new-package.zip` as the
+  reproducible packaging entry; existing output files are preserved.
+
 ## 0.1.0-dev.10 — 0.2.1 Stop binding candidate, 2026-11-26
 
 - Explain the separate request and canonical Terminal run IDs, original-workflow
