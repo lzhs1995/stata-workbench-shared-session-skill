@@ -1,3 +1,9 @@
+## Unreleased dev.10 candidate pairing, 2026-11-30
+
+- Bind the candidate to runtime commit `88766f0b` and the macOS ARM VSIX
+  from Public Release Checks run 46333299888. Installation remains pending
+  until the tagged runtime and the required host evidence are verified.
+
 ## Unreleased — dev.10 archive README correction, 2026-11-27
 
 - Package the standalone guide README with paths relative to the seven-file
