@@ -38,6 +38,8 @@ preview and does not replace an existing research session.
 不會取代現有的研究工作階段。
 <!-- /portfolio-stata-navigation-20261110 -->
 
+[Watch an agent use the shared-session skill](https://www.youtube.com/watch?v=A7YuiUoPKx4) to run a do-file against data already loaded in Stata, inspect the execution receipt and stop a second job.
+
 ## Install the skill
 
 Installation is separate from the runtime: it never updates Workbench, restarts
