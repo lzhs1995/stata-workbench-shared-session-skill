@@ -18,6 +18,8 @@ runtime 是什麼、誰來執行程式碼、macOS 和 Windows 上的三分鐘入
 
 agent 先看 [AGENTS.md](AGENTS.md)：哪類任務讀哪個檔案。
 
+[觀看 Agent 使用共享工作階段 skill](https://www.youtube.com/watch?v=A7YuiUoPKx4)，對 Stata 已載入的資料執行 do 檔、讀取執行回執，再停止第二項工作。
+
 ## 安裝 skill
 
 安裝與 runtime 分開：它不會更新 Workbench、重啟 backend，也不會聯絡別的 agent。
