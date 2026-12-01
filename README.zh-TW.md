@@ -24,6 +24,8 @@
 
 精確候選身分以 runtime-compatibility.json 為準；dev.9/0.2.0 的 Stop 雙 ID 缺陷保留為歷史，舊驗收不自動轉給本版。
 
+[觀看 Agent 使用共享工作階段 skill](https://www.youtube.com/watch?v=A7YuiUoPKx4)，對 Stata 已載入的資料執行 do 檔、讀取執行回執，再停止第二項工作。
+
 ## 安裝與檢查
 
 ```sh

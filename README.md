@@ -39,6 +39,8 @@ python3 -B "$WB_AGENT" reconcile --workflow /abs/receipts/stage01 --proposal-id 
 
 The workflow directory comes from the original run. Use the proposal ID returned for that workflow to read its decision. On Windows, invoke the same arguments with the installed Python and client paths shown in the [daily workflow](skills/stata-workbench-shared-session/references/daily-workflow.md).
 
+[Watch an agent use the shared-session skill](https://www.youtube.com/watch?v=A7YuiUoPKx4) to run a do-file against data already loaded in Stata, inspect the execution receipt and stop a second job.
+
 ## Install the skill
 
 Skill installation is distinct from extension/runtime installation. It neither
