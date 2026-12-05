@@ -9,13 +9,12 @@
 [![Skill and receipt controls](https://github.com/lzhs1995/stata-workbench-shared-session-skill/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/lzhs1995/stata-workbench-shared-session-skill/actions/workflows/check.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-39744b)](LICENSE)
 [![Runtime v0.1.3-rc.7.45 pre-release](https://img.shields.io/badge/runtime-v0.1.3--rc.7.45_pre--release-555)](https://github.com/lzhs1995/stata-workbench-shared-session/releases/tag/v0.1.3-rc.7.45)
-[![Skill 0.1.0-dev.8](https://img.shields.io/badge/skill-0.1.0--dev.8-356484)](runtime-compatibility.json)
 
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
 [Watch the demo](#demo) · [Install the skill](#install-the-skill) · [Limits](#boundaries) · [Checks](#checks)
 
-<!-- asset:pending assets/hero.svg -->
+<img src="assets/hero.svg" alt="Diagram: a person in the VS Code editor and an agent using tools/shared_stata.py --file send requests one at a time to one visible Stata Terminal; a successful run leaves runtime-execution.do, run.log and result.json, which scripts/rc745_receipt_check.py checks offline" width="900">
 
 </div>
 
@@ -57,7 +56,7 @@ preview and does not replace an existing research session.
 <a id="demo"></a>
 
 <a href="https://www.youtube.com/watch?v=A7YuiUoPKx4"><img src="https://i.ytimg.com/vi/A7YuiUoPKx4/maxresdefault.jpg" alt="Watch an agent use the shared-session skill" width="560"></a>
-<br><sub>Stata Workbench Skill: receipts, exit codes and Stop recovery (1:30) · English / 繁體中文 captions</sub>
+<br><sub>Stata Workbench Skill: receipts, exit codes and Stop recovery (1:30) · English / 繁體中文 captions · synthetic data</sub>
 
 [Watch an agent use the shared-session skill](https://www.youtube.com/watch?v=A7YuiUoPKx4) to run a do-file against data already loaded in Stata, inspect the execution receipt and stop a second job.
 
@@ -88,7 +87,7 @@ version directory is never overwritten.
 - The skill does not include the runtime. It works only in a Stata Workbench Shared Session the person already runs.
 - Platform results are those of the pinned runtime in `runtime-compatibility.json`: macOS arm64 and Windows 11 x64 were tested with the published VSIX; macOS Intel and Windows Server 2022 are covered by CI only; Windows 10, Windows on ARM and Linux are not verified.
 - The installer is covered by synthetic tests on Ubuntu and macOS CI. Installing on Windows is not covered by CI.
-- Agent checks so far are reading tests: a Claude Code subagent and a Codex session scored 19/20 and 17/20 on a 10-question operating test (pass line 16). A live run through an installed route by each agent product, and agents other than Claude Code and Codex, have not been checked.
+- Agent checks so far are reading tests: a Claude Code subagent and a Codex session read SKILL.md 0.1.0-dev.7 and scored 19/20 and 17/20 on a 10-question operating test (pass line 16, no zero on the safety questions). A live run through an installed route by each agent product, and agents other than Claude Code and Codex, have not been checked.
 - Read the rules in [AGENTS.md](AGENTS.md) under "Before you run anything" before the first run.
 
 ## Checks
@@ -109,7 +108,7 @@ tag, bundle, client constants, and the tag commit when the runtime root is a git
 checkout), or when it checked nothing. `vsixSha256` is compared only with a
 file passed by `--vsix`. Pins it could not compare are listed in `notChecked`.
 
-Without `--vsix`, a passing check prints JSON that starts like this:
+Without `--vsix`, and with the runtime root as a git checkout, a passing check prints JSON that includes these fields (excerpt):
 
 ```json
 {

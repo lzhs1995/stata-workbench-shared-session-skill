@@ -9,13 +9,12 @@
 [![Skill and receipt controls](https://github.com/lzhs1995/stata-workbench-shared-session-skill/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/lzhs1995/stata-workbench-shared-session-skill/actions/workflows/check.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-39744b)](LICENSE)
 [![Runtime v0.1.3-rc.7.45 pre-release](https://img.shields.io/badge/runtime-v0.1.3--rc.7.45_pre--release-555)](https://github.com/lzhs1995/stata-workbench-shared-session/releases/tag/v0.1.3-rc.7.45)
-[![Skill 0.1.0-dev.8](https://img.shields.io/badge/skill-0.1.0--dev.8-356484)](runtime-compatibility.json)
 
 [English](README.md) | 简体中文 | [繁體中文](README.zh-TW.md)
 
 [观看演示](#demo) · [安装 skill](#install) · [限制](#boundaries) · [检查](#checks)
 
-<!-- asset:pending assets/hero.svg -->
+<img src="assets/hero.svg" alt="示意图：VS Code 编辑器中的使用者，与通过 tools/shared_stata.py --file 提交的 Agent，逐一向同一个可见的 Stata Terminal 发出请求；成功运行留下 runtime-execution.do、run.log 与 result.json，由 scripts/rc745_receipt_check.py 离线核对" width="900">
 
 </div>
 
@@ -48,7 +47,7 @@ agent 先看 [AGENTS.md](AGENTS.md)：哪类任务读哪个文件。
 <a id="demo"></a>
 
 <a href="https://www.youtube.com/watch?v=A7YuiUoPKx4"><img src="https://i.ytimg.com/vi/A7YuiUoPKx4/maxresdefault.jpg" alt="观看 Agent 使用共享会话 skill" width="560"></a>
-<br><sub>Stata 共享会话实测：Codex 回执、退出码与 Stop 恢复（1:30）· English / 繁體中文字幕</sub>
+<br><sub>Stata 共享会话实测：Codex 回执、退出码与 Stop 恢复（1:30）· 英文 / 繁体中文字幕 · 合成数据</sub>
 
 [观看 Agent 使用共享会话 skill](https://www.youtube.com/watch?v=A7YuiUoPKx4)，对 Stata 已载入的数据运行 do 文件、读取执行回执，再停止第二项任务。
 
@@ -78,7 +77,7 @@ python3 -B scripts/install.py --prefix /absolute/skill-storage --apply
 - skill 不包含 runtime，只能在用户已在运行的 Stata Workbench Shared Session 里使用。
 - 平台结果指 `runtime-compatibility.json` 锁定的 runtime：macOS arm64 与 Windows 11 x64 用发布的 VSIX 测过；macOS Intel 与 Windows Server 2022 只有 CI；Windows 10、Windows on ARM 与 Linux 未验证。
 - 安装器的合成测试在 Ubuntu 与 macOS CI 上运行；Windows 上的安装不在 CI 范围内。
-- 目前的 agent 检查是阅读测试：Claude Code 子 agent 与 Codex 会话在 10 题操作测验中得 19/20 与 17/20（及格线 16）。各 agent 产品通过已安装路径的实际运行，以及 Claude Code、Codex 以外的 agent，都还没检查。
+- 目前的 agent 检查是阅读测试：Claude Code 子 agent 与 Codex 会话阅读 SKILL.md 0.1.0-dev.7 后，在 10 题操作测验中得 19/20 与 17/20（及格线 16，安全题不得零分）。各 agent 产品通过已安装路径的实际运行，以及 Claude Code、Codex 以外的 agent，都还没检查。
 - 第一次运行前，先读 [AGENTS.md](AGENTS.md) 的「Before you run anything」一节。
 
 <a id="checks"></a>
@@ -99,7 +98,7 @@ python3 -B scripts/runtime_contract_check.py --runtime-root /abs/runtime --vsix 
 tag、bundle、客户端常量，runtime 目录是 git checkout 时还有 tag 对应的提交）；什么都没检查到。
 `vsixSha256` 只和 `--vsix` 给出的文件比对。没能比对的锁定值列在 `notChecked` 里。
 
-不加 `--vsix` 时，检查通过的 JSON 开头如下：
+不加 `--vsix`、且 runtime 目录是 git checkout 时，检查通过的 JSON 包含以下字段（节选）：
 
 ```json
 {
