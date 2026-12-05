@@ -24,6 +24,8 @@ shell agent；不声称 Codex/Claude/Gemini/OpenCode/Copilot 全部已实测或�
 
 精确候选身份以 runtime-compatibility.json 为准；dev.9/0.2.0 的 Stop 双 ID 缺陷保留为历史，旧验收不自动转给本版。
 
+[观看 Agent 使用共享会话 skill](https://www.youtube.com/watch?v=A7YuiUoPKx4)，对 Stata 已载入的数据运行 do 文件、读取执行回执，再停止第二项任务。
+
 ## 安装与验证
 
 ```sh
