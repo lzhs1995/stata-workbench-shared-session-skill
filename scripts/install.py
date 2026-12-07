@@ -21,6 +21,37 @@ def journal(path, value):
         os.fsync(handle.fileno())
 
 
+def is_route_link(path):
+    return path.is_symlink() or (hasattr(path, "is_junction") and path.is_junction())
+
+
+def link_route(target, referent):
+    try:
+        target.symlink_to(referent, target_is_directory=True)
+    except OSError as error:
+        if os.name == "nt" and getattr(error, "winerror", None) == 1314:
+            import _winapi
+            _winapi.CreateJunction(str(referent), str(target))
+            return
+        raise
+
+
+def same_route_target(target, expected):
+    if not is_route_link(target):
+        return False
+    raw = os.readlink(target)
+    if os.name == "nt" and raw.startswith("\\\\?\\"):
+        raw = raw[4:]
+    return Path(raw) == expected
+
+
+def unlink_route(target):
+    if os.name == "nt" and hasattr(target, "is_junction") and target.is_junction() and not target.is_symlink():
+        os.rmdir(target)
+    else:
+        target.unlink()
+
+
 def install(prefix, user_root, apply=False):
     record = json.loads((ROOT / "runtime-compatibility.json").read_bytes())
     validation = _compatibility.report(record)
@@ -61,7 +92,7 @@ def install(prefix, user_root, apply=False):
     for target in (dest / "runtime-compatibility.json", dest / "skills/stata-workbench-shared-session/runtime-compatibility.json"):
         journal(target, record)
     for row in plan["routes"]:
-        row["existed"] = Path(row["path"]).exists() or Path(row["path"]).is_symlink()
+        row["existed"] = Path(row["path"]).exists() or is_route_link(Path(row["path"]))
     journal(dest / "installation-plan.json", plan)  # durable BEFORE any route mutation
     installed = []
     try:
@@ -69,12 +100,12 @@ def install(prefix, user_root, apply=False):
             target, backup = Path(row["path"]), Path(row["backup"])
             target.parent.mkdir(parents=True, exist_ok=True)
             backup.parent.mkdir(parents=True, exist_ok=True)
-            if backup.exists() or backup.is_symlink():
+            if backup.exists() or is_route_link(backup):
                 raise FileExistsError(str(backup))
-            if target.exists() or target.is_symlink():
-                target.rename(backup)  # symlink itself, never its referent
+            if target.exists() or is_route_link(target):
+                target.rename(backup)  # symlink/junction itself, never its referent
             installed.append(row)
-            target.symlink_to(dest / "skills/stata-workbench-shared-session", target_is_directory=True)
+            link_route(target, dest / "skills/stata-workbench-shared-session")
             journal(dest / ("route-%d.json" % index), row)
         journal(dest / "installation.json", plan)
     except Exception as error:
@@ -82,11 +113,11 @@ def install(prefix, user_root, apply=False):
         for row in reversed(installed):
             target, backup = Path(row["path"]), Path(row["backup"])
             try:
-                # Remove ONLY our exact newly installed link, never arbitrary data.
-                if target.is_symlink() and os.readlink(target) == str(dest / "skills/stata-workbench-shared-session"):
-                    target.unlink()
-                if backup.exists() or backup.is_symlink():
-                    if target.exists() or target.is_symlink():
+                # Remove ONLY our exact newly installed link/junction, never arbitrary data.
+                if same_route_target(target, dest / "skills/stata-workbench-shared-session"):
+                    unlink_route(target)
+                if backup.exists() or is_route_link(backup):
+                    if target.exists() or is_route_link(target):
                         raise RuntimeError("route concurrently changed; preserve both paths")
                     backup.rename(target)
                 rollback.append({"path": str(target), "restored": True})

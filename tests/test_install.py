@@ -42,10 +42,10 @@ class InstallerTests(unittest.TestCase):
             claude = root / ".claude/skills/stata-workbench-shared-session"
             claude.mkdir(parents=True); (claude / "SKILL.md").write_text("original")
             agents = root / ".agents/skills/stata-workbench-shared-session"
-            agents.parent.mkdir(parents=True); agents.symlink_to(claude)
+            agents.parent.mkdir(parents=True); installer.link_route(agents, claude)
             plan = installer.install(root / "store", root, True)
             self.assertEqual((Path(plan["routes"][0]["backup"]) / "SKILL.md").read_text(), "original")
-            self.assertTrue(Path(plan["routes"][1]["backup"]).is_symlink())
+            self.assertTrue(installer.is_route_link(Path(plan["routes"][1]["backup"])))
             self.assertEqual(claude.resolve(), agents.resolve())
             installed = claude.resolve() / "scripts"
             self.assertTrue((installed / "runtime_compatibility.py").is_file())
@@ -80,7 +80,7 @@ class InstallerTests(unittest.TestCase):
                 with self.assertRaises(OSError):
                     installer.install(root / "store", root, True)
             self.assertEqual((route / "SKILL.md").read_text(), "original")
-            self.assertFalse(route.is_symlink())
+            self.assertFalse(installer.is_route_link(route))
             dest = next(p for p in (root / "store").iterdir() if p.name != "route-backups")
             self.assertTrue((dest / "installation-plan.json").is_file())
             self.assertTrue((dest / "installation-failure.json").is_file())
