@@ -8,7 +8,7 @@
 
 [![Skill and receipt controls](https://github.com/lzhs1995/stata-workbench-shared-session-skill/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/lzhs1995/stata-workbench-shared-session-skill/actions/workflows/check.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-39744b)](LICENSE)
-![Runtime 0.2.1 candidate pending](https://img.shields.io/badge/runtime-0.2.1_candidate_pending-555)
+[![Runtime v0.2.1](https://img.shields.io/badge/runtime-v0.2.1-39744b)](https://github.com/lzhs1995/stata-workbench-shared-session/releases/tag/v0.2.1)
 
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
@@ -18,11 +18,12 @@ English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
 </div>
 
-Skill **0.1.0-dev.10** describes the ordinary-window **Shared Session 0.2.1
-candidate**. The exact candidate commit and bundle/VSIX hashes are recorded in
-[runtime-compatibility.json](runtime-compatibility.json); the release tag and
-live compatibility remain **pending**. This is not a released or live-accepted
-pairing; there is no asserted public 0.2.1 download URL.
+Skill **0.1.0-dev.10** ([prerelease](https://github.com/lzhs1995/stata-workbench-shared-session-skill/releases/tag/v0.1.0-dev.10)) pairs with the ordinary-window
+**Shared Session [v0.2.1](https://github.com/lzhs1995/stata-workbench-shared-session/releases/tag/v0.2.1)**.
+[runtime-compatibility.json](runtime-compatibility.json) pins the release tag,
+commit and bundle/VSIX hashes and lists the reviewed acceptance evidence. The
+SKILL.md packaged in dev.10 keeps its pre-release wording ("0.2.1 candidate",
+"pending"); where the two differ, the compatibility record is authoritative.
 
 Start at [SKILL.md](skills/stata-workbench-shared-session/SKILL.md),
 [agent onboarding](AGENTS.md) ([中文](AGENTS.zh-CN.md)), and
@@ -36,12 +37,12 @@ work within each session is serial. The seven public commands are sessions,
 status, run, stop, propose-edit, reconcile and continue. Unknown execution is
 not retried. Human diff Accept writes only; Stop or Accept never triggers an
 automatic run. See [host rules](skills/stata-workbench-shared-session/references/host-entry.md)
-for Codex, Claude Code and generic shell-capable hosts. No native hooks or
-actual-host acceptance are claimed for this candidate.
+for Codex, Claude Code and generic shell-capable hosts. No native hooks are
+claimed, and the host checks were read-only (see [Limits](#boundaries)).
 
-## Reviewed candidate package
+## Reviewed release package
 
-Skill 0.1.0-dev.10 targets the 0.2.1 Stop-binding successor. Exact candidate commit and package hashes are recorded in `runtime-compatibility.json` when available. Release tag, installation and full compatibility remain pending. The historical dev.9/0.2.0 candidate has a known request-ID/run-ID mismatch; preserve its receipts and use the selected installed client only after its exact build is verified.
+Skill 0.1.0-dev.10 targets the 0.2.1 Stop-binding successor. The release tag, commit and package hashes are pinned in `runtime-compatibility.json`. The historical dev.9/0.2.0 candidate has a known request-ID/run-ID mismatch; preserve its receipts and use the selected installed client only after its exact build is verified.
 
 Use the client in the chosen window's installed extension. With the path to that client in `WB_AGENT`, use the following commands in a shell. Replace the session, workflow directory, content file and proposal ID with the values for the active task.
 
@@ -103,16 +104,16 @@ Figure 2 and the list below show the historical rc.7.45 route. On the 0.2.1 rout
 > Read AGENTS.md in https://github.com/lzhs1995/stata-workbench-shared-session-skill. Run the installer as a dry run and show me the proposed route changes before anything is applied.
 
 Skill installation is distinct from extension/runtime installation. It neither
-launches Stata/VS Code nor installs the licensed runtime. In this pending
-candidate the following command only reports the plan and blocking fields:
+launches Stata/VS Code nor installs the licensed runtime. Without `--apply`
+the following command only reports the plan:
 
 ```sh
 python3 -B scripts/install.py --prefix /absolute/skill-storage
 ```
 
-Apply is refused before any destination or route mutation until the supervisor
-completes the release tag and reviewed acceptance record. Once pinned, an explicitly requested installation
-uses the same command with `--apply`. The installer validates manifest structure;
+The dev.10 record is pinned, so an explicitly requested installation uses the
+same command with `--apply`. For a record that is still pending, apply is refused
+before any destination or route mutation. The installer validates manifest structure;
 it does not prove that the local extension or platform has passed acceptance.
 
 It copies the current skill plus its compatibility record and validator into
@@ -126,9 +127,9 @@ A plain copy of the installed skill keeps its compatibility record beside SKILL.
 ## Limits
 
 - The skill does not include the runtime. It works only in a Stata Workbench Shared Session the person already runs.
-- Platform and host acceptance of the 0.2.1 candidate is pending; `runtime-compatibility.json` records what is pinned so far. The platform results in the [rc.7.45 record](archive/rc745/README.md) do not apply to 0.2.1.
+- Acceptance of 0.2.1 is recorded in `runtime-compatibility.json`. On macOS, a person and an agent shared one session through four scenarios: shared memory, Stop then continue, diff proposals, and closing one window while the other keeps its session. Windows passed deployment, the skill tests and a live two-window check. Codex, Claude Code, Gemini (Antigravity), OpenCode and Copilot each ran only the read-only `sessions` and `status` commands through the installed client. The platform results in the [rc.7.45 record](archive/rc745/README.md) do not apply to 0.2.1.
 - The installer is covered by synthetic tests on Ubuntu and macOS CI. Installing on Windows is not covered by CI.
-- Agent checks so far are reading tests: a Claude Code subagent and a Codex session read SKILL.md 0.1.0-dev.7 and scored 19/20 and 17/20 on a 10-question operating test (pass line 16, no zero on the safety questions). A live run through an installed route by each agent product, and agents other than Claude Code and Codex, have not been checked.
+- Earlier reading tests: a Claude Code subagent and a Codex session read SKILL.md 0.1.0-dev.7 and scored 19/20 and 17/20 on a 10-question operating test (pass line 16, no zero on the safety questions). A run, Stop or edit proposal started from each of the five agent products has not been checked separately.
 - Read [AGENTS.md](AGENTS.md) before the first run.
 
 <a id="checks"></a>
@@ -157,11 +158,11 @@ previous bytes solely for historical use. Its profile/port route, receipt
 checkers and platform/readability evidence do not apply to 0.2.1.
 
 <img src="assets/hero-rc745.svg" alt="Diagram: a person in the VS Code editor and an agent using tools/shared_stata.py --file send requests one at a time to one visible Stata Terminal; a successful run leaves runtime-execution.do, run.log and result.json, which scripts/rc745_receipt_check.py checks offline" width="900">
-<br><sub>The figure shows the historical rc.7.45 route: the agent sent a saved do-file with shared_stata.py and an offline checker read the receipt. The 0.2.1 candidate uses the installed extension's tools/workbench_agent.py instead (see SKILL.md).</sub>
+<br><sub>The figure shows the historical rc.7.45 route: the agent sent a saved do-file with shared_stata.py and an offline checker read the receipt. Runtime 0.2.1 uses the installed extension's tools/workbench_agent.py instead (see SKILL.md).</sub>
 
 | Repository | Role |
 | --- | --- |
-| [Shared Session](https://github.com/lzhs1995/stata-workbench-shared-session) | Runtime and versioned releases; 0.2.1 is the current candidate target |
+| [Shared Session](https://github.com/lzhs1995/stata-workbench-shared-session) | Runtime and versioned releases; v0.2.1 is the current pinned release |
 | [Operating skill](https://github.com/lzhs1995/stata-workbench-shared-session-skill) | Separately versioned instructions and compatibility gates |
 | [Next](https://github.com/lzhs1995/stata-workbench-next) | Historical development preview; its evidence is not daily 0.2.1 acceptance |
 

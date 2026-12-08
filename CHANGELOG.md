@@ -1,3 +1,10 @@
+## Unreleased — front-page docs after the v0.2.1 release, 2026-12-10
+
+- Mark runtime v0.2.1 and skill 0.1.0-dev.10 as released in the READMEs and
+  AGENTS files, describe the recorded acceptance and its read-only host checks,
+  and note that the packaged dev.10 SKILL.md keeps its pre-release wording.
+  The skill package, compatibility record and installer are unchanged.
+
 ## Unreleased dev.10 candidate pairing, 2026-11-30
 
 - Bind the candidate to runtime commit `88766f0b` and the macOS ARM VSIX
