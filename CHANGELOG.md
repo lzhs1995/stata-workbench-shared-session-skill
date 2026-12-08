@@ -1,4 +1,4 @@
-## Unreleased — front-page docs after the v0.2.1 release, 2026-12-10
+## Unreleased — front-page docs after the v0.2.1 release, 2026-12-09
 
 - Mark runtime v0.2.1 and skill 0.1.0-dev.10 as released in the READMEs and
   AGENTS files, describe the recorded acceptance and its read-only host checks,
