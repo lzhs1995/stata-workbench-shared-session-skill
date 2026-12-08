@@ -8,7 +8,7 @@
 
 [![Skill and receipt controls](https://github.com/lzhs1995/stata-workbench-shared-session-skill/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/lzhs1995/stata-workbench-shared-session-skill/actions/workflows/check.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-39744b)](LICENSE)
-![Runtime 0.2.1 candidate pending](https://img.shields.io/badge/runtime-0.2.1_candidate_pending-555)
+[![Runtime v0.2.1](https://img.shields.io/badge/runtime-v0.2.1-39744b)](https://github.com/lzhs1995/stata-workbench-shared-session/releases/tag/v0.2.1)
 
 [English](README.md) | 简体中文 | [繁體中文](README.zh-TW.md)
 
@@ -18,10 +18,11 @@
 
 </div>
 
-本版 **0.1.0-dev.10** 面向普通窗口 **Shared Session 0.2.1 candidate**。
-精确候选 commit 和 bundle/VSIX SHA 已记录于
-[runtime-compatibility.json](runtime-compatibility.json)；发布 tag 和 live 兼容验收仍为
-**pending**。不是已发布或已完成 live 验收的配对，也不提供未经确认的 0.2.1 下载链接。
+本版 **0.1.0-dev.10**（[预发布](https://github.com/lzhs1995/stata-workbench-shared-session-skill/releases/tag/v0.1.0-dev.10)）配套普通窗口
+**Shared Session [v0.2.1](https://github.com/lzhs1995/stata-workbench-shared-session/releases/tag/v0.2.1)**。
+[runtime-compatibility.json](runtime-compatibility.json) 锁定发布 tag、commit 和 bundle/VSIX SHA，
+并列出已审的验收证据。dev.10 打包的 SKILL.md 仍沿用发布前的「0.2.1 candidate / pending」措辞；
+两者不一致时以兼容记录为准。
 
 先读 [中文 agent 入口](AGENTS.zh-CN.md)、[SKILL.md](skills/stata-workbench-shared-session/SKILL.md)
 和[双平台例子](skills/stata-workbench-shared-session/references/daily-workflow.md)。
@@ -33,12 +34,12 @@
 保留原 workflow/回执；未知执行不重试。dirty/version/SHA/diff 人工 Accept 只写文件，
 Stop 或 Accept 后不自动运行；continue 必须是新用户意图且明确选择已保存的阶段文件。
 [双语 host 规则](skills/stata-workbench-shared-session/references/host-entry.md) 适用于
-shell agent；不声称 Codex/Claude/Gemini/OpenCode/Copilot 全部已实测或安装原生钩子。
+shell agent；五个 host 只做过只读检查（见[限制](#boundaries)），也不声称安装原生钩子。
 
 
-本机候选技能版本为 0.1.0-dev.10，面向 0.2.1 Stop 绑定修复。当前实际平台与 host 验收仍 pending。正常查询与修改命令见 [操作指南](skills/stata-workbench-shared-session/SKILL.md)。
+技能版本 0.1.0-dev.10 面向 0.2.1 Stop 绑定修复，验收记录见[限制](#boundaries)。正常查询与修改命令见 [操作指南](skills/stata-workbench-shared-session/SKILL.md)。
 
-精确候选身份以 runtime-compatibility.json 为准；dev.9/0.2.0 的 Stop 双 ID 缺陷保留为历史，旧验收不自动转给本版。
+精确版本身份以 runtime-compatibility.json 为准；dev.9/0.2.0 的 Stop 双 ID 缺陷保留为历史，旧验收不自动转给本版。
 
 <a id="demo"></a>
 
@@ -98,8 +99,8 @@ python3 -B -m unittest discover -s tests -p 'test_install.py' -v
 python3 -B scripts/runtime_contract_check.py --runtime-root /abs/candidate --guide-only
 ```
 
-安装器默认只列计划。pending 时 `--apply` 在任何写入前拒绝；主管补齐发布 tag 和已审验收记录后
-才可按明确安装任务执行。安装器只验证兼容记录结构，不证明本地 runtime 或实际平台验收。
+安装器默认只列计划。dev.10 的兼容记录已锁定，明确要求安装时加 `--apply`；记录仍为 pending 时，
+`--apply` 在任何写入前拒绝。安装器只验证兼容记录结构，不证明本地 runtime 或实际平台验收。
 当前 skill 自带兼容记录和校验器，已有版本不覆盖，原路由备份置于技能扫描目录之外。
 不触碰扩展、研究会话或 licensed runtime。guide-only 只验证文档接口；最终核对必须用
 完整 pins、相同 checkout 和 `--vsix` 指定的已审查 VSIX，见 [英文说明](README.md#checks-and-final-pinning)。
@@ -109,16 +110,16 @@ python3 -B scripts/runtime_contract_check.py --runtime-root /abs/candidate --gui
 ## 限制
 
 - skill 不包含 runtime，只能在用户已在运行的 Stata Workbench Shared Session 里使用。
-- 0.2.1 候选的平台与 host 验收仍为 pending，`runtime-compatibility.json` 记录目前的锁定值；[rc.7.45 记录](archive/rc745/README.md) 的平台结果不适用于 0.2.1。
+- 0.2.1 的验收记录在 `runtime-compatibility.json`。macOS 上由人与 agent 共用同一会话完成四个场景：共享内存、Stop 后继续、diff 提案、关闭一个窗口而另一个窗口保留会话。Windows 通过部署、skill 测试和双窗口实测。Codex、Claude Code、Gemini（Antigravity）、OpenCode、Copilot 各自只经已安装客户端运行了只读的 `sessions` 与 `status`。[rc.7.45 记录](archive/rc745/README.md) 的平台结果不适用于 0.2.1。
 - 安装器的合成测试在 Ubuntu 与 macOS CI 上运行；Windows 上的安装不在 CI 范围内。
-- 目前的 agent 检查是阅读测试：Claude Code 子 agent 与 Codex 会话阅读 SKILL.md 0.1.0-dev.7 后，在 10 题操作测验中得 19/20 与 17/20（及格线 16，安全题不得零分）。各 agent 产品通过已安装路径的实际运行，以及 Claude Code、Codex 以外的 agent，都还没检查。
+- 此前的阅读测试：Claude Code 子 agent 与 Codex 会话阅读 SKILL.md 0.1.0-dev.7 后，在 10 题操作测验中得 19/20 与 17/20（及格线 16，安全题不得零分）。五个 agent 产品各自发起的运行、Stop 或修改提案尚未单独检查。
 - 第一次运行前，先读 [中文 agent 入口](AGENTS.zh-CN.md)。
 
 [旧 rc.7.45 指南](archive/rc745/README.md) 和旧 checker 仅供历史证据，未随当前 skill 安装；
-旧平台/阅读测试不是此候选验收。仓库不得加入研究数据、日志、私密回执、凭据或本机身份。
+旧平台/阅读测试不是 0.2.1 验收。仓库不得加入研究数据、日志、私密回执、凭据或本机身份。
 
 <img src="assets/hero-rc745.svg" alt="示意图：VS Code 编辑器中的使用者，与通过 tools/shared_stata.py --file 提交的 Agent，逐一向同一个可见的 Stata Terminal 发出请求；成功运行留下 runtime-execution.do、run.log 与 result.json，由 scripts/rc745_receipt_check.py 离线核对" width="900">
-<br><sub>示意图为历史 rc.7.45 路线：agent 用 shared_stata.py 提交已保存的 do 文件，离线 checker 核对回执。0.2.1 候选改用已安装扩展的 tools/workbench_agent.py，见 SKILL.md。</sub>
+<br><sub>示意图为历史 rc.7.45 路线：agent 用 shared_stata.py 提交已保存的 do 文件，离线 checker 核对回执。0.2.1 改用已安装扩展的 tools/workbench_agent.py，见 SKILL.md。</sub>
 
 ## 相关项目
 

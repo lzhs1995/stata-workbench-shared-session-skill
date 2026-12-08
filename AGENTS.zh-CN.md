@@ -1,13 +1,13 @@
-# Agent 入口 — Shared Session 0.2.1 candidate
+# Agent 入口 — Shared Session 0.2.1
 
 [English](AGENTS.md) | 简体中文
 
 先读 [SKILL.md](skills/stata-workbench-shared-session/SKILL.md)，再读
 [双平台操作例子](skills/stata-workbench-shared-session/references/daily-workflow.md)
 和[双语 host 规则](skills/stata-workbench-shared-session/references/host-entry.md)。
-本版 skill 为 0.1.0-dev.10；精确候选 commit 和 bundle/VSIX SHA 已记录，
-发布 tag 和此候选实际平台/host 兼容验收仍 pending。
-不提供虚构的 0.2.1 发布链接。兼容性见 runtime-compatibility.json，pending 时安装器拒绝 apply。
+本版 skill 为 0.1.0-dev.10，runtime-compatibility.json 已锁定 runtime v0.2.1 的发布 tag、
+commit 和 bundle/VSIX SHA，并列出已审验收证据。打包的 SKILL.md 仍沿用发布前的 pending 措辞，
+以兼容记录为准。记录仍为 pending 时安装器拒绝 apply。
 
 通过 `code --locate-extension lzhs1995.stata-workbench-shared-session` 找到已安装的
 `tools/workbench_agent.py`，不用旧 tag checkout 的客户端代替。用户手动启动预期的
@@ -20,6 +20,6 @@ Workbench Stop。目标源码必须经 dirty/version/SHA 检查和人的 diff Ac
 直接写目标文件绕过。Accept 只写文件，不运行。Stop 后继续需要新用户意图和明确
 选定的已保存文件，不能推测续跑行号。host 规则不是 OS 文件写入沙箱。
 
-Codex/Claude 使用相同 shell CLI。Gemini/OpenCode/Copilot 可读同一通用说明，但
-不能声称各 host 已完成发现、执行或人工交互验收。旧 rc.7.45 阅读测试/平台结果仅属
+Codex/Claude 使用相同 shell CLI。Gemini/OpenCode/Copilot 可读同一通用说明。五个 host
+只做过只读 sessions/status 检查，不能声称各 host 已完成执行或人工交互验收。旧 rc.7.45 阅读测试/平台结果仅属
 [历史归档](archive/rc745/README.md)。修改规则和离线命令见 [AGENTS.md](AGENTS.md)。
