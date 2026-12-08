@@ -7,6 +7,14 @@ remain pending. A reviewed local VSIX and its SHA must come from the
 release supervisor. No public 0.2.1 release/download URL is asserted. Installing
 the extension does not provision or verify the licensed Stata service runtime.
 
+> **Where to type Stata commands / Stata Terminal 位置.** In VS Code, `Stata Terminal` is a
+> Webview tab in the editor area at the top. Open it with `Cmd+Shift+C` (Windows:
+> `Ctrl+Shift+C`); in a `.do` file, `Cmd+Shift+D` (Windows: `Ctrl+Shift+D`) runs the
+> file there. Do not type Stata `do` commands in the OS shell terminal in the bottom panel.
+>
+> VS Code 的 `Stata Terminal` 是上方编辑器区 Webview 标签页（`Cmd+Shift+C` 或 `.do` 内
+> `Cmd+Shift+D`），勿在底部 OS Shell 终端输入 Stata `do` 命令。
+
 ## Select this window's runtime source
 
 Use an already trusted local workspace and review its settings before Start.

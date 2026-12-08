@@ -1,8 +1,20 @@
-# Stata Workbench Shared Session — operating skill
+<div align="center">
 
 <img src="media/icon.png" alt="Operating skill guide icon" width="96">
 
+# Stata Workbench Shared Session — operating skill
+
+**An agent skill for running Stata inside your existing Stata Workbench Shared Session, so you and the agent share one visible session and every run leaves a receipt.**
+
+[![Skill and receipt controls](https://github.com/lzhs1995/stata-workbench-shared-session-skill/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/lzhs1995/stata-workbench-shared-session-skill/actions/workflows/check.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-39744b)](LICENSE)
+![Runtime 0.2.1 candidate pending](https://img.shields.io/badge/runtime-0.2.1_candidate_pending-555)
+
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+
+[Watch the demo](#demo) · [Install the skill](#install-the-skill) · [Limits](#boundaries) · [Checks](#checks)
+
+</div>
 
 Skill **0.1.0-dev.10** describes the ordinary-window **Shared Session 0.2.1
 candidate**. The exact candidate commit and bundle/VSIX hashes are recorded in
@@ -39,9 +51,18 @@ python3 -B "$WB_AGENT" reconcile --workflow /abs/receipts/stage01 --proposal-id 
 
 The workflow directory comes from the original run. Use the proposal ID returned for that workflow to read its decision. On Windows, invoke the same arguments with the installed Python and client paths shown in the [daily workflow](skills/stata-workbench-shared-session/references/daily-workflow.md).
 
+<a id="demo"></a>
+
+<a href="https://www.youtube.com/watch?v=A7YuiUoPKx4"><img src="https://i.ytimg.com/vi/A7YuiUoPKx4/maxresdefault.jpg" alt="Watch an agent use the shared-session skill" width="560"></a>
+<br><sub>Stata Workbench Skill: receipts, exit codes and Stop recovery (1:30) · English / 繁體中文 captions · synthetic data</sub>
+
 [Watch an agent use the shared-session skill](https://www.youtube.com/watch?v=A7YuiUoPKx4) to run a do-file against data already loaded in Stata, inspect the execution receipt and stop a second job.
 
 ## Install the skill
+
+**Ask your agent**
+
+> Read AGENTS.md in https://github.com/lzhs1995/stata-workbench-shared-session-skill. Run the installer as a dry run and show me the proposed route changes before anything is applied.
 
 Skill installation is distinct from extension/runtime installation. It neither
 launches Stata/VS Code nor installs the licensed runtime. In this pending
@@ -61,6 +82,18 @@ It copies the current skill plus its compatibility record and validator into
 routes are backed up outside skill discovery folders; installed versions are
 never overwritten. Historical rc.7.45 checkers are not shipped on this route.
 A plain copy of the installed skill keeps its compatibility record beside SKILL.md.
+
+<a id="boundaries"></a>
+
+## Limits
+
+- The skill does not include the runtime. It works only in a Stata Workbench Shared Session the person already runs.
+- Platform and host acceptance of the 0.2.1 candidate is pending; `runtime-compatibility.json` records what is pinned so far. The platform results in the [rc.7.45 record](archive/rc745/README.md) do not apply to 0.2.1.
+- The installer is covered by synthetic tests on Ubuntu and macOS CI. Installing on Windows is not covered by CI.
+- Agent checks so far are reading tests: a Claude Code subagent and a Codex session read SKILL.md 0.1.0-dev.7 and scored 19/20 and 17/20 on a 10-question operating test (pass line 16, no zero on the safety questions). A live run through an installed route by each agent product, and agents other than Claude Code and Codex, have not been checked.
+- Read [AGENTS.md](AGENTS.md) before the first run.
+
+<a id="checks"></a>
 
 ## Checks and final pinning
 
@@ -85,6 +118,9 @@ The [rc.7.45 guide and compatibility record](archive/rc745/README.md) preserve
 previous bytes solely for historical use. Its profile/port route, receipt
 checkers and platform/readability evidence do not apply to 0.2.1.
 
+<img src="assets/hero.svg" alt="Diagram: a person in the VS Code editor and an agent using tools/shared_stata.py --file send requests one at a time to one visible Stata Terminal; a successful run leaves runtime-execution.do, run.log and result.json, which scripts/rc745_receipt_check.py checks offline" width="900">
+<br><sub>The figure shows the historical rc.7.45 route: the agent sent a saved do-file with shared_stata.py and an offline checker read the receipt. The 0.2.1 candidate uses the installed extension's tools/workbench_agent.py instead (see SKILL.md).</sub>
+
 | Repository | Role |
 | --- | --- |
 | [Shared Session](https://github.com/lzhs1995/stata-workbench-shared-session) | Runtime and versioned releases; 0.2.1 is the current candidate target |
@@ -93,3 +129,11 @@ checkers and platform/readability evidence do not apply to 0.2.1.
 
 This repository contains instructions, offline controls and synthetic tests.
 Keep research data, logs, private receipts, credentials and local identities out.
+
+## Related projects
+
+- [clauder-rstudio-workbench](https://github.com/lzhs1995/clauder-rstudio-workbench): an RStudio agent workbench with the ClaudeR connection, compareGroups tables and paired CMAverse mediation.
+- [mplus-methods-notes](https://github.com/lzhs1995/mplus-methods-notes): teaching notes and synthetic Mplus examples.
+- [thesis-refiner](https://github.com/lzhs1995/thesis-refiner): evidence-traced thesis refinement, with NotebookLM review of a frozen PDF and local verification.
+
+[MIT License](LICENSE)

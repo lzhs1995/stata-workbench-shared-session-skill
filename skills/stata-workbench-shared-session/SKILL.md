@@ -16,6 +16,14 @@ while the record is pending. The release supervisor must confirm the release
 tag against the same commit and add reviewed acceptance evidence; never
 substitute historical rc.7.45 or Next evidence.
 
+> **Where to type Stata commands / Stata Terminal 位置.** In VS Code, `Stata Terminal` is a
+> Webview tab in the editor area at the top. Open it with `Cmd+Shift+C` (Windows:
+> `Ctrl+Shift+C`); in a `.do` file, `Cmd+Shift+D` (Windows: `Ctrl+Shift+D`) runs the
+> file there. Do not type Stata `do` commands in the OS shell terminal in the bottom panel.
+>
+> VS Code 的 `Stata Terminal` 是上方编辑器区 Webview 标签页（`Cmd+Shift+C` 或 `.do` 内
+> `Cmd+Shift+D`），勿在底部 OS Shell 终端输入 Stata `do` 命令。
+
 Read [daily workflow](references/daily-workflow.md) for macOS/Windows discovery,
 complete command examples and outcome handling, and
 [host entry](references/host-entry.md) for English/Chinese host instructions.
