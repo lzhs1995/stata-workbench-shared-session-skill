@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="850" viewBox="0 0 1240 850" role="img" aria-labelledby="title description">
+  <title id="title">How the shared-session skill works</title>
+  <desc id="description">The skill repository supplies an installer and an offline compatibility check. In a separate, running Workbench, the client sends a saved do-file to the VS Code bridge. After execution in the shared Stata session, the client writes a private receipt. An offline checker verifies the recorded execution and identity.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8" fill="#435862"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#152e38}
+      .h{font-size:36px;font-weight:700}.section{font-size:21px;font-weight:700}
+      .label{font-size:21px;font-weight:700}.code{font-family:Menlo,Consolas,monospace;font-size:18px;font-weight:600}
+      .body{font-size:17px}.note{font-size:15px;fill:#3e565c}
+      .band{fill:#fff;stroke:#c8d3d5;stroke-width:1.5}
+      .skill{fill:#e2edfa;stroke:#7094bb}.run{fill:#e3f2ed;stroke:#64a68e}.file{fill:#f4eaf5;stroke:#ac85ad}
+      .edge,.read{fill:none;stroke:#435862;stroke-width:2.1;stroke-linejoin:round;marker-end:url(#arrow)}
+      .read{stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <rect width="1240" height="850" fill="#f3f6f5"/>
+  <text x="34" y="52" class="h">How the shared-session skill works</text>
+  <text x="36" y="82" class="body">Skill 0.1.0-dev.8  /  Workbench v0.1.3-rc.7.45 pre-release</text>
+
+  <rect x="28" y="107" width="1184" height="212" rx="8" class="band"/>
+  <text x="49" y="139" class="section">Skill repository</text>
+  <rect x="49" y="165" width="352" height="123" rx="5" class="skill"/>
+  <text x="65" y="194" class="code">scripts/install.py</text>
+  <text x="65" y="224" class="body">Preview the plan. On apply, copy</text>
+  <text x="65" y="248" class="body">the skill and checkers, then link</text>
+  <text x="65" y="272" class="body">Claude, Codex and .agents routes.</text>
+  <rect x="448" y="165" width="315" height="123" rx="5" class="file"/>
+  <text x="465" y="195" class="code">runtime-compatibility.json</text>
+  <text x="465" y="225" class="body">Skill version and runtime pins</text>
+  <text x="465" y="251" class="body">Tag, commit, bundle and VSIX hashes</text>
+  <rect x="813" y="165" width="378" height="123" rx="5" class="skill"/>
+  <text x="830" y="195" class="code">runtime_contract_check.py</text>
+  <text x="830" y="225" class="body">Read skill docs and a runtime checkout.</text>
+  <text x="830" y="249" class="body">Check flags, commands and pins.</text>
+  <text x="830" y="273" class="body">VSIX hash needs a supplied VSIX file.</text>
+  <path class="read" d="M448 220H403"/>
+  <path class="read" d="M763 220H811"/>
+
+  <rect x="28" y="338" width="1184" height="223" rx="8" class="band"/>
+  <text x="49" y="371" class="section">Live execution in the companion runtime</text>
+  <text x="49" y="397" class="note">The user already has a visible Workbench session open. Shown here: one successful file submission.</text>
+  <rect x="49" y="419" width="308" height="110" rx="5" class="run"/>
+  <text x="64" y="451" class="code">tools/shared_stata.py</text>
+  <text x="64" y="481" class="body">Agent client, using --file</text>
+  <text x="64" y="506" class="body">Freeze the saved do-file bytes.</text>
+  <rect x="476" y="419" width="343" height="110" rx="5" class="run"/>
+  <text x="493" y="451" class="label">VS Code / Workbench</text>
+  <text x="493" y="481" class="code">POST /run-command</text>
+  <text x="493" y="506" class="body">Loopback bridge into Stata Terminal</text>
+  <rect x="910" y="419" width="281" height="110" rx="5" class="run"/>
+  <text x="926" y="451" class="label">Stata session</text>
+  <text x="926" y="481" class="body">The running backend shares</text>
+  <text x="926" y="506" class="body">the user's in-memory data.</text>
+  <path class="edge" d="M357 450H473"/><text x="375" y="439" class="note">one POST</text>
+  <path class="read" d="M476 505H360"/><text x="383" y="494" class="note">response</text>
+  <path class="edge" d="M819 450H908"/><text x="831" y="439" class="note">execute</text>
+  <path class="read" d="M910 505H822"/><text x="835" y="494" class="note">output</text>
+
+  <rect x="28" y="582" width="1184" height="183" rx="8" class="band"/>
+  <text x="555" y="611" class="section">Offline receipt verification</text>
+  <rect x="49" y="617" width="444" height="122" rx="5" class="file"/>
+  <text x="66" y="646" class="label">Private receipt directory</text>
+  <text x="66" y="674" class="code">wire-request.json  /  result.json</text>
+  <text x="66" y="698" class="code">run.log  /  response.json</text>
+  <text x="66" y="723" class="note">For --file: runtime-execution.do + execution-source.json</text>
+  <path class="read" d="M204 529V615"/>
+  <rect x="652" y="629" width="539" height="110" rx="5" class="skill"/>
+  <text x="670" y="660" class="code">scripts/rc745_receipt_check.py</text>
+  <text x="670" y="687" class="body">Verify hashes, completion markers, return code,</text>
+  <text x="670" y="712" class="body">backend identity, one POST and zero retries. Report PASS or FAIL.</text>
+  <path class="read" d="M493 685H649"/><text x="512" y="672" class="note">receipt contents</text>
+
+  <rect x="44" y="799" width="15" height="15" class="skill"/><text x="68" y="813" class="note">Skill tools</text>
+  <rect x="180" y="799" width="15" height="15" class="run"/><text x="204" y="813" class="note">Live runtime</text>
+  <rect x="334" y="799" width="15" height="15" class="file"/><text x="358" y="813" class="note">Files</text>
+  <path class="edge" d="M494 807H539"/><text x="552" y="813" class="note">Request</text>
+  <path class="read" d="M691 807H736"/><text x="749" y="813" class="note">Result or data read (source to reader)</text>
+</svg>
