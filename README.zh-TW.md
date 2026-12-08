@@ -53,21 +53,27 @@ agent 先看 [AGENTS.md](AGENTS.md)：哪類任務讀哪個檔案。
 
 ## 功能
 
-![三個示範畫面顯示 Stata Terminal、送出 inspect.do、四筆合成分數及離線檢查](assets/features.png)
+![三張 VS Code 原始錄影截圖顯示四筆分數、執行中的迴圈及停止通知；下方分別摘錄紀錄檔和離線檢查結果。](assets/features.png)
 
-*圖 1. 取自[已發布的示範影片](https://www.youtube.com/watch?v=A7YuiUoPKx4)的 00:25、00:37 與 00:57。影片並列 VS Code 實拍畫面與指令、紀錄檔及檢查結果的摘錄。四筆分數皆為合成資料（synthetic data）。*
+*圖 1. 三張截圖均裁自[公開示範影片](https://www.youtube.com/watch?v=A7YuiUoPKx4)使用的原始 VS Code 錄影，時間為原片時間。四筆分數皆為合成資料（synthetic data）。截圖下方的文字取自檢查分數那次執行的紀錄檔和離線核驗紀錄。*
 
-### 1. 將已儲存的 do 檔送入開啟中的工作階段
+<a id="1-將已儲存的-do-檔送入開啟中的工作階段"></a>
 
-00:25，`shared_stata.py --file inspect.do` 將程式送入 VS Code 已開啟的 Stata 工作階段。程式請 Stata 彙整 `score`，可直接使用操作者剛載入的資料，無須再次匯入。
+### 1. 在 Stata Terminal 讀取四筆分數
 
-### 2. 從執行紀錄讀取結果
+00:26.008，終端顯示 `setup-film.do` 的傳回碼為 0，並列出 2、4、6、8。隨後，agent 將 `inspect.do` 送入同一個工作階段。`run.log` 記錄了 `N=4 mean=5`，這行輸出收錄於 `evidence/execution-excerpts.json`。
 
-00:37，`run.log` 顯示 `N=4 mean=5`。示範中的四筆分數為 2、4、6、8。紀錄檔給出樣本數與平均數，執行回執則記下這行輸出對應哪一次請求。
+<a id="2-從執行紀錄讀取結果"></a>
 
-### 3. 離線核對實際執行的檔案
+### 2. 觀察第二個任務的執行過程
 
-00:57，檢查程式輸出 `PASS`、`logHashMatches true` 與 `executedBytesMatch true`。它讀取已儲存的執行證據，無須重跑程式。若執行結果不明，請保留回執並查明原因。[回執說明](skills/stata-workbench-shared-session/references/receipts-rc745.md)
+00:39.082，終端顯示一筆分數已更動。第二個任務進入迴圈，印出 `DEMO_LOOP_STARTED`。操作者可根據輸出確認執行中的任務，再按 Stop。
+
+<a id="3-離線核對實際執行的檔案"></a>
+
+### 3. 讀取停止通知與工作階段狀態
+
+00:50.012，Workbench 通知已停止請求，並說明若執行前有檢查點便已還原；狀態列顯示 `Stata: IDLE`。另列的 `evidence/offline-check.json` 摘錄對應**較早檢查分數的那次執行**：紀錄檔雜湊與實際執行的檔案位元組均相符，檢查結果為 `PASS`。[回執說明](skills/stata-workbench-shared-session/references/receipts-rc745.md)
 
 ## 架構
 
@@ -172,7 +178,7 @@ tag、bundle、用戶端常數，runtime 目錄是 git checkout 時還有 tag �
 
 [執行端點](https://github.com/ZihaoVistonWang/Stata-AI-Skill/blob/8ed19243fbb4864b6177b5a855de14fda55771c7/src/main.rs#L927) · [服務入口](https://github.com/tmonk/mcp-stata/blob/a2f9c4abc2c7662e73684f8cf954895c6806ea27/pyproject.toml#L55) · [執行環境約束](https://github.com/lzhs1995/stata-workbench-shared-session/blob/fa76d6db5f43a027b45d26e8fed8495a104c60b8/examples/platform-acceptance/service-constraints.txt#L29-L30)
 
-本技能採用 MIT 授權，與配套執行環境及 Next 共用一份內容相同的復原指南。逐一比對所列提交的版控檔案，兩個外部專案均未與本技能共用位元組完全相同的檔案。這項比對僅涵蓋整份檔案。 [共用指南](skills/stata-workbench-shared-session/references/desktop-auth-terminal-recovery.md)
+本節比較未複製這兩個外部專案的程式碼。
 
 ### 作者的其他專案
 

@@ -53,21 +53,27 @@ agent 先看 [AGENTS.md](AGENTS.md)：哪类任务读哪个文件。
 
 ## 功能
 
-![三个演示画面展示 Stata Terminal、提交 inspect.do、四个合成分数及离线检查](assets/features.png)
+![三张 VS Code 原始录屏截图展示四个分数、运行中的循环和停止通知；下方分别摘录日志与离线检查结果。](assets/features.png)
 
-*图 1. 截取自[已发布的演示](https://www.youtube.com/watch?v=A7YuiUoPKx4)的 00:25、00:37 和 00:57。视频将 VS Code 实拍画面与命令、日志和检查结果的摘录并排展示。四个分数均为合成数据（synthetic data）。*
+*图 1. 三张截图均裁自[公开演示](https://www.youtube.com/watch?v=A7YuiUoPKx4)所用的原始 VS Code 录屏，时间为原片时间。四个分数均为合成数据（synthetic data）。截图下方的文字来自检查分数那次运行的日志和离线核验记录。*
 
-### 1. 把保存好的 do 文件交给已打开的会话
+<a id="1-把保存好的-do-文件交给已打开的会话"></a>
 
-00:25，`shared_stata.py --file inspect.do` 将脚本送到 VS Code 中已经打开的 Stata 会话。脚本要求 Stata 汇总 `score`，可直接使用人刚才载入的数据，无须再次导入。
+### 1. 在 Stata Terminal 读取四个分数
 
-### 2. 从运行日志读取结果
+00:26.008，终端显示 `setup-film.do` 的返回码为 0，并列出 2、4、6、8。随后，agent 把 `inspect.do` 送入同一会话。`run.log` 记录了 `N=4 mean=5`，这行输出保存在 `evidence/execution-excerpts.json` 中。
 
-00:37，`run.log` 显示 `N=4 mean=5`。演示中的四个分数是 2、4、6 和 8。日志给出样本数和均值，执行回执则记录这行输出对应哪一次请求。
+<a id="2-从运行日志读取结果"></a>
 
-### 3. 离线核对实际执行的文件
+### 2. 观察第二个任务的运行过程
 
-00:57，检查程序输出 `PASS`、`logHashMatches true` 和 `executedBytesMatch true`。它读取已保存的证据，无须重跑脚本。若执行结果不明，保留回执并查明原因。[回执说明](skills/stata-workbench-shared-session/references/receipts-rc745.md)
+00:39.082，终端显示已有一个分数被改动。第二个任务进入循环，打印 `DEMO_LOOP_STARTED`。操作者可先根据输出确认正在执行的任务，再按 Stop。
+
+<a id="3-离线核对实际执行的文件"></a>
+
+### 3. 读取停止通知和会话状态
+
+00:50.012，Workbench 通知已停止请求，并说明若运行前存在检查点则已恢复；状态栏显示 `Stata: IDLE`。另列的 `evidence/offline-check.json` 摘录对应**较早检查分数的那次运行**：日志哈希与实际执行的文件字节均匹配，检查结果为 `PASS`。[回执说明](skills/stata-workbench-shared-session/references/receipts-rc745.md)
 
 ## 架构
 
@@ -172,7 +178,7 @@ tag、bundle、客户端常量，runtime 目录是 git checkout 时还有 tag �
 
 [执行端点](https://github.com/ZihaoVistonWang/Stata-AI-Skill/blob/8ed19243fbb4864b6177b5a855de14fda55771c7/src/main.rs#L927) · [服务入口](https://github.com/tmonk/mcp-stata/blob/a2f9c4abc2c7662e73684f8cf954895c6806ea27/pyproject.toml#L55) · [运行时约束](https://github.com/lzhs1995/stata-workbench-shared-session/blob/fa76d6db5f43a027b45d26e8fed8495a104c60b8/examples/platform-acceptance/service-constraints.txt#L29-L30)
 
-本技能采用 MIT 许可证，与配套运行时及 Next 共用一份内容相同的恢复指南。逐一比对所列提交的受控文件，两个外部项目均未与本技能共享字节完全相同的文件。这项比对仅覆盖整份文件。 [共用指南](skills/stata-workbench-shared-session/references/desktop-auth-terminal-recovery.md)
+本节比较未复制这两个外部项目的代码。
 
 ### 作者的其他项目
 

@@ -2,8 +2,11 @@ Stata Workbench Shared Session operating skill
 
 The skill is distributed under the MIT license. See LICENSE.
 
-The numbered screenshots in assets/features.svg are excerpts from the
-project's published synthetic-data demonstration:
+The three numbered screenshots in assets/features.svg are crops of the
+original VS Code recording made for the synthetic-data demonstration.
+Timestamps refer to that recording. The separate text excerpts come
+from the inspection run's log (evidence/execution-excerpts.json) and
+offline receipt check (evidence/offline-check.json). Edited demo:
 https://www.youtube.com/watch?v=A7YuiUoPKx4
 
 The diagrams and accompanying documentation were drawn for this skill.

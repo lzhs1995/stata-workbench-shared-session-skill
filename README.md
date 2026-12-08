@@ -12,7 +12,7 @@
 
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
-[Demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Install](#install-the-skill) · [Limits](#boundaries) · [Checks](#checks) · [Related projects](#related-projects)
+[Watch the demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Install the skill](#install-the-skill) · [Limits](#boundaries) · [Checks](#checks) · [Related projects](#related-projects)
 
 <img src="assets/hero.svg" alt="Diagram: a person in the VS Code editor and an agent using tools/shared_stata.py --file send requests one at a time to one visible Stata Terminal; a successful run leaves runtime-execution.do, run.log and result.json, which scripts/rc745_receipt_check.py checks offline" width="900">
 
@@ -62,21 +62,27 @@ preview and does not replace an existing research session.
 
 ## Features
 
-![Three demo frames showing the visible Stata Terminal, the inspect.do submission, four synthetic scores and the offline check](assets/features.png)
+![Three original VS Code crops show four scores, a running loop and the Stop notification. Log and checker excerpts appear below.](assets/features.png)
 
-*Figure 1. Frames from the [published demo](https://www.youtube.com/watch?v=A7YuiUoPKx4) at 00:25, 00:37 and 00:57. The video pairs a VS Code capture with excerpts from the command, log and checker. All four scores are synthetic.*
+*Figure 1. Three crops from the original VS Code recording used for the [published demo](https://www.youtube.com/watch?v=A7YuiUoPKx4). Times refer to the raw recording. All four scores are synthetic. The text beneath the screenshots comes from the inspection run’s log and offline check.*
 
-### 1. Submit a saved do-file to the open session
+<a id="1-submit-a-saved-do-file-to-the-open-session"></a>
 
-At 00:25, `shared_stata.py --file inspect.do` sends the saved analysis to the Stata session already open in VS Code. The file asks Stata to summarize `score`. It can use the data the person loaded without importing a second copy.
+### 1. Read the four scores in Stata Terminal
 
-### 2. Read the result in the run log
+At 00:26.008 the terminal shows `setup-film.do` completed with return code 0 and lists 2, 4, 6 and 8. The agent then submits `inspect.do` to that same session. Its `run.log` records `N=4 mean=5`. The matching line is preserved in `evidence/execution-excerpts.json`.
 
-At 00:37, `run.log` shows `N=4 mean=5`. The demo used scores 2, 4, 6 and 8. This log line answers the analysis question; the execution receipt records which request produced it.
+<a id="2-read-the-result-in-the-run-log"></a>
 
-### 3. Check what actually ran
+### 2. Follow a second command as it runs
 
-At 00:57, the offline checker reports `PASS`, `logHashMatches true` and `executedBytesMatch true`. It reads the saved evidence without running the script again. If execution is uncertain, keep the receipt and investigate before taking further action. [Receipt guide](skills/stata-workbench-shared-session/references/receipts-rc745.md)
+At 00:39.082 the terminal reports that one score changed. The second job then enters a loop and prints `DEMO_LOOP_STARTED`. The visible output lets the operator see which job is active before pressing Stop.
+
+<a id="3-check-what-actually-ran"></a>
+
+### 3. Read the Stop notification and session status
+
+At 00:50.012 Workbench reports that it stopped the request and restored the pre-run checkpoint when one existed. The status bar shows `Stata: IDLE`. The separate excerpt from `evidence/offline-check.json` records the **earlier inspection run**: its log hash and executed file bytes matched, and the checker returned `PASS`. [Receipt guide](skills/stata-workbench-shared-session/references/receipts-rc745.md)
 
 ## Architecture
 
@@ -183,7 +189,7 @@ Checked on 2026-12-08 at 19:14 Taipei time. GitHub lists this skill and all four
 
 [Execution endpoint](https://github.com/ZihaoVistonWang/Stata-AI-Skill/blob/8ed19243fbb4864b6177b5a855de14fda55771c7/src/main.rs#L927) · [Server CLI](https://github.com/tmonk/mcp-stata/blob/a2f9c4abc2c7662e73684f8cf954895c6806ea27/pyproject.toml#L55) · [Runtime constraints](https://github.com/lzhs1995/stata-workbench-shared-session/blob/fa76d6db5f43a027b45d26e8fed8495a104c60b8/examples/platform-acceptance/service-constraints.txt#L29-L30)
 
-This MIT-licensed skill shares one identical recovery guide with the companion runtime and Next. Comparison of the tracked files at the cited revisions found no byte-identical file shared with either external project. This check covers whole files only. [Shared guide](skills/stata-workbench-shared-session/references/desktop-auth-terminal-recovery.md)
+This comparison uses no code from either external project.
 
 ### More projects by the author
 
