@@ -178,7 +178,7 @@ tag、bundle、用戶端常數，runtime 目錄是 git checkout 時還有 tag �
 
 [執行端點](https://github.com/ZihaoVistonWang/Stata-AI-Skill/blob/8ed19243fbb4864b6177b5a855de14fda55771c7/src/main.rs#L927) · [服務入口](https://github.com/tmonk/mcp-stata/blob/a2f9c4abc2c7662e73684f8cf954895c6806ea27/pyproject.toml#L55) · [執行環境約束](https://github.com/lzhs1995/stata-workbench-shared-session/blob/fa76d6db5f43a027b45d26e8fed8495a104c60b8/examples/platform-acceptance/service-constraints.txt#L29-L30)
 
-本節比較未複製這兩個外部專案的程式碼。
+本次更新未複製這兩個外部專案的程式碼。
 
 ### 作者的其他專案
 

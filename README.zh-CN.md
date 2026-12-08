@@ -178,7 +178,7 @@ tag、bundle、客户端常量，runtime 目录是 git checkout 时还有 tag �
 
 [执行端点](https://github.com/ZihaoVistonWang/Stata-AI-Skill/blob/8ed19243fbb4864b6177b5a855de14fda55771c7/src/main.rs#L927) · [服务入口](https://github.com/tmonk/mcp-stata/blob/a2f9c4abc2c7662e73684f8cf954895c6806ea27/pyproject.toml#L55) · [运行时约束](https://github.com/lzhs1995/stata-workbench-shared-session/blob/fa76d6db5f43a027b45d26e8fed8495a104c60b8/examples/platform-acceptance/service-constraints.txt#L29-L30)
 
-本节比较未复制这两个外部项目的代码。
+本次更新未复制这两个外部项目的代码。
 
 ### 作者的其他项目
 
