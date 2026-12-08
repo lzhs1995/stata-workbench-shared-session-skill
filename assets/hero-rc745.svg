@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" role="img" aria-labelledby="title desc">
+  <title id="title">Stata Workbench Shared Session operating skill</title>
+  <desc id="desc">A person and an agent use the same visible Stata session in turn. The agent sends a saved do-file with shared_stata.py. After a successful run the offline checker verifies the frozen do-file, completion markers, log hash, and backend identity from the saved receipt.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill:#18343d }
+    .mono { font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace }
+    .head { font-size:26px; font-weight:700 }
+    .sub { font-size:19px; fill:#3e5962 }
+    .field { font-size:20px }
+    .file { font-size:18px }
+    .flow { fill:none; stroke:#14715f; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <rect width="1200" height="570" fill="#f3f7f6"/>
+  <rect x="1" y="1" width="1198" height="568" stroke="#9eb9b6" fill="none"/>
+  <text x="40" y="48" class="sub" font-weight="650">Stata Workbench Shared Session · Operating skill</text>
+  <text x="1160" y="48" text-anchor="end" class="sub" lang="zh-CN">示意图</text>
+  <text x="38" y="111" font-size="44" font-weight="730">Run a do-file. Check its receipt.</text>
+  <path d="M40 143h1120" stroke="#b8cdca" stroke-width="1.5"/>
+  <text x="40" y="191" class="head">Person</text>
+  <text x="40" y="229" class="sub">VS Code editor</text>
+  <text x="40" y="301" class="head">Agent</text>
+  <text x="40" y="342" class="mono file">tools/shared_stata.py</text>
+  <text x="40" y="373" class="mono file">--file &lt;saved .do&gt;</text>
+  <path class="flow" d="M196 218h79v42h20m-7-6 7 6-7 6 M158 307h117v-47"/>
+  <rect x="305" y="187" width="331" height="204" rx="6" fill="#16383e"/>
+  <text x="330" y="231" style="fill:#fff" class="head">Stata Terminal</text>
+  <path d="M330 251h280" stroke="#75918f"/>
+  <text x="330" y="294" style="fill:#9cead1" class="field">One visible session</text>
+  <text x="330" y="332" style="fill:#e3f1ee" class="field">One request at a time</text>
+  <path class="flow" d="M642 271h40m-7-6 7 6-7 6"/>
+  <text x="701" y="191" class="head">Receipt from a successful run</text>
+  <g class="mono field">
+    <text x="704" y="239">runtime-execution.do</text>
+    <text x="704" y="281">run.log</text>
+    <text x="704" y="323">result.json</text>
+  </g>
+  <path class="flow" d="M711 347v40m-6-7 6 7 6-7"/>
+  <rect x="1" y="407" width="1198" height="162" fill="#e0eee9"/>
+  <text x="39" y="454" class="head">Offline receipt check</text>
+  <text x="39" y="496" class="mono field">scripts/rc745_receipt_check.py</text>
+  <text x="530" y="451" class="field">Checks the frozen do-file and log hashes,</text>
+  <text x="530" y="482" class="field">completion markers and backend identity.</text>
+  <text x="1158" y="543" text-anchor="end" class="mono file">runtime v0.1.3-rc.7.45 (RC)</text>
+</svg>

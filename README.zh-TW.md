@@ -14,6 +14,8 @@
 
 [觀看示範](#demo) · [安裝與檢查](#install) · [限制](#boundaries)
 
+<img src="assets/hero.svg" alt="示意圖：runtime v0.2.1 與 skill 0.1.0-dev.10 的日常路線。使用者在普通 VS Code 視窗用 Cmd/Ctrl+Shift+D 執行 .do 檔、用 Cmd/Ctrl+Shift+C 開啟 Stata Terminal，基準迴歸留在記憶體；Claude Code、Codex、Gemini、Copilot、OpenCode 透過 tools/workbench_agent.py（sessions、status、run 或 propose-edit、reconcile 或 continue）經本機 127.0.0.1 橋接與 Bearer 驗證進入同一佇列；使用者在同一個可見的 Stata Terminal 看即時輸出，可按 Stop（STOPPED_NO_RETRY），對差異提案（只寫檔案、不執行）選擇接受或拒絕，每次執行都留下本機工作流程回執" width="900">
+
 </div>
 
 本版 **0.1.0-dev.10** 對應普通視窗 **Shared Session 0.2.1 candidate**。
@@ -79,7 +81,7 @@ guide-only 只檢查文件介面；最終檢查須提供精確 checkout 和 `--v
 [rc.7.45 歷史指南](archive/rc745/README.md) 與 checker 不屬於此候選路線；舊證據不能
 當作 0.2.1 驗收。勿提交研究資料、日誌、私密回執、憑證或本機身分。
 
-<img src="assets/hero.svg" alt="示意圖：VS Code 編輯器中的使用者，與透過 tools/shared_stata.py --file 提交的 Agent，逐一向同一個可見的 Stata Terminal 送出請求；成功執行留下 runtime-execution.do、run.log 與 result.json，由 scripts/rc745_receipt_check.py 離線核對" width="900">
+<img src="assets/hero-rc745.svg" alt="示意圖：VS Code 編輯器中的使用者，與透過 tools/shared_stata.py --file 提交的 Agent，逐一向同一個可見的 Stata Terminal 送出請求；成功執行留下 runtime-execution.do、run.log 與 result.json，由 scripts/rc745_receipt_check.py 離線核對" width="900">
 <br><sub>示意圖為歷史 rc.7.45 路線：agent 用 shared_stata.py 送出已儲存的 do 檔，離線 checker 核對回執。0.2.1 候選改用已安裝擴充套件的 tools/workbench_agent.py，見 SKILL.md。</sub>
 
 ## 相關專案

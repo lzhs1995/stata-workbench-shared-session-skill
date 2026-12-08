@@ -1,44 +1,124 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" role="img" aria-labelledby="title desc">
-  <title id="title">Stata Workbench Shared Session operating skill</title>
-  <desc id="desc">A person and an agent use the same visible Stata session in turn. The agent sends a saved do-file with shared_stata.py. After a successful run the offline checker verifies the frozen do-file, completion markers, log hash, and backend identity from the saved receipt.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Stata Workbench Shared Session v0.2.1 with operating skill 0.1.0-dev.10: the daily shared route</title>
+  <desc id="desc">Three panels. 1, Human: in an ordinary VS Code window, Cmd/Ctrl+Shift+D runs the open .do file and Cmd/Ctrl+Shift+C opens the Stata Terminal; the status bar reads Stata · stata-f4a3bde7: ready, and the baseline regression stays in memory (_N, frames, e(b)). 2, Five AI hosts (Claude Code, Codex, Gemini, Copilot and OpenCode) use the installed tools/workbench_agent.py in the order sessions, status, run or propose-edit, then reconcile or continue, through a local 127.0.0.1 bridge with Bearer authentication. Both reach the same queue and one visible Stata Terminal. 3, Human governance and verifiable receipts: output streams live in that terminal, Stop ends a run as STOPPED_NO_RETRY, a write-only diff proposal waits for Accept or Reject, and each workflow keeps local receipts.</desc>
   <style>
     text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill:#18343d }
-    .mono { font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace }
-    .head { font-size:26px; font-weight:700 }
-    .sub { font-size:19px; fill:#3e5962 }
-    .field { font-size:20px }
-    .file { font-size:18px }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace }
+    .eyebrow { font-size:17px; font-weight:650; fill:#3e5962 }
+    .title { font-size:36px; font-weight:730 }
+    .lead { font-size:17px; fill:#3e5962 }
+    .card { fill:#ffffff; stroke:#c5d8d4; stroke-width:1.5 }
+    .badge { fill:#14715f }
+    .num { font-size:15px; font-weight:700; fill:#ffffff }
+    .head { font-size:21px; font-weight:700 }
+    .sub { font-size:15px; fill:#4c6870 }
+    .body { font-size:15px }
+    .strong { font-size:15px; font-weight:650 }
+    .small { font-size:13.5px; fill:#4c6870 }
+    .key { fill:#f7faf9; stroke:#9eb9b6 }
+    .soft { fill:#e7f3f0; stroke:#a9cdc5 }
+    .dark { fill:#16383e }
+    .pill { fill:#e7f3f0; stroke:#a9cdc5 }
     .flow { fill:none; stroke:#14715f; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round }
   </style>
-  <rect width="1200" height="570" fill="#f3f7f6"/>
-  <rect x="1" y="1" width="1198" height="568" stroke="#9eb9b6" fill="none"/>
-  <text x="40" y="48" class="sub" font-weight="650">Stata Workbench Shared Session · Operating skill</text>
-  <text x="1160" y="48" text-anchor="end" class="sub" lang="zh-CN">示意图</text>
-  <text x="38" y="111" font-size="44" font-weight="730">Run a do-file. Check its receipt.</text>
-  <path d="M40 143h1120" stroke="#b8cdca" stroke-width="1.5"/>
-  <text x="40" y="191" class="head">Person</text>
-  <text x="40" y="229" class="sub">VS Code editor</text>
-  <text x="40" y="301" class="head">Agent</text>
-  <text x="40" y="342" class="mono file">tools/shared_stata.py</text>
-  <text x="40" y="373" class="mono file">--file &lt;saved .do&gt;</text>
-  <path class="flow" d="M196 218h79v42h20m-7-6 7 6-7 6 M158 307h117v-47"/>
-  <rect x="305" y="187" width="331" height="204" rx="6" fill="#16383e"/>
-  <text x="330" y="231" style="fill:#fff" class="head">Stata Terminal</text>
-  <path d="M330 251h280" stroke="#75918f"/>
-  <text x="330" y="294" style="fill:#9cead1" class="field">One visible session</text>
-  <text x="330" y="332" style="fill:#e3f1ee" class="field">One request at a time</text>
-  <path class="flow" d="M642 271h40m-7-6 7 6-7 6"/>
-  <text x="701" y="191" class="head">Receipt from a successful run</text>
-  <g class="mono field">
-    <text x="704" y="239">runtime-execution.do</text>
-    <text x="704" y="281">run.log</text>
-    <text x="704" y="323">result.json</text>
+  <rect width="1200" height="700" fill="#f3f7f6"/>
+  <rect x="1" y="1" width="1198" height="698" stroke="#9eb9b6" fill="none"/>
+  <text x="40" y="46" class="eyebrow">Stata Workbench Shared Session · Operating skill</text>
+  <rect x="846" y="26" width="152" height="30" rx="15" class="dark"/>
+  <text x="922" y="46" text-anchor="middle" font-size="15" font-weight="650" style="fill:#ffffff">Runtime v0.2.1</text>
+  <rect x="1008" y="26" width="152" height="30" rx="15" class="badge"/>
+  <text x="1084" y="46" text-anchor="middle" font-size="15" font-weight="650" style="fill:#ffffff">Skill 0.1.0-dev.10</text>
+  <text x="38" y="100" class="title">You and your AI hosts share one visible Stata session</text>
+  <text x="40" y="132" class="lead">Daily route in an ordinary VS Code window: one queue, live output, human Stop and Accept, local receipts.</text>
+  <path d="M40 152h1120" stroke="#b8cdca" stroke-width="1.5"/>
+  <!-- 1 Human -->
+  <rect x="40" y="172" width="356" height="340" rx="12" class="card"/>
+  <circle cx="68" cy="202" r="14" class="badge"/>
+  <text x="68" y="207" text-anchor="middle" class="num">1</text>
+  <text x="92" y="209" class="head">Human</text>
+  <text x="92" y="232" class="sub">Ordinary VS Code window</text>
+  <rect x="60" y="256" width="170" height="32" rx="6" class="key"/>
+  <text x="145" y="277" text-anchor="middle" class="mono" font-size="14">Cmd/Ctrl+Shift+D</text>
+  <text x="242" y="277" class="body">run the .do file</text>
+  <rect x="60" y="300" width="170" height="32" rx="6" class="key"/>
+  <text x="145" y="321" text-anchor="middle" class="mono" font-size="14">Cmd/Ctrl+Shift+C</text>
+  <text x="242" y="321" class="body">Stata Terminal</text>
+  <rect x="60" y="348" width="316" height="92" rx="8" class="soft"/>
+  <text x="76" y="374" class="strong">Baseline regression stays in memory</text>
+  <text x="76" y="402" class="mono" font-size="15">_N · frames · e(b)</text>
+  <text x="76" y="426" class="small">shared by your runs and agent runs</text>
+  <rect x="60" y="456" width="316" height="36" rx="6" fill="#0e639c"/>
+  <circle cx="78" cy="474" r="5" fill="#9cead1"/>
+  <text x="92" y="479" class="mono" font-size="14" style="fill:#ffffff">Stata · stata-f4a3bde7: ready</text>
+  <!-- 2 AI hosts -->
+  <rect x="422" y="172" width="356" height="340" rx="12" class="card"/>
+  <circle cx="450" cy="202" r="14" class="badge"/>
+  <text x="450" y="207" text-anchor="middle" class="num">2</text>
+  <text x="474" y="209" class="head">Five AI hosts</text>
+  <text x="474" y="232" class="sub">One installed client</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="442" y="248" width="112" height="28" rx="14" class="pill"/>
+    <text x="498" y="267">Claude Code</text>
+    <rect x="562" y="248" width="70" height="28" rx="14" class="pill"/>
+    <text x="597" y="267">Codex</text>
+    <rect x="640" y="248" width="80" height="28" rx="14" class="pill"/>
+    <text x="680" y="267">Gemini</text>
+    <rect x="442" y="284" width="84" height="28" rx="14" class="pill"/>
+    <text x="484" y="303">Copilot</text>
+    <rect x="534" y="284" width="98" height="28" rx="14" class="pill"/>
+    <text x="583" y="303">OpenCode</text>
   </g>
-  <path class="flow" d="M711 347v40m-6-7 6 7 6-7"/>
-  <rect x="1" y="407" width="1198" height="162" fill="#e0eee9"/>
-  <text x="39" y="454" class="head">Offline receipt check</text>
-  <text x="39" y="496" class="mono field">scripts/rc745_receipt_check.py</text>
-  <text x="530" y="451" class="field">Checks the frozen do-file and log hashes,</text>
-  <text x="530" y="482" class="field">completion markers and backend identity.</text>
-  <text x="1158" y="543" text-anchor="end" class="mono file">runtime v0.1.3-rc.7.45 (RC)</text>
+  <rect x="442" y="326" width="316" height="34" rx="6" class="dark"/>
+  <text x="600" y="348" text-anchor="middle" class="mono" font-size="15" style="fill:#9cead1">tools/workbench_agent.py</text>
+  <path d="M452 380v63" stroke="#14715f" stroke-width="2"/>
+  <g fill="#14715f">
+    <circle cx="452" cy="380" r="4.5"/><circle cx="452" cy="401" r="4.5"/>
+    <circle cx="452" cy="422" r="4.5"/><circle cx="452" cy="443" r="4.5"/>
+  </g>
+  <g class="mono" font-size="14">
+    <text x="466" y="385">sessions</text>
+    <text x="466" y="406">status</text>
+    <text x="466" y="427">run  /  propose-edit</text>
+    <text x="466" y="448">reconcile  /  continue</text>
+  </g>
+  <rect x="442" y="464" width="316" height="34" rx="6" class="soft"/>
+  <text x="600" y="486" text-anchor="middle" class="mono" font-size="13.5">127.0.0.1:&lt;port&gt; · Bearer auth</text>
+  <!-- Same queue band -->
+  <path class="flow" d="M218 514v16m-6-7 6 7 6-7 M600 500v30m-6-7 6 7 6-7"/>
+  <rect x="40" y="532" width="738" height="60" rx="12" class="dark"/>
+  <text x="64" y="569" font-size="19" font-weight="700" style="fill:#ffffff">Same queue → one visible Stata Terminal</text>
+  <text x="754" y="569" text-anchor="end" font-size="15" style="fill:#9cead1">serial within each session</text>
+  <path class="flow" d="M780 562h18m-7-6 7 6-7 6"/>
+  <!-- 3 Human governance -->
+  <rect x="804" y="172" width="356" height="420" rx="12" class="card"/>
+  <circle cx="832" cy="202" r="14" class="badge"/>
+  <text x="832" y="207" text-anchor="middle" class="num">3</text>
+  <text x="856" y="209" class="head">Human governance</text>
+  <text x="856" y="232" class="sub">Verifiable receipts</text>
+  <rect x="824" y="250" width="316" height="132" rx="8" class="dark"/>
+  <text x="840" y="273" font-size="14" font-weight="650" style="fill:#e3f1ee">Stata Terminal · live output</text>
+  <path d="M824 284h316" stroke="#3c6066"/>
+  <text x="840" y="306" class="mono" font-size="13" style="fill:#9cead1">. do stage01.do</text>
+  <text x="840" y="327" class="mono" font-size="13" style="fill:#e3f1ee">output streams as it runs</text>
+  <rect x="840" y="342" width="84" height="28" rx="6" fill="#b42318"/>
+  <rect x="855" y="351" width="10" height="10" rx="1.5" fill="#ffffff"/>
+  <text x="874" y="361" font-size="14" font-weight="650" style="fill:#ffffff">Stop</text>
+  <text x="936" y="361" class="mono" font-size="13" style="fill:#ffc4b0">→ STOPPED_NO_RETRY</text>
+  <rect x="824" y="396" width="316" height="82" rx="8" fill="#ffffff" stroke="#a9cdc5"/>
+  <text x="840" y="420" class="strong">Diff proposal · write-only</text>
+  <text x="840" y="445" class="mono" font-size="12.5" style="fill:#a8341f">- regress y x1</text>
+  <text x="840" y="465" class="mono" font-size="12.5" style="fill:#14715f">+ regress y x1 x2</text>
+  <rect x="1012" y="434" width="58" height="26" rx="6" class="badge"/>
+  <text x="1041" y="452" text-anchor="middle" font-size="13" font-weight="650" style="fill:#ffffff">Accept</text>
+  <rect x="1076" y="434" width="56" height="26" rx="6" fill="#ffffff" stroke="#9eb9b6"/>
+  <text x="1104" y="452" text-anchor="middle" font-size="13" font-weight="650">Reject</text>
+  <rect x="824" y="490" width="316" height="86" rx="8" class="soft"/>
+  <text x="840" y="514" class="strong">Local workflow receipts</text>
+  <text x="840" y="538" class="mono" font-size="13">receipts/stage01/</text>
+  <text x="840" y="561" class="small">status and reconcile read the verdict</text>
+  <!-- Footer -->
+  <rect x="1" y="612" width="1198" height="87" fill="#e0eee9"/>
+  <text x="40" y="646" font-size="16">Max two Stata sessions · unknown execution is never retried · Stop or Accept never starts a run</text>
+  <text x="40" y="676" class="mono" font-size="13">sessions · status · run · stop · propose-edit · reconcile · continue</text>
+  <text x="1160" y="676" text-anchor="end" class="mono" font-size="13">runtime v0.2.1 · skill 0.1.0-dev.10</text>
 </svg>

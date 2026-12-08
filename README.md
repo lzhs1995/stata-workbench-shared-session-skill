@@ -14,6 +14,8 @@ English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
 [Watch the demo](#demo) · [Install the skill](#install-the-skill) · [Limits](#boundaries) · [Checks](#checks)
 
+<img src="assets/hero.svg" alt="Diagram of the runtime v0.2.1 and skill 0.1.0-dev.10 daily route: a person in an ordinary VS Code window runs the .do file with Cmd/Ctrl+Shift+D and opens the Stata Terminal with Cmd/Ctrl+Shift+C while the baseline regression stays in memory; Claude Code, Codex, Gemini, Copilot and OpenCode call tools/workbench_agent.py (sessions, status, run or propose-edit, reconcile or continue) through a local 127.0.0.1 bridge with Bearer auth into the same queue; the person watches live output in the same visible Stata Terminal, can press Stop (STOPPED_NO_RETRY), accepts or rejects write-only diff proposals, and each run leaves local workflow receipts" width="900">
+
 </div>
 
 Skill **0.1.0-dev.10** describes the ordinary-window **Shared Session 0.2.1
@@ -118,7 +120,7 @@ The [rc.7.45 guide and compatibility record](archive/rc745/README.md) preserve
 previous bytes solely for historical use. Its profile/port route, receipt
 checkers and platform/readability evidence do not apply to 0.2.1.
 
-<img src="assets/hero.svg" alt="Diagram: a person in the VS Code editor and an agent using tools/shared_stata.py --file send requests one at a time to one visible Stata Terminal; a successful run leaves runtime-execution.do, run.log and result.json, which scripts/rc745_receipt_check.py checks offline" width="900">
+<img src="assets/hero-rc745.svg" alt="Diagram: a person in the VS Code editor and an agent using tools/shared_stata.py --file send requests one at a time to one visible Stata Terminal; a successful run leaves runtime-execution.do, run.log and result.json, which scripts/rc745_receipt_check.py checks offline" width="900">
 <br><sub>The figure shows the historical rc.7.45 route: the agent sent a saved do-file with shared_stata.py and an offline checker read the receipt. The 0.2.1 candidate uses the installed extension's tools/workbench_agent.py instead (see SKILL.md).</sub>
 
 | Repository | Role |
