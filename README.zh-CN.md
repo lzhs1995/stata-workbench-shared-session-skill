@@ -12,7 +12,7 @@
 
 [English](README.md) | 简体中文 | [繁體中文](README.zh-TW.md)
 
-[观看演示](#demo) · [安装与验证](#install) · [限制](#boundaries)
+[观看演示](#demo) · [功能](#功能) · [架构](#架构) · [安装与验证](#install) · [限制](#boundaries) · [相关项目](#相关项目)
 
 <img src="assets/hero.svg" alt="示意图：runtime v0.2.1 与 skill 0.1.0-dev.10 的日常路线。使用者在普通 VS Code 窗口用 Cmd/Ctrl+Shift+D 运行 .do 文件、用 Cmd/Ctrl+Shift+C 打开 Stata Terminal，基线回归留在内存；Claude Code、Codex、Gemini、Copilot、OpenCode 通过 tools/workbench_agent.py（sessions、status、run 或 propose-edit、reconcile 或 continue）经本地 127.0.0.1 桥接与 Bearer 认证进入同一队列；使用者在同一个可见 Stata Terminal 看实时输出，可按 Stop（STOPPED_NO_RETRY），对差异提案（只写文件、不运行）选择接受或拒绝，每次运行都留下本地工作流回执" width="900">
 
@@ -46,6 +46,42 @@ shell agent；不声称 Codex/Claude/Gemini/OpenCode/Copilot 全部已实测或�
 <br><sub>Stata 共享会话实测：Codex 回执、退出码与 Stop 恢复（1:30）· 英文 / 繁体中文字幕 · 合成数据</sub>
 
 [观看 Agent 使用共享会话 skill](https://www.youtube.com/watch?v=A7YuiUoPKx4)，对 Stata 已载入的数据运行 do 文件、读取执行回执，再停止第二项任务。
+
+## 功能
+
+![三张 VS Code 原始录屏截图展示四个分数、运行中的循环和停止通知；下方分别摘录日志与离线检查结果。](assets/features.png)
+
+*图 1. 三张截图均裁自[公开演示](https://www.youtube.com/watch?v=A7YuiUoPKx4)所用的原始 VS Code 录屏，时间为原片时间。四个分数均为合成数据（synthetic data）。截图下方的文字来自检查分数那次运行的日志和离线核验记录。*
+
+<a id="1-把保存好的-do-文件交给已打开的会话"></a>
+
+### 1. 在 Stata Terminal 读取四个分数
+
+00:26.008，终端显示 `setup-film.do` 的返回码为 0，并列出 2、4、6、8。随后，agent 把 `inspect.do` 送入同一会话。`run.log` 记录了 `N=4 mean=5`，这行输出保存在 `evidence/execution-excerpts.json` 中。
+
+<a id="2-从运行日志读取结果"></a>
+
+### 2. 观察第二个任务的运行过程
+
+00:39.082，终端显示已有一个分数被改动。第二个任务进入循环，打印 `DEMO_LOOP_STARTED`。操作者可先根据输出确认正在执行的任务，再按 Stop。
+
+<a id="3-离线核对实际执行的文件"></a>
+
+### 3. 读取停止通知和会话状态
+
+00:50.012，Workbench 通知已停止请求，并说明若运行前存在检查点则已恢复；状态栏显示 `Stata: IDLE`。另列的 `evidence/offline-check.json` 摘录对应**较早检查分数的那次运行**：日志哈希与实际执行的文件字节均匹配，检查结果为 `PASS`。[回执说明](skills/stata-workbench-shared-session/references/receipts-rc745.md)
+
+## 架构
+
+![技能安装器、负责将 do 文件送入既有 Stata 会话的配套扩展，以及读取回执的离线检查程序](assets/architecture.png)
+
+*图 2. 锁定版本的安装、执行与离线核验。实线表示请求或操作，虚线表示读取或返回结果。*
+
+图 2 与下列说明为历史 rc.7.45 路线。0.2.1 路线改用已安装扩展的 `tools/workbench_agent.py` 代替 `tools/shared_stata.py`，rc.7.45 checker 不随当前 skill 安装；见 [SKILL.md](skills/stata-workbench-shared-session/SKILL.md) 与 [rc.7.45 记录](archive/rc745/README.md)。
+
+- **安装操作指南。** `scripts/install.py` 读取 `runtime-compatibility.json`，预演 Claude、Codex 和 `.agents` 的技能入口变更。应用计划时，安装器把指南和检查程序复制到版本目录。配套扩展和有许可的 Stata 需另外安装。
+- **在已有会话中执行。** 配套运行时提供 `tools/shared_stata.py`。确认目标窗口和后端就绪后，客户端最多向该窗口的本机回环接口发送一次 `POST /run-command`。预检失败时可能一次也没发送；执行结果不明时不会自动重发。[锁定版本的客户端](https://github.com/lzhs1995/stata-workbench-shared-session/blob/fa76d6db5f43a027b45d26e8fed8495a104c60b8/tools/shared_stata.py#L160)
+- **核对回执。** `scripts/rc745_receipt_check.py` 比对 `wire-request.json`、`response.json`、`result.json` 与 `run.log`。若文件模式留下源码证据，还将 `runtime-execution.do` 的哈希和字节数与 `execution-source.json` 对照。通过代表执行记录与身份核对一致。统计结果仍须由分析者解读。[检查程序](scripts/rc745_receipt_check.py)
 
 <a id="install"></a>
 
@@ -85,6 +121,32 @@ python3 -B scripts/runtime_contract_check.py --runtime-root /abs/candidate --gui
 <br><sub>示意图为历史 rc.7.45 路线：agent 用 shared_stata.py 提交已保存的 do 文件，离线 checker 核对回执。0.2.1 候选改用已安装扩展的 tools/workbench_agent.py，见 SKILL.md。</sub>
 
 ## 相关项目
+
+![图 3. 本技能指定配套的 Shared Session 运行时，由运行时调用 Stata 后端。下方列出同系列的 Next 和独立项目 Stata-AI-Skill。](assets/related-projects.png)
+
+核查于台北时间 2026-12-08 19:14。GitHub 将本技能及下列四个项目均标为非 fork。表中 GitHub 标为 `AGPL-3.0` 的三个项目，其软件包清单均注明 `AGPL-3.0-or-later`。
+
+### Workbench 系列
+
+| 项目与源码 | 与本技能的关系 | 星标 | GitHub SPDX | `main` 最近提交（UTC） |
+| --- | --- | ---: | --- | --- |
+| [lzhs1995/stata-workbench-shared-session](https://github.com/lzhs1995/stata-workbench-shared-session) | 配套扩展。其客户端把 do 文件送入 VS Code 已打开的可见会话。skill 0.1.0-dev.10 面向 runtime 0.2.1（见[兼容记录](runtime-compatibility.json)），旧 `v0.1.3-rc.7.45` 锁定已归档。 | 1 | `AGPL-3.0` | [2026-12-07 22:50:17](https://github.com/lzhs1995/stata-workbench-shared-session/commit/634ae2b41f6383264c45aa1cd93444f05e4678ad) |
+| [lzhs1995/stata-workbench-next](https://github.com/lzhs1995/stata-workbench-next) | 同系列的开发预览版，使用独立扩展 ID 并单独发布。 | 0 | `AGPL-3.0` | [2026-12-07 04:16:34](https://github.com/lzhs1995/stata-workbench-next/commit/3928dd01432f9be4289ca3bab43bf8b7e870e7df) |
+
+[兼容版本](runtime-compatibility.json) · [单次提交](https://github.com/lzhs1995/stata-workbench-shared-session/blob/fa76d6db5f43a027b45d26e8fed8495a104c60b8/tools/shared_stata.py#L195) · [扩展身份](https://github.com/lzhs1995/stata-workbench-next/blob/3928dd01432f9be4289ca3bab43bf8b7e870e7df/package.json#L2-L8)
+
+### 外部项目
+
+| 项目与源码 | 与本技能的关系 | 星标 | GitHub SPDX | `main` 最近提交（UTC） |
+| --- | --- | ---: | --- | --- |
+| [ZihaoVistonWang/Stata-AI-Skill](https://github.com/ZihaoVistonWang/Stata-AI-Skill) | 直接对照。两个项目都让 agent 调用 Stata。该项目的 Rust 服务通过本机回环接口接收 `POST /execute`，默认端口为 19522。 | 4 | `MIT` | [2026-08-20 13:00:38](https://github.com/ZihaoVistonWang/Stata-AI-Skill/commit/8ed19243fbb4864b6177b5a855de14fda55771c7) |
+| [tmonk/mcp-stata](https://github.com/tmonk/mcp-stata) | 经配套扩展使用的间接依赖。指定运行时使用 `mcp-stata==1.26.1`。上游 `main` 声明版本为 3.3.0，并提供 MCP 服务命令行入口。 | 92 | `AGPL-3.0` | [2026-05-11 08:17:45](https://github.com/tmonk/mcp-stata/commit/a2f9c4abc2c7662e73684f8cf954895c6806ea27) |
+
+[执行端点](https://github.com/ZihaoVistonWang/Stata-AI-Skill/blob/8ed19243fbb4864b6177b5a855de14fda55771c7/src/main.rs#L927) · [服务入口](https://github.com/tmonk/mcp-stata/blob/a2f9c4abc2c7662e73684f8cf954895c6806ea27/pyproject.toml#L55) · [运行时约束](https://github.com/lzhs1995/stata-workbench-shared-session/blob/fa76d6db5f43a027b45d26e8fed8495a104c60b8/examples/platform-acceptance/service-constraints.txt#L29-L30)
+
+本次更新未复制这两个外部项目的代码。
+
+### 作者的其他项目
 
 - [clauder-rstudio-workbench](https://github.com/lzhs1995/clauder-rstudio-workbench)：RStudio agent 工作台，含 ClaudeR 连接、compareGroups 表格与成对 CMAverse 中介分析。
 - [mplus-methods-notes](https://github.com/lzhs1995/mplus-methods-notes)：Mplus 教学笔记与合成示例。
