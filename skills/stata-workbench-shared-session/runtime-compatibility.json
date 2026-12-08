@@ -1,16 +1,16 @@
 {
   "schema": "stata-workbench-skill-compatibility/3",
   "skillVersion": "0.1.0-dev.10",
-  "compatibilityStatus": "pending",
+  "compatibilityStatus": "pinned",
   "runtime": {
     "repository": "https://github.com/lzhs1995/stata-workbench-shared-session",
     "extensionId": "lzhs1995.stata-workbench-shared-session",
     "version": "0.2.1",
-    "releaseType": "candidate",
-    "tag": null,
-    "commit": "88766f0b061d20cf184c3efeb511914e547b2771",
+    "releaseType": "stable",
+    "tag": "v0.2.1",
+    "commit": "b7d291c53e0c728639ba8755d750597610ca5f28",
     "bundleSha256": "17b49381467c3ff1b7acfa41b39e15cf551c546567911096cac71c6c16271d36",
-    "vsixSha256": "05332d734fafef2d2c691db7ccf906edff0d3ea249f2e00a6f8e7fcac28ae238"
+    "vsixSha256": "1f54fa292f1cbe959a17c1e7ce000acf65aba445be1e1742ecc1346269c40fdc"
   },
   "agentRoute": {
     "path": "tools/workbench_agent.py",
@@ -30,16 +30,25 @@
     "maxSessions": 2
   },
   "acceptance": {
-    "status": "pending",
-    "evidence": null,
-    "macOS": "NOT_VERIFIED_FOR_THIS_BUILD",
-    "Windows": "NOT_VERIFIED_FOR_THIS_BUILD",
+    "status": "reviewed",
+    "evidence": "handoff/daily-delivery-20261112/claude-p2-20261114/lead-20261208/p1-verify-01/VERIFY.json",
+    "macOS": "PASS",
+    "Windows": "PASS",
     "hosts": {
-      "Codex": "NOT_VERIFIED_FOR_THIS_BUILD",
-      "Claude Code": "NOT_VERIFIED_FOR_THIS_BUILD",
-      "Gemini": "NOT_VERIFIED_FOR_THIS_BUILD",
-      "OpenCode": "NOT_VERIFIED_FOR_THIS_BUILD",
-      "Copilot": "NOT_VERIFIED_FOR_THIS_BUILD"
+      "Codex": "PASS",
+      "Gemini": "PASS",
+      "Claude Code": "PASS",
+      "OpenCode": "PASS",
+      "Copilot": "PASS"
+    },
+    "evidenceSha256": {
+      "handoff/agy-lead-20261208/phase2-windows/WIN-PHASE2-RESULT.json": "c3c88f2f0399fdafc2b55a713daf62cff2e65b725bf70c93c99c4d5bf5ae0ccf",
+      "handoff/daily-delivery-20261112/claude-p2-20261114/lead-20261208/p1-verify-01/VERIFY.json": "7ed3a489752b261e96f45df05fd53f42ba52f507e265055b09dc0fcabe82b4e1",
+      "handoff/agy-lead-20261208/phase3-smoke/CODEX-HOST-SMOKE.json": "f68b0716427b63bd027f259550b52ce21a2548d14004d12db157301ec04e1486",
+      "handoff/agy-lead-20261208/phase3-smoke/AGY-GEMINI-HOST-SMOKE.json": "861129bde534dc75c00584a7c29fda02938dcf66fe0f7caebb9a97f2fe15c4ed",
+      "handoff/agy-lead-20261208/phase3-smoke/CLAUDE-HOST-SMOKE.json": "98fd80c52fb2fd4d0235b019b0f888d65857f4d55b5a4a7966191d3f156b804b",
+      "handoff/agy-lead-20261208/phase3-smoke/OPENCODE-HOST-SMOKE.json": "12bc5729b0b2b9a12062a5ed630070e9b01e5a612ec837fa30ecc02c6b154fc6",
+      "handoff/agy-lead-20261208/phase3-smoke/COPILOT-HOST-SMOKE.json": "332febb3ef6adce40df5e46e024727ff5d5eeb1e42460211a2b4edefe337b9cd"
     }
   },
   "pinning": {
