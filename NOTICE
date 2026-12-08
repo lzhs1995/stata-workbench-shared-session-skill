@@ -1,0 +1,23 @@
+Stata Workbench Shared Session operating skill
+
+The skill is distributed under the MIT license. See LICENSE.
+
+The numbered screenshots in assets/features.svg are excerpts from the
+project's published synthetic-data demonstration:
+https://www.youtube.com/watch?v=A7YuiUoPKx4
+
+The diagrams and accompanying documentation were drawn for this skill.
+The companion extension and the Next preview share one desktop recovery
+guide with this repository. The companion extension supplies the runtime
+identified in runtime-compatibility.json.
+
+tmonk/mcp-stata is the MCP service used by that runtime. Its package
+metadata specifies AGPL-3.0-or-later.
+https://github.com/tmonk/mcp-stata
+
+Stata-AI-Skill is cited as an independent approach to running Stata
+from an agent. Its MIT license names Copyright (c) 2026 Zihao Wang.
+https://github.com/ZihaoVistonWang/Stata-AI-Skill
+
+No source code from either external project was incorporated in this
+documentation update.

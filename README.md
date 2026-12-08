@@ -12,7 +12,7 @@
 
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
-[Watch the demo](#demo) · [Install the skill](#install-the-skill) · [Limits](#boundaries) · [Checks](#checks)
+[Demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Install](#install-the-skill) · [Limits](#boundaries) · [Checks](#checks) · [Related projects](#related-projects)
 
 <img src="assets/hero.svg" alt="Diagram: a person in the VS Code editor and an agent using tools/shared_stata.py --file send requests one at a time to one visible Stata Terminal; a successful run leaves runtime-execution.do, run.log and result.json, which scripts/rc745_receipt_check.py checks offline" width="900">
 
@@ -59,6 +59,34 @@ preview and does not replace an existing research session.
 <br><sub>Stata Workbench Skill: receipts, exit codes and Stop recovery (1:30) · English / 繁體中文 captions · synthetic data</sub>
 
 [Watch an agent use the shared-session skill](https://www.youtube.com/watch?v=A7YuiUoPKx4) to run a do-file against data already loaded in Stata, inspect the execution receipt and stop a second job.
+
+## Features
+
+![Three demo frames showing the visible Stata Terminal, the inspect.do submission, four synthetic scores and the offline check](assets/features.png)
+
+*Figure 1. Frames from the [published demo](https://www.youtube.com/watch?v=A7YuiUoPKx4) at 00:25, 00:37 and 00:57. The video pairs a VS Code capture with excerpts from the command, log and checker. All four scores are synthetic.*
+
+### 1. Submit a saved do-file to the open session
+
+At 00:25, `shared_stata.py --file inspect.do` sends the saved analysis to the Stata session already open in VS Code. The file asks Stata to summarize `score`. It can use the data the person loaded without importing a second copy.
+
+### 2. Read the result in the run log
+
+At 00:37, `run.log` shows `N=4 mean=5`. The demo used scores 2, 4, 6 and 8. This log line answers the analysis question; the execution receipt records which request produced it.
+
+### 3. Check what actually ran
+
+At 00:57, the offline checker reports `PASS`, `logHashMatches true` and `executedBytesMatch true`. It reads the saved evidence without running the script again. If execution is uncertain, keep the receipt and investigate before taking further action. [Receipt guide](skills/stata-workbench-shared-session/references/receipts-rc745.md)
+
+## Architecture
+
+![The skill installer, the companion extension that dispatches a do-file to an existing Stata session, and the offline checker reading the receipt](assets/architecture.png)
+
+*Figure 2. Installation, execution and offline verification for the pinned runtime. Solid arrows indicate requests or actions. Dashed arrows indicate reads or results.*
+
+- **Install the guidance.** `scripts/install.py` reads `runtime-compatibility.json` and previews changes to the Claude, Codex and `.agents` skill routes. Applying the plan copies the skill and checkers into a versioned directory. The extension and licensed Stata are installed separately.
+- **Run in the existing session.** The companion runtime supplies `tools/shared_stata.py`. After checking that the intended window and backend are ready, the client can send one `POST /run-command` to that window’s loopback bridge. A failed preflight can leave the request unsent. An uncertain outcome never triggers an automatic resend. [Pinned client](https://github.com/lzhs1995/stata-workbench-shared-session/blob/fa76d6db5f43a027b45d26e8fed8495a104c60b8/tools/shared_stata.py#L160)
+- **Verify the receipt.** `scripts/rc745_receipt_check.py` compares `wire-request.json`, `response.json`, `result.json` and `run.log`. For file-based runs with source evidence, it also compares the hash and byte count of `runtime-execution.do` with `execution-source.json`. A pass verifies the recorded execution and identity. The analyst still interprets the result. [Checker](scripts/rc745_receipt_check.py)
 
 ## Install the skill
 
@@ -132,6 +160,32 @@ This repository contains operating guidance, offline checkers and synthetic
 tests only. Never add research data, receipts, private backups or credentials.
 
 ## Related projects
+
+![Figure 3. The skill pins the Shared Session runtime. The runtime supplies the Stata backend. Workbench Next and Stata-AI-Skill appear for comparison.](assets/related-projects.png)
+
+Checked on 2026-12-08 at 19:14 Taipei time. GitHub lists this skill and all four projects as non-forks. For the three rows labelled `AGPL-3.0` by GitHub, the package manifests specify `AGPL-3.0-or-later`.
+
+### Workbench family
+
+| Project and source | Relationship | Stars | GitHub SPDX | Latest `main` commit (UTC) |
+| --- | --- | ---: | --- | --- |
+| [lzhs1995/stata-workbench-shared-session](https://github.com/lzhs1995/stata-workbench-shared-session) | Companion extension. Its client submits a do-file to the visible session already running in VS Code. This skill pins `v0.1.3-rc.7.45`. | 1 | `AGPL-3.0` | [2026-12-07 22:50:17](https://github.com/lzhs1995/stata-workbench-shared-session/commit/634ae2b41f6383264c45aa1cd93444f05e4678ad) |
+| [lzhs1995/stata-workbench-next](https://github.com/lzhs1995/stata-workbench-next) | Development preview in the same family. Uses a separate extension ID and publishes its own builds. | 0 | `AGPL-3.0` | [2026-12-07 04:16:34](https://github.com/lzhs1995/stata-workbench-next/commit/3928dd01432f9be4289ca3bab43bf8b7e870e7df) |
+
+[Compatibility pin](runtime-compatibility.json) · [Single submission](https://github.com/lzhs1995/stata-workbench-shared-session/blob/fa76d6db5f43a027b45d26e8fed8495a104c60b8/tools/shared_stata.py#L195) · [Extension identity](https://github.com/lzhs1995/stata-workbench-next/blob/3928dd01432f9be4289ca3bab43bf8b7e870e7df/package.json#L2-L8)
+
+### External projects
+
+| Project and source | Relationship | Stars | GitHub SPDX | Latest `main` commit (UTC) |
+| --- | --- | ---: | --- | --- |
+| [ZihaoVistonWang/Stata-AI-Skill](https://github.com/ZihaoVistonWang/Stata-AI-Skill) | Direct comparison. Both provide an agent entry point for Stata. Its Rust service accepts `POST /execute` on loopback, by default on port 19522. | 4 | `MIT` | [2026-08-20 13:00:38](https://github.com/ZihaoVistonWang/Stata-AI-Skill/commit/8ed19243fbb4864b6177b5a855de14fda55771c7) |
+| [tmonk/mcp-stata](https://github.com/tmonk/mcp-stata) | Indirect dependency through the extension. The pinned runtime uses `mcp-stata==1.26.1`. Upstream `main` declares version 3.3.0 and exposes the MCP server CLI. | 92 | `AGPL-3.0` | [2026-05-11 08:17:45](https://github.com/tmonk/mcp-stata/commit/a2f9c4abc2c7662e73684f8cf954895c6806ea27) |
+
+[Execution endpoint](https://github.com/ZihaoVistonWang/Stata-AI-Skill/blob/8ed19243fbb4864b6177b5a855de14fda55771c7/src/main.rs#L927) · [Server CLI](https://github.com/tmonk/mcp-stata/blob/a2f9c4abc2c7662e73684f8cf954895c6806ea27/pyproject.toml#L55) · [Runtime constraints](https://github.com/lzhs1995/stata-workbench-shared-session/blob/fa76d6db5f43a027b45d26e8fed8495a104c60b8/examples/platform-acceptance/service-constraints.txt#L29-L30)
+
+This MIT-licensed skill shares one identical recovery guide with the companion runtime and Next. Comparison of the tracked files at the cited revisions found no byte-identical file shared with either external project. This check covers whole files only. [Shared guide](skills/stata-workbench-shared-session/references/desktop-auth-terminal-recovery.md)
+
+### More projects by the author
 
 - [clauder-rstudio-workbench](https://github.com/lzhs1995/clauder-rstudio-workbench): an RStudio agent workbench with the ClaudeR connection, compareGroups tables and paired CMAverse mediation.
 - [mplus-methods-notes](https://github.com/lzhs1995/mplus-methods-notes): teaching notes and synthetic Mplus examples.
