@@ -12,7 +12,7 @@
 
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
-[Watch the demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Install the skill](#install-the-skill) · [Limits](#boundaries) · [Checks](#checks) · [Related projects](#related-projects)
+[Watch the demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Install the skill](#install-the-skill) · [Limits](#boundaries) · [Checks](#checks) · [Related projects](#related-projects) · [Changelog](#changelog) · [Citation](#citation) · [Star History](#star-history)
 
 <img src="assets/hero.svg" alt="Diagram of the runtime v0.2.1 and skill 0.1.0-dev.10 daily route: a person in an ordinary VS Code window runs the .do file with Cmd/Ctrl+Shift+D and opens the Stata Terminal with Cmd/Ctrl+Shift+C while the baseline regression stays in memory; Claude Code, Codex, Gemini, Copilot and OpenCode call tools/workbench_agent.py (sessions, status, run or propose-edit, reconcile or continue) through a local 127.0.0.1 bridge with Bearer auth into the same queue; the person watches live output in the same visible Stata Terminal, can press Stop (STOPPED_NO_RETRY), accepts or rejects write-only diff proposals, and each run leaves local workflow receipts" width="900">
 
@@ -200,5 +200,40 @@ This update copies no code from either external project.
 - [clauder-rstudio-workbench](https://github.com/lzhs1995/clauder-rstudio-workbench): an RStudio agent workbench with the ClaudeR connection, compareGroups tables and paired CMAverse mediation.
 - [mplus-methods-notes](https://github.com/lzhs1995/mplus-methods-notes): teaching notes and synthetic Mplus examples.
 - [thesis-refiner](https://github.com/lzhs1995/thesis-refiner): evidence-traced thesis refinement, with NotebookLM review of a frozen PDF and local verification.
+
+## Changelog
+
+| Version | Changes | Release Date |
+| --- | --- | --- |
+| [0.1.0-dev.10](https://github.com/lzhs1995/stata-workbench-shared-session-skill/releases/tag/v0.1.0-dev.10) (pre-release) | Reviewed dev.10 operating skill paired with Stata Workbench Shared Session v0.2.1 (separate request/Terminal run IDs, exact server target check, one-dispatch Stop binding). | 2026-12-09 |
+| [0.1.0-dev.5](https://github.com/lzhs1995/stata-workbench-shared-session-skill/releases/tag/v0.1.0-dev.5) (pre-release) | Compound empirical result keys, exact declared-cell checks and cached-postprocessing boundaries. | 2026-09-27 |
+
+Full history: [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/lzhs1995/stata-workbench-shared-session-skill/releases).
+
+## Citation
+
+If Stata Workbench Shared Session Skill contributes to published work, please cite it:
+
+```text
+Lu, R. (2026). Stata Workbench Shared Session Skill (Version 0.1.0-dev.10) [Computer software]. https://github.com/lzhs1995/stata-workbench-shared-session-skill
+```
+
+```bibtex
+@software{Lu_Stata_Workbench_Shared_2026,
+author = {Lu, Ruipeng},
+license = {MIT},
+month = dec,
+title = {{Stata Workbench Shared Session Skill}},
+url = {https://github.com/lzhs1995/stata-workbench-shared-session-skill},
+version = {0.1.0-dev.10},
+year = {2026}
+}
+```
+
+GitHub's "Cite this repository" button in the sidebar produces the same APA and BibTeX entries from [CITATION.cff](CITATION.cff).
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/stata-workbench-shared-session-skill&type=Date)](https://star-history.com/#lzhs1995/stata-workbench-shared-session-skill&Date)
 
 [MIT License](LICENSE)

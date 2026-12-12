@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Stata Workbench Shared Session Skill"
+abstract: "Versioned operating skill and compatibility contract for agents working inside a shared visible Stata Workbench VS Code session."
+authors:
+  - family-names: Lu
+    given-names: Ruipeng
+    alias: "盧瑞鵬"
+    affiliation: "Renmin University of China"
+repository-code: "https://github.com/lzhs1995/stata-workbench-shared-session-skill"
+url: "https://github.com/lzhs1995/stata-workbench-shared-session-skill"
+license: MIT
+version: 0.1.0-dev.10
+date-released: 2026-12-09
+keywords:
+  - Stata
+  - agent skill
+  - reproducible research

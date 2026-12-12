@@ -12,7 +12,7 @@
 
 [English](README.md) | 简体中文 | [繁體中文](README.zh-TW.md)
 
-[观看演示](#demo) · [功能](#功能) · [架构](#架构) · [安装与验证](#install) · [限制](#boundaries) · [相关项目](#相关项目)
+[观看演示](#demo) · [功能](#功能) · [架构](#架构) · [安装与验证](#install) · [限制](#boundaries) · [相关项目](#相关项目) · [更新日志](#更新日志) · [引用](#引用) · [Star 历史](#star-历史)
 
 <img src="assets/hero.svg" alt="示意图：runtime v0.2.1 与 skill 0.1.0-dev.10 的日常路线。使用者在普通 VS Code 窗口用 Cmd/Ctrl+Shift+D 运行 .do 文件、用 Cmd/Ctrl+Shift+C 打开 Stata Terminal，基线回归留在内存；Claude Code、Codex、Gemini、Copilot、OpenCode 通过 tools/workbench_agent.py（sessions、status、run 或 propose-edit、reconcile 或 continue）经本地 127.0.0.1 桥接与 Bearer 认证进入同一队列；使用者在同一个可见 Stata Terminal 看实时输出，可按 Stop（STOPPED_NO_RETRY），对差异提案（只写文件、不运行）选择接受或拒绝，每次运行都留下本地工作流回执" width="900">
 
@@ -152,5 +152,40 @@ python3 -B scripts/runtime_contract_check.py --runtime-root /abs/candidate --gui
 - [clauder-rstudio-workbench](https://github.com/lzhs1995/clauder-rstudio-workbench)：RStudio agent 工作台，含 ClaudeR 连接、compareGroups 表格与成对 CMAverse 中介分析。
 - [mplus-methods-notes](https://github.com/lzhs1995/mplus-methods-notes)：Mplus 教学笔记与合成示例。
 - [thesis-refiner](https://github.com/lzhs1995/thesis-refiner)：以证据追溯精炼论文，用 NotebookLM 审阅冻结的 PDF 并在本地核验。
+
+## 更新日志
+
+| 版本 | 改动 | 发布日期 |
+| --- | --- | --- |
+| [0.1.0-dev.10](https://github.com/lzhs1995/stata-workbench-shared-session-skill/releases/tag/v0.1.0-dev.10)（预发布） | 经复核的 dev.10 操作技能，配套 Stata Workbench Shared Session v0.2.1（请求与终端 run ID 分离、精确服务目标校验与单次派发 Stop 绑定）。 | 2026-12-09 |
+| [0.1.0-dev.5](https://github.com/lzhs1995/stata-workbench-shared-session-skill/releases/tag/v0.1.0-dev.5)（预发布） | 复合实证结果键、精确声明单元格核验与缓存后处理边界。 | 2026-09-27 |
+
+完整记录见 [CHANGELOG.md](CHANGELOG.md)（英文）与 [Releases](https://github.com/lzhs1995/stata-workbench-shared-session-skill/releases)。
+
+## 引用
+
+如果 Stata Workbench Shared Session Skill 对已发表的研究有帮助，请引用：
+
+```text
+Lu, R. (2026). Stata Workbench Shared Session Skill (Version 0.1.0-dev.10) [Computer software]. https://github.com/lzhs1995/stata-workbench-shared-session-skill
+```
+
+```bibtex
+@software{Lu_Stata_Workbench_Shared_2026,
+author = {Lu, Ruipeng},
+license = {MIT},
+month = dec,
+title = {{Stata Workbench Shared Session Skill}},
+url = {https://github.com/lzhs1995/stata-workbench-shared-session-skill},
+version = {0.1.0-dev.10},
+year = {2026}
+}
+```
+
+GitHub 仓库侧栏的「Cite this repository」按钮会根据 [CITATION.cff](CITATION.cff) 给出相同的 APA 与 BibTeX 条目。
+
+## Star 历史
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/stata-workbench-shared-session-skill&type=Date)](https://star-history.com/#lzhs1995/stata-workbench-shared-session-skill&Date)
 
 [MIT 许可](LICENSE)
