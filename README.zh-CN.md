@@ -70,7 +70,7 @@ shell agent；五个 host 只做过只读检查（见[限制](#boundaries)），
 
 ### 3. 读取停止通知和会话状态
 
-00:50.012，Workbench 通知已停止请求，并说明若运行前存在检查点则已恢复；状态栏显示 `Stata: IDLE`。另列的 `evidence/offline-check.json` 摘录对应**较早检查分数的那次运行**：日志哈希与实际执行的文件字节均匹配，检查结果为 `PASS`。[回执说明](skills/stata-workbench-shared-session/references/receipts-rc745.md)
+00:50.012，Workbench 通知已停止请求，并说明若运行前存在检查点则已恢复；状态栏显示 `Stata: IDLE`。另列的 `evidence/offline-check.json` 摘录对应**较早检查分数的那次运行**：日志哈希与实际执行的文件字节均匹配，检查结果为 `PASS`。[回执说明](archive/rc745/references/receipts-rc745.md)
 
 ## 架构
 

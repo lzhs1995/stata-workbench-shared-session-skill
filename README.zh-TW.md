@@ -70,7 +70,7 @@
 
 ### 3. 讀取停止通知與工作階段狀態
 
-00:50.012，Workbench 通知已停止請求，並說明若執行前有檢查點便已還原；狀態列顯示 `Stata: IDLE`。另列的 `evidence/offline-check.json` 摘錄對應**較早檢查分數的那次執行**：紀錄檔雜湊與實際執行的檔案位元組均相符，檢查結果為 `PASS`。[回執說明](skills/stata-workbench-shared-session/references/receipts-rc745.md)
+00:50.012，Workbench 通知已停止請求，並說明若執行前有檢查點便已還原；狀態列顯示 `Stata: IDLE`。另列的 `evidence/offline-check.json` 摘錄對應**較早檢查分數的那次執行**：紀錄檔雜湊與實際執行的檔案位元組均相符，檢查結果為 `PASS`。[回執說明](archive/rc745/references/receipts-rc745.md)
 
 ## 架構
 

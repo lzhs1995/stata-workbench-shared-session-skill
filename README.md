@@ -83,7 +83,7 @@ At 00:39.082 the terminal reports that one score changed. The second job then en
 
 ### 3. Read the Stop notification and session status
 
-At 00:50.012 Workbench reports that it stopped the request and restored the pre-run checkpoint when one existed. The status bar shows `Stata: IDLE`. The separate excerpt from `evidence/offline-check.json` records the **earlier inspection run**: its log hash and executed file bytes matched, and the checker returned `PASS`. [Receipt guide](skills/stata-workbench-shared-session/references/receipts-rc745.md)
+At 00:50.012 Workbench reports that it stopped the request and restored the pre-run checkpoint when one existed. The status bar shows `Stata: IDLE`. The separate excerpt from `evidence/offline-check.json` records the **earlier inspection run**: its log hash and executed file bytes matched, and the checker returned `PASS`. [Receipt guide](archive/rc745/references/receipts-rc745.md)
 
 ## Architecture
 
