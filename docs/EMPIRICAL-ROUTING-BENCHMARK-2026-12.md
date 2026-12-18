@@ -2,7 +2,7 @@
 # 多波纵向微观调查四级 Stata 路由实证基准报告（2026-12）
 
 - **Repository**: `https://github.com/lzhs1995/stata-workbench-shared-session-skill` (main branch + `0.1.0-dev.11` candidate)
-- **Evaluated Router**: `scripts/stata_route_advisor.py` (`stata-dual-tool-route-advice/1.3`, SHA-256 `0e06a4e2a270541d2a1498e906121d96ade532cd99c0e1651630a78b68519577`)
+- **Evaluated Router**: `scripts/stata_route_advisor.py` (`stata-dual-tool-route-advice/1.3`, SHA-256 `6229fcba64c1a8211b12417fe9c982668b3b6ca6e8bd78b572d22c40a1c23a0e`)
 - **Runtime Footprint**: Pure Python 3.10+ standard library; **`0` Stata / R / Mplus engines started** during routing evaluation; **`100%` read-only** (`0` byte modifications to any source dataset or script)
 - **Data Privacy Scope**: Aggregate structural telemetry only (`release`, row count `N`, column count `K`, byte size, command AST counts, log byte sizes, and wall-clock durations); **`0` individual survey microdata records disclosed**
 
@@ -40,8 +40,8 @@ To verify whether `scripts/stata_route_advisor.py` enforces these boundaries det
 | --- | --- | --- | --- |
 | **`TIER_0`** | Python 标准库二进制 DTA 核验（`stata_route_advisor.py` / `harmonized_check.py`，**0 引擎**） | 毫秒级核验 DTA 117–121 `<release>`、变量数 `K`、观测数 `N`、`SHA256SUMS`、CSV 映射契约与范围卡（`0 MiB` Stata 内存）。 | 显式输出 `value_label_definitions_checked=false` 与 `observation_rows_decoded=false`；凡涉及主键唯一性（`isid`）、中文值标签真值（`label list`）、扩展缺失码（`.a–.z`）、特殊哨兵码或非空 `strL` GSO 块 -> **立即阻断 `Tier 0` 并升入 `Tier 1/2`**。 |
 | **`TIER_1`** | **`mhjung0822/stata-mcp 0.15.0`**（独立沙盒目录原生 `StataMP` GUI） | 严格 `< 10` 条纯白名单只读命令、单次预计耗时 **`< 30,000 ms`** 且输出 **`< 262,144 UTF-8 B`（`256 KiB`）** 的频数/值标签/哨兵码快查 + 忙态离线 `getHelp`（实测内存 `157.4–157.5 MiB idle, 240.94 MiB post-stress`）。 | **等号一律归重**：预计字节 `>= 262,144 B`、耗时 `>= 30,000 ms`、缺省保守上界、命令数 `>= 10`、任何写盘（`save`/`export`/`postfile`）、导图/报告（`graph export`、`putdocx`）、会话/日志修改（`log close`、`set`、`clear`）、隐式内存改动（`bysort`、`tab, gen()`）、`frame`、`estimates store`/回归模型、需 `Stop` 回滚或 `.do` Diff 审阅 -> **立即升入 `Tier 2`**（未安装 `mhjung` 时自动无感回落 `Tier 2`）。 |
-| **`TIER_2`** | **`Stata-Workbench v0.2.2`**（普通 VS Code 共享会话窗口） | 交互式 `.do` 研发与排障、多帧（`frame`/`frlink`）夫妻与家庭配对、`estimates store` 模型链、`110/110` 事务级 `Stop` 状态还原、`64K–2M` 及 `log close _all` 后全字节无损日志、macOS PNG/SVG/`putdocx`、只写 `propose-edit` Diff 审阅。 | 脚本已全链冻结需无人值守重跑、宽表 `K >= 3,000` 或 `set maxvar >= 3000`、`set sortseed` 独立进程并列稳定性审计，或转入下游潜类别/成对 Bootstrap 混合建模 -> **分流至 `Tier 3`**。 |
-| **`TIER_3`** | **无头 `stata-mp -b do`** 或 **R / Mplus 跨语言管线** | 冻结单入口批处理（`datasignature` 前置 `set linesize 255`）、超宽面板（`K >= 3,000`）、独立进程边界 `set sortseed` 多轮对照，以及 R `MplusAutomation`（LPA / LTA / MS-LTA / 成对 Monte Carlo APIMeM）。 | 全局并发活 Stata 引擎已达上限（`live_engines_active >= 2`）或数据卷可用空间 `< 20 GB` 时，对需占引擎/写盘的 `Tier 1–3` 请求统一返回 **`BLOCKED_NO_DISPATCH`（退出码 `rc = 4`）**，仅 `Tier 0` 免引擎继续放行。 |
+| **`TIER_2`** | **`Stata-Workbench`**（目标基准 `v0.2.2` 候选版；当前 `main` 契约锁定已发布 `v0.2.1`，`0.1.0-dev.11` 待签绑定 `v0.2.2`） | 交互式 `.do` 研发与排障、多帧（`frame`/`frlink`）夫妻与家庭配对、`estimates store` 模型链、`110/110` 事务级 `Stop` 状态还原、`64K–2M` 及 `log close _all` 后保尾日志、macOS PNG/SVG/`putdocx`、只写 `propose-edit` Diff 审阅。 | 脚本已全链冻结需无人值守重跑、宽表 `K >= 3,000` 或 `set maxvar >= 3000`、`set sortseed` 独立进程并列稳定性审计，或转入下游潜类别/成对 Bootstrap 混合建模 -> **分流至 `Tier 3`**。 |
+| **`TIER_3`** | **无头 `stata-mp -b do`** 或 **R / Mplus 跨语言管线** | 冻结单入口批处理（`datasignature` 前置 `set linesize 255`）、超宽面板（`K >= 3,000`）、独立进程边界 `set sortseed` 多轮对照，以及 R `MplusAutomation`（LPA / LTA / MS-LTA / 成对 Monte Carlo APIMeM）。 | ① 全局并发活 Stata 引擎已达上限（`live_engines_active >= 2`）时阻断 `Tier 1–3`（`rc = 4`）；② 数据卷可用空间 `<= 20 GB`（`20,000,000,000 B`）时阻断 `Tier 2`、`Tier 3` 及任何写盘请求（`BLOCKED_NO_DISPATCH`，`rc = 4`），纯 `Tier 0` 免引擎与有轻量后端的纯只读 `Tier 1` 建议不受磁盘写门禁误拦。 |
 
 ---
 
@@ -129,7 +129,7 @@ To verify whether `scripts/stata_route_advisor.py` enforces these boundaries det
 ### 5.1 为什么 48 个真实构建阶段 `0%` 适合 `Tier 1`：升级触发原因量化分解
 
 将全部 **48 个阶段主业务 `.do` 脚本**（连同各阶段真实测得的控制台日志字节数与运行耗时）及全部 **244 份独立编译 `.do` 文件**输入 `stata_route_advisor.py`：
-- **交互研发、排障与源码审阅态**：**`48 / 48`（`100.0%`）阶段**及 **`244 / 244`（`100.0%`）份 `.do` 文件** 100% 路由至 **`TIER_2`（`Stata-Workbench v0.2.2`）**；
+- **交互研发、排障与源码审阅态**：**`48 / 48`（`100.0%`）阶段**及 **`244 / 244`（`100.0%`）份 `.do` 文件** 100% 路由至 **`TIER_2`（`Stata-Workbench`：历史基准环境 `v0.2.2` 候选版，`main` 契约当前绑定 `v0.2.1`）**；
 - **源码封板后的全链确定性重跑态（`--frozen-batch`）**：**`48 / 48`（`100.0%`）阶段** 100% 路由至 **`TIER_3`（无头 `stata-mp -b do`）**。
 
 各升级触发维度在真实工程中的命中率与语句量统计如下：
@@ -201,22 +201,23 @@ To verify whether `scripts/stata_route_advisor.py` enforces these boundaries det
 ## 6. 核心工程结论与公开复现命令（Key Takeaways & Reproducibility）
 
 1. **零引擎门禁（`Tier 0`）既省席位又防“假核验”**：三大案例合计 `327` 张 `.dta`（`8 + 4 + 315`）的 `<release>/<K>/<N>` 与校验和审计全部由 `Tier 0` 在毫秒级零引擎完成；一旦请求触及主键唯一性、中文值标签真值或 `.a–.z` 扩展缺失码，`TIER0_DISQUALIFIED_NEEDS_OBSERVATION_OR_LABEL_DECODE` 100% 强制升档，绝不把表头完整冒充为数据语义正确。
-2. **轻重分水岭有坚实的真机日志与 AST 分布支撑**：`Tier 1`（`mhjung 0.15.0`）最适合 `S1/S2` 阶段 `< 10` 条纯只读命令的跨波标签与哨兵码快查（覆盖案例三 `97.14%` 常规宽度 `.dta` 的轻量查看）；而真实纵向数据构建（案例三 48 阶段）中 **`45.8%` 的阶段日志突破 `1 MiB` 硬截断上限、`75.0%` 显式调用 `log close`、`91.7%` 含多帧操作、`100%` 含写盘与内存重塑**，证实 `Stata-Workbench v0.2.2`（`Tier 2`）的 `110/110` `Stop` 事务回滚、全字节保尾日志与 `propose-edit` 源码门禁是严肃实证工程不可替代的主力底座。
-3. **超宽表（`K >= 3,000`）与冻结批处理自动归入 `Tier 3`**：仅凭 `4 KiB` DTA 二进制头即可将 `K > 3,500` 的多波宽面板精准分流至 `Tier 3`，避免交互式共享窗口发生 `maxvar` 溢出或 `c(sortrngstate)` 漂移。
+2. **轻重分水岭有坚实的真机日志与 AST 分布支撑**：`Tier 1`（`mhjung 0.15.0`）最适合 `S1/S2` 阶段 `< 10` 条纯只读命令的跨波标签与哨兵码快查（覆盖案例三 `97.14%` 常规宽度 `.dta` 的轻量查看）；而真实纵向数据构建（案例三 48 阶段）中 **`45.8%` 的阶段日志突破 `1 MiB` 硬截断上限、`75.0%` 显式调用 `log close`、`91.7%` 含多帧操作、`100%` 含写盘与内存重塑**，证实 `Stata-Workbench`（目标基准 `v0.2.2` 候选版，`Tier 2`）的 `110/110` `Stop` 探针状态还原、保尾日志与 `propose-edit` 源码门禁是严肃实证工程不可替代的主力底座。
+3. **超宽表（`K >= 3,000`）与 `strL` 边界自动分流**：二进制解析读取首部 `4 KiB`（`<release>/<K>/<N>`）、尾部最多 `64 KiB`（`<strls>` 非空 GSO 提示）与流式全文件 SHA-256；纯 `Tier 0` 表头核验豁免宽度升档（但若检出非空 `strL` 则升入 `Tier 1/2`），而在 `S1/S2` 打开数据探查时自动将 `K >= 3,000` 宽面板分流至 `Tier 3`，避免交互式共享窗口发生 `maxvar` 溢出或 `c(sortrngstate)` 漂移。
 
 ```bash
-# 1. Run the built-in 0-engine offline unit test suite (10/10 tests, ~0.03s)
+# 1. Run the built-in 0-engine offline unit test suite (11/11 tests, ~0.04s)
 python3 -B -m unittest -v tests/test_stata_route_advisor.py
 
-# 2. Tier 0 binary header & checksum gate on any Stata 117-121 .dta file (0 engines)
+# 2. Tier 0 binary header & checksum gate on an existing Stata 117-121 .dta file (0 engines;
+#    ALLOW_RECOMMENDED_ROUTE is static routing advice with dispatch=false — verify dta_header.exists==true & 64-hex source_sha256)
 python3 -B scripts/stata_route_advisor.py \
   --intent "header sha256 checksum scope-card gates" \
-  --dta-file path/to/survey_panel.dta
+  --dta-file /existing/path/to/survey_panel.dta
 
-# 3. Tier 1 vs Tier 2 automatic escalation check on a .do script or bounded read-only query
+# 3. Tier 1 vs Tier 2 automatic escalation check on an existing .dta or .do query
 python3 -B scripts/stata_route_advisor.py \
-  --intent "verify isid unique key, label list, and .d .m .r extended missing frequencies" \
-  --dta-file path/to/survey_panel.dta \
+  --intent "verify isid unique key, label list, duplicates, and .d .m .r extended missing frequencies" \
+  --dta-file /existing/path/to/survey_panel.dta \
   --expected-duration-ms 5000 \
   --expected-output-bytes 32768
 

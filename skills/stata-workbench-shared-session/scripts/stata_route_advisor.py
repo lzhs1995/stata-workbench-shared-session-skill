@@ -227,7 +227,11 @@ TIER0_ESCALATION_KEYWORDS = (
     "gethelp",
     "isid",
     "primary key",
+    "primary keys",
     "unique key",
+    "unique keys",
+    "value labels",
+    "missing rates",
     "uniqueness",
     "unique",
     "主键",
@@ -809,9 +813,10 @@ def analyze_do_text(do_text: str) -> dict[str, Any]:
 
 
 def _intent_matches_keyword(intent_lc: str, kw: str) -> bool:
-    """Match pure-ASCII alphanumeric keywords on token boundaries so 'delta' does not match 'lta'."""
+    """Match ASCII tokens on word boundaries (so 'delta' does not match 'lta') while allowing plural s/es on >=4-char nouns."""
     if kw.isascii() and kw.replace("-", "").isalnum() and " " not in kw:
-        return bool(re.search(rf"(?<![a-z0-9_]){re.escape(kw)}(?![a-z0-9_])", intent_lc))
+        suffix = r"(?:s|es)?" if len(kw) >= 4 else ""
+        return bool(re.search(rf"(?<![a-z0-9_]){re.escape(kw)}{suffix}(?![a-z0-9_])", intent_lc))
     return kw in intent_lc
 
 

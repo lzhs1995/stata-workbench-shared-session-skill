@@ -373,7 +373,7 @@ class StataRouteAdvisorTests(unittest.TestCase):
                 b"<stata_dta><header><release>118</release><byteorder>LSF</byteorder>"
                 b"<K>\x05\x00</K><N>\x10\x00\x00\x00</N></header><strls></strls></stata_dta>"
             )
-            # "delta" must NOT false-match "lta"
+            # "delta" must NOT false-match "lta", while standalone LTA / MS-LTA remain TIER_3
             t0_delta = advisor.advise_route(
                 intent="check header and delta checksum",
                 dta_file=dta,
@@ -381,6 +381,27 @@ class StataRouteAdvisorTests(unittest.TestCase):
             )
             self.assertEqual(t0_delta["recommended_tier"], "TIER_0")
             self.assertEqual(t0_delta["decision"], "ALLOW_RECOMMENDED_ROUTE")
+            for lta_intent in ("run LTA model", "estimate MS-LTA transition"):
+                self.assertEqual(advisor.advise_route(intent=lta_intent, mhjung_bin=mh)["recommended_tier"], "TIER_3")
+
+            # Singular & plural observation/duplicate/sentinel checks must NEVER stay in TIER_0
+            for esc_intent in (
+                "header and duplicate",
+                "header and duplicates",
+                "header and observation",
+                "header and observations",
+                "header check for sentinel",
+                "header check for sentinels",
+            ):
+                esc_out = advisor.advise_route(
+                    intent=esc_intent,
+                    dta_file=dta,
+                    expected_duration_ms=5000,
+                    expected_output_bytes=32768,
+                    live_engines_active=0,
+                    mhjung_bin=mh,
+                )
+                self.assertEqual(esc_out["recommended_tier"], "TIER_1", esc_intent)
 
             # Simulate < 20 GB free disk: Tier 2/3 blocked with rc=4, Tier 0 still allowed (rc=0)
             advisor.os.statvfs = lambda _p: _FakeStatVfs(19_000_000_000)
