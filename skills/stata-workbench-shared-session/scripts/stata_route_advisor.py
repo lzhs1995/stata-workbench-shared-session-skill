@@ -808,6 +808,36 @@ def analyze_do_text(do_text: str) -> dict[str, Any]:
     }
 
 
+def _intent_matches_keyword(intent_lc: str, kw: str) -> bool:
+    """Match pure-ASCII alphanumeric keywords on token boundaries so 'delta' does not match 'lta'."""
+    if kw.isascii() and kw.replace("-", "").isalnum() and " " not in kw:
+        return bool(re.search(rf"(?<![a-z0-9_]){re.escape(kw)}(?![a-z0-9_])", intent_lc))
+    return kw in intent_lc
+
+
+def _read_compatibility_contract() -> dict[str, Any]:
+    here = Path(__file__).resolve().parent
+    for cand in (here.parent / "runtime-compatibility.json", here.parent.parent.parent / "runtime-compatibility.json"):
+        try:
+            if cand.is_file():
+                rec = json.loads(cand.read_bytes())
+                rt = rec.get("runtime") or {}
+                return {
+                    "skill_version": rec.get("skillVersion"),
+                    "runtime_version": rt.get("version"),
+                    "compatibility_status": rec.get("compatibilityStatus"),
+                    "target_heavy_version": "0.2.2",
+                }
+        except (OSError, ValueError, TypeError):
+            continue
+    return {
+        "skill_version": None,
+        "runtime_version": None,
+        "compatibility_status": "unknown",
+        "target_heavy_version": "0.2.2",
+    }
+
+
 def detect_host_capabilities(mhjung_bin: str | None = None, stata_workbench_home: Path | None = None) -> dict[str, Any]:
     """Read-only probe of local mhjung binary and Stata-Workbench session registry (redacts private paths)."""
     candidates: list[Path] = []
@@ -995,21 +1025,21 @@ def advise_route(
         reasons.append({"rule": "FROZEN_UNATTENDED_BATCH", "lines": []})
 
     for kw in TIER3_INTENT_KEYWORDS:
-        if kw in intent_lc:
+        if _intent_matches_keyword(intent_lc, kw):
             rule = f"INTENT_TIER3:{kw}"
             triggered_rules.append(rule)
             reasons.append({"rule": rule, "lines": []})
             break
 
     for kw in TIER2_INTENT_KEYWORDS:
-        if kw in intent_lc:
+        if _intent_matches_keyword(intent_lc, kw):
             rule = f"INTENT_TIER2:{kw}"
             triggered_rules.append(rule)
             reasons.append({"rule": rule, "lines": []})
 
-    tier0_candidate = any(kw in intent_lc for kw in TIER0_ONLY_KEYWORDS) and do_file is None
+    tier0_candidate = any(_intent_matches_keyword(intent_lc, kw) for kw in TIER0_ONLY_KEYWORDS) and do_file is None
     has_ext_missing_token = bool(EXTENDED_MISSING_TOKEN_RE.search(intent))
-    tier0_escalated = any(kw in intent_lc for kw in TIER0_ESCALATION_KEYWORDS) or has_ext_missing_token
+    tier0_escalated = any(_intent_matches_keyword(intent_lc, kw) for kw in TIER0_ESCALATION_KEYWORDS) or has_ext_missing_token
     if dta_info and dta_info.get("has_nonempty_strl_hint"):
         tier0_escalated = True
     if tier0_candidate and tier0_escalated:
@@ -1077,14 +1107,21 @@ def advise_route(
             reasons.append({"rule": "MISSING_CONSERVATIVE_UPPER_BOUNDS_FOR_TIER1", "lines": []})
             tier2_reasons.append("MISSING_CONSERVATIVE_UPPER_BOUNDS_FOR_TIER1")
 
+    compat = _read_compatibility_contract()
+    wb_engine = (
+        f"stata-workbench-v{compat['runtime_version']}"
+        if compat.get("runtime_version") and compat.get("compatibility_status") == "pinned"
+        else "stata-workbench-shared-session"
+    )
+
     if tier3_reasons:
         rec_tier = "TIER_3"
         engine = "stata-mp-batch-or-r-mplus-pipeline"
-        fallback = "stata-workbench-v0.2.2"
+        fallback = wb_engine
         disallowed["TIER_1"] = ["UNATTENDED_BATCH_OR_ISOLATED_SORTSEED_OR_WIDE_MAXVAR_OR_MPLUS_REQUIRED"]
     elif tier2_reasons or invalid_input:
         rec_tier = "TIER_2"
-        engine = "stata-workbench-v0.2.2"
+        engine = wb_engine
         fallback = "stata-mp-batch"
         t1_blocks: list[str] = []
         if "HAS_GRAPH_EXPORT" in tier2_reasons or "HAS_PUTDOCX_OR_PUTEXCEL" in tier2_reasons:
@@ -1113,15 +1150,15 @@ def advise_route(
     elif pure_tier0:
         rec_tier = "TIER_0"
         engine = "python-stdlib-dta-binary-check"
-        fallback = "stata-workbench-v0.2.2"
+        fallback = wb_engine
     else:
         if caps["mhjung_binary_present"]:
             rec_tier = "TIER_1"
             engine = "mhjung0822-stata-mcp-0.15.0"
-            fallback = "stata-workbench-v0.2.2"
+            fallback = wb_engine
         else:
             rec_tier = "TIER_2"
-            engine = "stata-workbench-v0.2.2"
+            engine = wb_engine
             fallback = "stata-mp-batch"
             triggered_rules.append("MHJUNG_BINARY_ABSENT_FALLBACK_TO_TIER2")
             reasons.append({"rule": "MHJUNG_BINARY_ABSENT_FALLBACK_TO_TIER2", "lines": []})
@@ -1179,6 +1216,7 @@ def advise_route(
         "invalid_input": invalid_input,
         "engine": engine,
         "fallback_engine": fallback,
+        "compatibility_contract": compat,
         "effective_bounds": {
             "expected_duration_ms": effective_duration_ms,
             "expected_output_bytes": effective_output_bytes,

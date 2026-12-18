@@ -13,7 +13,20 @@ advisor = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(advisor)
 
 
+class _FakeStatVfs:
+    def __init__(self, avail_bytes: int) -> None:
+        self.f_frsize = 1000
+        self.f_bavail = avail_bytes // 1000
+
+
 class StataRouteAdvisorTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._orig_statvfs = advisor.os.statvfs
+        advisor.os.statvfs = lambda _p: _FakeStatVfs(50_000_000_000)
+
+    def tearDown(self) -> None:
+        advisor.os.statvfs = self._orig_statvfs
+
     def _fake_mhjung(self, tmp: Path) -> str:
         bin_path = tmp / "stata-mcp"
         bin_path.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
@@ -349,6 +362,35 @@ class StataRouteAdvisorTests(unittest.TestCase):
             )
             serialized = advisor.json.dumps(out)
             self.assertNotIn("/Users/", serialized)
+            self.assertIn("compatibility_contract", out)
+
+    def test_low_disk_blocks_tier2_and_tier3_with_rc4_while_allowing_tier0_and_delta_word_boundary(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            mh = self._fake_mhjung(tmp)
+            dta = tmp / "mini.dta"
+            dta.write_bytes(
+                b"<stata_dta><header><release>118</release><byteorder>LSF</byteorder>"
+                b"<K>\x05\x00</K><N>\x10\x00\x00\x00</N></header><strls></strls></stata_dta>"
+            )
+            # "delta" must NOT false-match "lta"
+            t0_delta = advisor.advise_route(
+                intent="check header and delta checksum",
+                dta_file=dta,
+                mhjung_bin=mh,
+            )
+            self.assertEqual(t0_delta["recommended_tier"], "TIER_0")
+            self.assertEqual(t0_delta["decision"], "ALLOW_RECOMMENDED_ROUTE")
+
+            # Simulate < 20 GB free disk: Tier 2/3 blocked with rc=4, Tier 0 still allowed (rc=0)
+            advisor.os.statvfs = lambda _p: _FakeStatVfs(19_000_000_000)
+            heavy_do = tmp / "heavy.do"
+            heavy_do.write_text("sysuse auto, clear\nsave out.dta, replace\n", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_heavy = advisor.main(["--intent", "save dta", "--do-file", str(heavy_do), "--mhjung-bin", mh])
+                rc_t0 = advisor.main(["--intent", "check header and delta", "--dta-file", str(dta), "--mhjung-bin", mh])
+            self.assertEqual(rc_heavy, 4)
+            self.assertEqual(rc_t0, 0)
 
 
 if __name__ == "__main__":
