@@ -1,4 +1,4 @@
-"""Build the seven-file operating-guide archive from its package-specific README."""
+"""Build the ten-file operating-guide archive from its package-specific README."""
 import argparse
 import io
 import json
@@ -9,8 +9,14 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'stata-workbench-shared-session/'
 SKILL_FILES = (
-    'SKILL.md', 'references/daily-workflow.md', 'references/host-entry.md',
-    'runtime-compatibility.json', 'scripts/runtime_compatibility.py',
+    'SKILL.md',
+    'references/daily-workflow.md',
+    'references/host-entry.md',
+    'references/mhjung-light-mode-guardrails.md',
+    'references/empirical-routing-cases.md',
+    'runtime-compatibility.json',
+    'scripts/runtime_compatibility.py',
+    'scripts/stata_route_advisor.py',
 )
 
 

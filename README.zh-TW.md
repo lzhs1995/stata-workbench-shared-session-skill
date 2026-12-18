@@ -24,6 +24,8 @@
 並列出已審的驗收證據。dev.10 打包的 SKILL.md 仍沿用發行前的「0.2.1 candidate / pending」措辭；
 兩者不一致時以相容紀錄為準。
 
+> **雙工具相容 · 零猶豫四級 Stata 路由顧問（`scripts/stata_route_advisor.py`，零收錄任何外部閉源二進位檔）：** 啟動任何 Stata 引擎前，AI Agent 先執行純標準函式庫靜態路由顧問（`dispatch=false`）：將 `.dta`（`117–121`）二進位表頭與雜湊核驗分流至 **`TIER_0`**（Python 零引擎）；將隔離沙盒根下 `< 10` 條無副作用唯讀原生 GUI 快查（單次 `< 30,000 ms`、`< 262,144` UTF-8 位元組、零寫盤）分流至 **`TIER_1`**（本機已安裝 `mhjung0822/stata-mcp 0.15.0` 時啟用，須遵守[六條輕模式護欄](skills/stata-workbench-shared-session/references/mhjung-light-mode-guardrails.md)，未安裝自動回退 `TIER_2`）；將寫盤/導圖、`putdocx`、`log close`、`>= 262,144 B` 或 `>= 30,000 ms`、多 `frame` 合併、`estimates` 模型鏈、`Stop` 狀態還原與 `propose-edit` 唯寫 Diff 審閱分流至 **`TIER_2`**（**Stata Workbench Shared Session**）；將凍結無頭批次、`set sortseed`、`set maxvar >= 3000` 與 R/Mplus 管線分流至 **`TIER_3`**（詳見[跨調查實證分流案例](skills/stata-workbench-shared-session/references/empirical-routing-cases.md)）。
+
 先讀 [agent 入口](AGENTS.zh-CN.md)、[SKILL.md](skills/stata-workbench-shared-session/SKILL.md)
 及 [macOS/Windows 範例](skills/stata-workbench-shared-session/references/daily-workflow.md)。
 以 `code --locate-extension lzhs1995.stata-workbench-shared-session` 找到已安裝擴充套件的

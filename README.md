@@ -25,6 +25,8 @@ commit and bundle/VSIX hashes and lists the reviewed acceptance evidence. The
 SKILL.md packaged in dev.10 keeps its pre-release wording ("0.2.1 candidate",
 "pending"); where the two differ, the compatibility record is authoritative.
 
+> **Unified 4-Tier Dual-Tool Stata Routing (`scripts/stata_route_advisor.py`, zero closed-source binaries):** Before starting any Stata engine, agents run the stdlib offline advisor (`dispatch=false`) to route binary `.dta` (`117–121`) header/checksum audits to **`TIER_0`** (Python, `0` engines), isolated-root read-only native-GUI checks (`< 10` side-effect-free commands, `< 30,000 ms`, `< 262,144` UTF-8 bytes, `0` writes) to **`TIER_1`** (`mhjung0822/stata-mcp 0.15.0` when locally installed; see [Tier-1 light-mode guardrails](skills/stata-workbench-shared-session/references/mhjung-light-mode-guardrails.md)), heavy `.do` engineering (writes/exports, `graph export`, `putdocx`, `log close`, `>= 262,144 B` or `>= 30,000 ms`, `frame` joins, `estimates` chains, `Stop` checkpoint restoration, and write-only `propose-edit` Diff approval) to **`TIER_2`** (**Stata Workbench Shared Session**), and frozen unattended batch / `set sortseed` / `set maxvar >= 3000` / R-Mplus pipelines to **`TIER_3`** (see [empirical routing cases](skills/stata-workbench-shared-session/references/empirical-routing-cases.md)).
+
 Start at [SKILL.md](skills/stata-workbench-shared-session/SKILL.md),
 [agent onboarding](AGENTS.md) ([中文](AGENTS.zh-CN.md)), and
 [macOS/Windows workflow examples](skills/stata-workbench-shared-session/references/daily-workflow.md).

@@ -1,6 +1,6 @@
 ---
 name: stata-workbench-shared-session
-description: "Guide Stata work in an explicitly selected ordinary VS Code window using the installed Workbench agent CLI: run once, observe receipts, honor Stop, propose human-reviewed source edits, and continue only on fresh user intent. Targets the Shared Session 0.2.1 candidate; exact-build compatibility is pending. Not for statistical model selection."
+description: "Unified 4-tier Stata routing and human-agent shared-session operating guide: route Tier-0 binary .dta header/checksum audits to Python (0 engines), Tier-1 isolated read-only quick native-GUI checks (<10 cmds, <30,000 ms, <262,144 B, 0 writes) to mhjung0822/stata-mcp 0.15.0 when present, Tier-2 transactional .do engineering (Stop state restoration, PNG/SVG/putdocx, 64K-2M & post-log-close logs, multi-frame/estimates, propose-edit write-only Diff) to Stata Workbench Shared Session in an ordinary VS Code window, and Tier-3 frozen batch/sortseed/Mplus pipelines to headless runtimes. Not for statistical model selection."
 ---
 
 # Shared Session 0.2.1 candidate
@@ -15,6 +15,26 @@ do not authorize installation or certify a runtime. The installer refuses apply
 while the record is pending. The release supervisor must confirm the release
 tag against the same commit and add reviewed acceptance evidence; never
 substitute historical rc.7.45 or Next evidence.
+
+## Step 0: Zero-Hesitation 4-Tier Stata Routing Funnel
+
+Before starting or attaching to any Stata engine, run the offline zero-engine
+routing advisor (`scripts/stata_route_advisor.py`) on the intended step or `.do`
+script:
+
+```sh
+python3 -B scripts/stata_route_advisor.py --intent "describe the step" --do-file /abs/path/stage.do
+```
+
+1. **`TIER_0` (0 Stata engines — Python binary `.dta` header / checksum / gate check)**:
+   Use when checking `.dta` (`117–121`) dimensions, variable names, SHA-256 manifests or scope cards without decoding value-label definitions, extended missing codes (`.a–.z`), unique-key rows or `strL` blocks.
+2. **`TIER_1` (Daily read-only light exploration — `mhjung0822/stata-mcp 0.15.0` native `StataMP` GUI)**:
+   Use **only** when `mhjung` is installed locally in an isolated scratch root (`HOME`/`PLUS`/`PERSONAL` isolated) for `< 10` read-only commands (`tab`, `label list`, `char list`, `7 ms` busy `getHelp`), `< 30,000 ms`, `< 262,144 B` output, and `0` disk writes/exports. Obey all 6 rules in [mhjung light-mode guardrails](references/mhjung-light-mode-guardrails.md); if `mhjung` is absent, fall back automatically to `TIER_2`.
+3. **`TIER_2` (Heavy transactional `.do` engineering — `Stata Workbench Shared Session (v0.2.1 released; v0.2.2 build-13 candidate)`, this skill's primary runtime)**:
+   Mandatory whenever a step writes files (`save`/`export`/`postfile`), exports graphics or reports (`graph export` PNG/SVG, `putdocx`/`putexcel`), runs `log close` / `discard` / `clear all` or emits `>= 262,144 B` (`64K–2M`) logs, chains `frame` joins or `estimates store`, may require **`110/110` transactional `Stop` rollback**, or edits `.do` source via VS Code's write-only `propose-edit` Diff gate.
+4. **`TIER_3` (Unattended frozen batch & cross-language pipelines)**:
+   Use headless `stata-mp -b do` (`set linesize 255` before `datasignature`) for frozen full-chain rebuilds, `set maxvar >= 3000` wide-table batch runs, and isolated `set sortseed` multi-process comparisons, or route latent mixture / Monte Carlo models to R / Mplus. See [empirical routing cases](references/empirical-routing-cases.md).
+5. **Global capacity & disk floor**: Keep total concurrent live Stata engines `<= 2` across hosts and `/System/Volumes/Data` free space `> 20 GB` before heavy checkpoints or writes (`BLOCKED_NO_DISPATCH` when full).
 
 > **Where to type Stata commands / Stata Terminal 位置.** In VS Code, `Stata Terminal` is a
 > Webview tab in the editor area at the top. Open it with `Cmd+Shift+C` (Windows:

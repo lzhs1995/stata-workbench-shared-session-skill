@@ -33,7 +33,7 @@ not access a running extension or certify live behavior.
 
 ## Contents and installation status
 
-The seven files are this README, [LICENSE](LICENSE), [SKILL.md](SKILL.md),
+The ten files are this README, [LICENSE](LICENSE), [SKILL.md](SKILL.md),
 the two references linked above, [runtime-compatibility.json](runtime-compatibility.json)
 and the included [compatibility validator](scripts/runtime_compatibility.py).
 This is an operating-guide archive. The runtime/VSIX, repository installer,
