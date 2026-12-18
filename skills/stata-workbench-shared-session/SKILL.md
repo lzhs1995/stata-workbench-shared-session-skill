@@ -1,20 +1,17 @@
 ---
 name: stata-workbench-shared-session
-description: "Unified 4-tier Stata routing and human-agent shared-session operating guide: route Tier-0 binary .dta header/checksum audits to Python (0 engines), Tier-1 isolated read-only quick native-GUI checks (<10 cmds, <30,000 ms, <262,144 B, 0 writes) to mhjung0822/stata-mcp 0.15.0 when present, Tier-2 transactional .do engineering (Stop state restoration, PNG/SVG/putdocx, 64K-2M & post-log-close logs, multi-frame/estimates, propose-edit write-only Diff) to Stata Workbench Shared Session in an ordinary VS Code window, and Tier-3 frozen batch/sortseed/Mplus pipelines to headless runtimes. Not for statistical model selection."
+description: "Unified 4-tier Stata routing and human-agent shared-session operating guide: route Tier-0 binary .dta header/checksum audits to Python (0 engines), Tier-1 read-only quick native-GUI checks (<10 cmds, <30s, <256 KiB, 0 writes) to mhjung0822/stata-mcp 0.15.0 when present, Tier-2 transactional .do engineering (110/110 Stop rollback, PNG/SVG/putdocx, 64K-2M & post-log-close logs, multi-frame/estimates, propose-edit write-only Diff) to Stata Workbench Shared Session 0.2.2 in an ordinary VS Code window, and Tier-3 frozen batch/sortseed/Mplus pipelines to headless runtimes. Not for statistical model selection."
 ---
 
-# Shared Session 0.2.1 candidate
+# Shared Session 0.2.2 candidate & Unified 4-Tier Stata Routing
 
-This is skill **0.1.0-dev.10**, prepared for extension
-`lzhs1995.stata-workbench-shared-session` **0.2.1 candidate**. It is not a
-released or live-accepted pairing. Read `runtime-compatibility.json` from the
-skill repository root; an installed copy also carries it beside this file.
-The exact candidate commit and bundle/VSIX hashes are recorded, while the
-release tag and live compatibility remain pending. These candidate identities
-do not authorize installation or certify a runtime. The installer refuses apply
-while the record is pending. The release supervisor must confirm the release
-tag against the same commit and add reviewed acceptance evidence; never
-substitute historical rc.7.45 or Next evidence.
+This is skill **0.1.0-dev.11**, prepared for extension
+`lzhs1995.stata-workbench-shared-session` **0.2.2 candidate** (`build-13`). Read
+`runtime-compatibility.json` from the skill repository root; an installed copy
+also carries it beside this file. The exact candidate commit and bundle/VSIX
+hashes are recorded, while the final release tag and full multi-host live
+acceptance remain pending. The installer refuses apply while the record is
+pending.
 
 ## Step 0: Zero-Hesitation 4-Tier Stata Routing Funnel
 
@@ -30,7 +27,7 @@ python3 -B scripts/stata_route_advisor.py --intent "describe the step" --do-file
    Use when checking `.dta` (`117–121`) dimensions, variable names, SHA-256 manifests or scope cards without decoding value-label definitions, extended missing codes (`.a–.z`), unique-key rows or `strL` blocks.
 2. **`TIER_1` (Daily read-only light exploration — `mhjung0822/stata-mcp 0.15.0` native `StataMP` GUI)**:
    Use **only** when `mhjung` is installed locally in an isolated scratch root (`HOME`/`PLUS`/`PERSONAL` isolated) for `< 10` read-only commands (`tab`, `label list`, `char list`, `7 ms` busy `getHelp`), `< 30,000 ms`, `< 262,144 B` output, and `0` disk writes/exports. Obey all 6 rules in [mhjung light-mode guardrails](references/mhjung-light-mode-guardrails.md); if `mhjung` is absent, fall back automatically to `TIER_2`.
-3. **`TIER_2` (Heavy transactional `.do` engineering — `Stata Workbench Shared Session (v0.2.1 released; v0.2.2 build-13 candidate)`, this skill's primary runtime)**:
+3. **`TIER_2` (Heavy transactional `.do` engineering — `Stata Workbench Shared Session 0.2.2`, this skill's primary runtime)**:
    Mandatory whenever a step writes files (`save`/`export`/`postfile`), exports graphics or reports (`graph export` PNG/SVG, `putdocx`/`putexcel`), runs `log close` / `discard` / `clear all` or emits `>= 262,144 B` (`64K–2M`) logs, chains `frame` joins or `estimates store`, may require **`110/110` transactional `Stop` rollback**, or edits `.do` source via VS Code's write-only `propose-edit` Diff gate.
 4. **`TIER_3` (Unattended frozen batch & cross-language pipelines)**:
    Use headless `stata-mp -b do` (`set linesize 255` before `datasignature`) for frozen full-chain rebuilds, `set maxvar >= 3000` wide-table batch runs, and isolated `set sortseed` multi-process comparisons, or route latent mixture / Monte Carlo models to R / Mplus. See [empirical routing cases](references/empirical-routing-cases.md).
@@ -56,7 +53,7 @@ those tools.
 
 ## Reviewed candidate package
 
-Skill 0.1.0-dev.10 targets the 0.2.1 Stop-binding successor. Exact candidate commit and package hashes are recorded in `runtime-compatibility.json` when available. Release tag, installation and full compatibility remain pending. The historical dev.9/0.2.0 candidate has a known request-ID/run-ID mismatch; preserve its receipts and use the selected installed client only after its exact build is verified.
+Skill 0.1.0-dev.11 targets the 0.2.2 (`build-13`) transactional shared-session runtime and adds the offline 4-tier routing advisor (`scripts/stata_route_advisor.py`). Exact candidate commit and package hashes are recorded in `runtime-compatibility.json`. Release tag, installation and full multi-host compatibility remain pending. The historical dev.9/0.2.0 candidate has a known request-ID/run-ID mismatch; preserve its receipts and use the selected installed client only after its exact build is verified.
 
 Use the client in the chosen window's installed extension. With the path to that client in `WB_AGENT`, use the following commands in a shell. Replace the session, workflow directory, content file and proposal ID with the values for the active task.
 

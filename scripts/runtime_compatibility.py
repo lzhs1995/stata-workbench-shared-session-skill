@@ -6,7 +6,7 @@ import re
 
 SCHEMA = "stata-workbench-skill-compatibility/3"
 EXTENSION_ID = "lzhs1995.stata-workbench-shared-session"
-RUNTIME_VERSION = "0.2.1"
+RUNTIME_VERSION = "0.2.2"
 COMMANDS = {"sessions", "status", "run", "stop", "propose-edit", "reconcile", "continue"}
 PIN_FIELDS = ("tag", "commit", "bundleSha256", "vsixSha256")
 

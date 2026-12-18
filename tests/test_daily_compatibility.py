@@ -26,7 +26,7 @@ class DailyCompatibility(unittest.TestCase):
     def pinned(self):
         record = copy.deepcopy(self.record)
         record["compatibilityStatus"] = "pinned"
-        record["runtime"].update(tag="v0.2.1", commit="a"*40, bundleSha256="b"*64, vsixSha256="c"*64)
+        record["runtime"].update(tag="v0.2.2", commit="a"*40, bundleSha256="b"*64, vsixSha256="c"*64)
         record["acceptance"].update(status="reviewed", evidence="synthetic only")
         return record
 
@@ -67,8 +67,8 @@ class DailyCompatibility(unittest.TestCase):
             record=self.pinned();record["agentRoute"][field]=bad
             self.assertFalse(compat.report(record)["installationAllowed"])
 
-    def test_dev10_refuses_previous_and_unreviewed_runtime_versions(self):
-        for version in ("0.2.0", "0.2.2", "0.3.0"):
+    def test_dev11_refuses_previous_and_unreviewed_runtime_versions(self):
+        for version in ("0.2.0", "0.2.1", "0.3.0"):
             with self.subTest(version=version):
                 record = self.pinned()
                 record["runtime"].update(version=version, tag="v" + version)

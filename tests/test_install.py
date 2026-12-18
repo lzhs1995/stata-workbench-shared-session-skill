@@ -22,7 +22,7 @@ class InstallerTests(unittest.TestCase):
         shutil.copytree(real / "scripts", source / "scripts")
         record = json.loads((real / "runtime-compatibility.json").read_bytes())
         record["compatibilityStatus"] = "pinned"
-        record["runtime"].update(tag="v0.2.1", commit="a"*40, bundleSha256="b"*64, vsixSha256="c"*64)
+        record["runtime"].update(tag="v0.2.2", commit="a"*40, bundleSha256="b"*64, vsixSha256="c"*64)
         record["acceptance"].update(status="reviewed", evidence="synthetic test only; no live acceptance")
         (source / "runtime-compatibility.json").write_text(json.dumps(record))
         patcher = patch.object(installer, "ROOT", source)
@@ -49,9 +49,10 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(claude.resolve(), agents.resolve())
             installed = claude.resolve() / "scripts"
             self.assertTrue((installed / "runtime_compatibility.py").is_file())
+            self.assertTrue((installed / "stata_route_advisor.py").is_file())
             for name in ("completion_check.py", "empirical_trace.py", "rc745_receipt_check.py"):
                 self.assertFalse((installed / name).exists(), name)
-            self.assertEqual(plan["runtime"], "v0.2.1")
+            self.assertEqual(plan["runtime"], "v0.2.2")
             self.assertFalse(plan["compatibility"]["pinsVerified"])
             expected_record = json.loads((installer.ROOT / "runtime-compatibility.json").read_bytes())
             installed_record = json.loads((claude.resolve() / "runtime-compatibility.json").read_bytes())

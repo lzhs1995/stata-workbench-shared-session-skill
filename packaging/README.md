@@ -1,7 +1,9 @@
 # Stata Workbench Shared Session — skill package
 
-This archive contains skill **0.1.0-dev.10** for the Shared Session **0.2.1
-candidate**. The exact runtime commit and bundle/VSIX hashes are recorded in
+This archive contains skill **0.1.0-dev.11** for the Shared Session **0.2.2
+candidate** (`build-13`), including the zero-engine 4-tier Stata routing advisor
+(`scripts/stata_route_advisor.py`), [Tier-1 mhjung light-mode guardrails](references/mhjung-light-mode-guardrails.md)
+and [empirical routing cases](references/empirical-routing-cases.md). The exact runtime commit and bundle/VSIX hashes are recorded in
 [runtime-compatibility.json](runtime-compatibility.json). The release tag,
 reviewed compatibility, installation and publication remain **pending**.
 
@@ -34,8 +36,11 @@ not access a running extension or certify live behavior.
 ## Contents and installation status
 
 The ten files are this README, [LICENSE](LICENSE), [SKILL.md](SKILL.md),
-the two references linked above, [runtime-compatibility.json](runtime-compatibility.json)
-and the included [compatibility validator](scripts/runtime_compatibility.py).
+the four references (`daily-workflow.md`, `host-entry.md`,
+`mhjung-light-mode-guardrails.md`, `empirical-routing-cases.md`),
+[runtime-compatibility.json](runtime-compatibility.json), the included
+[compatibility validator](scripts/runtime_compatibility.py) and the offline
+[4-tier Stata route advisor](scripts/stata_route_advisor.py).
 This is an operating-guide archive. The runtime/VSIX, repository installer,
 test suite and full runtime contract checker are supplied separately.
 

@@ -86,7 +86,7 @@ def install(prefix, user_root, apply=False):
     # Current route carries its validator, not historical receipt checkers.
     checks = dest / "skills/stata-workbench-shared-session/scripts"
     checks.mkdir(exist_ok=True)
-    for name in ("runtime_compatibility.py",):
+    for name in ("runtime_compatibility.py", "stata_route_advisor.py"):
         shutil.copy2(ROOT / "scripts" / name, checks / name)
     # Both copies are the exact validated in-memory record, not a later reread.
     for target in (dest / "runtime-compatibility.json", dest / "skills/stata-workbench-shared-session/runtime-compatibility.json"):
